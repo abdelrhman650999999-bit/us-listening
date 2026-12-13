@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظومة الاستماع الأمريكي المتدرج | A1 - C1</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #273449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --c-step1: #38bdf8; /* أزرق - استماع أعمى */
+      --c-step2: #f59e0b; /* كهرماني - فك الشفرة */
+      --c-step3: #a855f7; /* بنفسجي - تشريح النطق */
+      --c-step4: #10b981; /* أخضر - النص والترديد */
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 40px; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+
+    /* الهيدر وشريط التقدم */
+    .header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { font-size: 1.08rem; font-weight: 800; color: #fff; }
+    .level-badge {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--c-step1);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .progress-wrap { margin-top: 12px; }
+    .progress-info { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    .progress-track { height: 8px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--c-step1), var(--c-step4)); transition: width 0.35s ease; }
+
+    /* قائمة اختيار الدروس */
+    .lesson-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+    .lesson-pill {
+      flex: 0 0 auto;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lesson-pill.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+    .lesson-pill .done-dot { color: var(--c-step4); font-weight: 900; }
+
+    /* مشغل الصوت */
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .lesson-title-ar { font-size: 1.05rem; font-weight: 800; margin-bottom: 2px; }
+    .lesson-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .audio-mode-pill {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .audio-mode-pill.mp3 {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .controls-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-play {
+      background: var(--c-step1);
+      color: #082f49;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      flex: 1;
+      min-width: 130px;
+    }
+    .btn-ctrl {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ctrl.active { background: var(--c-step4); color: #052e16; border-color: var(--c-step4); }
+    .speed-row { display: flex; gap: 6px; margin-top: 10px; align-items: center; }
+    .speed-label { font-size: 0.78rem; color: var(--muted); margin-left: 4px; }
+    .speed-btn {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .speed-btn.active { background: #334155; color: #fff; border-color: #94a3b8; }
+
+    /* تبويبات الخطوات الأربع */
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .tab-btn span { display: block; font-size: 0.68rem; opacity: 0.8; margin-bottom: 2px; }
+    .tab-btn[data-step="1"].active { background: rgba(56,189,248,0.16); color: var(--c-step1); border-color: var(--c-step1); }
+    .tab-btn[data-step="2"].active { background: rgba(245,158,11,0.16); color: var(--c-step2); border-color: var(--c-step2); }
+    .tab-btn[data-step="3"].active { background: rgba(168,85,247,0.16); color: var(--c-step3); border-color: var(--c-step3); }
+    .tab-btn[data-step="4"].active { background: rgba(16,185,129,0.16); color: var(--c-step4); border-color: var(--c-step4); }
+
+    /* محتوى الخطوات */
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .panel.active { display: block; }
+    .panel-title { font-size: 0.98rem; font-weight: 800; margin-bottom: 6px; }
+    .panel-hint { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* خطوة 1: سؤال الفكرة العامة */
+    .q-box { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .q-text { font-weight: 700; margin-bottom: 10px; font-size: 0.92rem; }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .opt-btn.correct { background: rgba(16,185,129,0.2); border-color: var(--c-step4); color: #6ee7b7; }
+    .opt-btn.wrong { background: rgba(239,68,68,0.2); border-color: var(--danger); color: #fca5a5; }
+    .feedback { font-size: 0.85rem; font-weight: 700; margin-top: 8px; }
+
+    /* خطوة 2: فك الشفرة */
+    .gap-line {
+      direction: ltr;
+      text-align: left;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      line-height: 2;
+    }
+    .speaker-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+      background: #334155;
+      color: #e2e8f0;
+    }
+    .gap-input {
+      background: var(--card);
+      color: #fff;
+      border: 1.5px solid var(--c-step2);
+      border-radius: 8px;
+      padding: 4px 8px;
+      width: 105px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+    .gap-input.ok { border-color: var(--c-step4); background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .gap-input.bad { border-color: var(--danger); background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--c-step2);
+      color: #451a03;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      flex: 1;
+    }
+    .btn-ghost {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    /* خطوة 3: جدول تشريح النطق */
+    .lab-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .lab-table th, .lab-table td { border: 1px solid var(--border); padding: 10px 8px; text-align: right; vertical-align: top; }
+    .lab-table th { background: rgba(168,85,247,0.15); color: #d8b4fe; font-weight: 800; }
+    .en-code { direction: ltr; unicode-bidi: embed; font-weight: 800; color: #fff; }
+    .heard-pill {
+      display: inline-block;
+      direction: ltr;
+      background: rgba(168,85,247,0.2);
+      color: #e9d5ff;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    /* خطوة 4: النص والترديد */
+    .script-line {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .script-en { direction: ltr; text-align: left; font-size: 0.96rem; font-weight: 600; color: #fff; }
+    .script-ar { font-size: 0.84rem; color: var(--muted); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .hidden { display: none; }
+    .btn-complete {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--c-step4);
+      color: #052e16;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- الهيدر وشريط الإنجاز -->
+    <div class="header">
+      <div class="header-top">
+        <div class="brand">🎧 منظومة الاستماع الأمريكي المتدرج</div>
+        <div class="level-badge">المستوى A1 • تأسيس الودن</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span>تقدمك في المستوى</span>
+          <span id="progressText">0 من 2 دروس (0%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <!-- اختيار الدروس -->
+    <div class="lesson-bar" id="lessonBar"></div>
+
+    <!-- مشغل الصوت -->
+    <div class="player-card">
+      <div class="lesson-title-ar" id="lessonTitle"></div>
+      <div class="lesson-meta">
+        <span id="lessonSpeedMeta"></span>
+        <span id="audioModeBadge" class="audio-mode-pill">وضع المعاينة الصوتية (قبل رفع MP3)</span>
+      </div>
+
+      <audio id="realAudio" preload="metadata"></audio>
+
+      <div class="controls-row">
+        <button class="btn-play" id="playBtn" onclick="togglePlay()">▶ تشغيل المقطع</button>
+        <button class="btn-ctrl" onclick="rewindAudio()">⏪ -5 ث</button>
+        <button class="btn-ctrl" id="loopBtn" onclick="toggleLoop()">🔁 تكرار</button>
+      </div>
+
+      <div class="speed-row">
+        <span class="speed-label">السرعة:</span>
+        <button class="speed-btn" onclick="setSpeed(0.75, this)">0.75x</button>
+        <button class="speed-btn" onclick="setSpeed(0.9, this)">0.9x</button>
+        <button class="speed-btn active" onclick="setSpeed(1, this)">1.0x</button>
+        <button class="speed-btn" onclick="setSpeed(1.25, this)">1.25x</button>
+      </div>
+    </div>
+
+    <!-- التبويبات الأربع -->
+    <div class="tabs">
+      <button class="tab-btn active" data-step="1" onclick="switchTab(1)"><span>خطوة 1</span>استماع أعمى</button>
+      <button class="tab-btn" data-step="2" onclick="switchTab(2)"><span>خطوة 2</span>فك الشفرة</button>
+      <button class="tab-btn" data-step="3" onclick="switchTab(3)"><span>خطوة 3</span>تشريح النطق</button>
+      <button class="tab-btn" data-step="4" onclick="switchTab(4)"><span>خطوة 4</span>النص والترديد</button>
+    </div>
+
+    <!-- خطوة 1 -->
+    <div class="panel active" id="panel-1">
+      <div class="panel-title" style="color:var(--c-step1)">1. الاستماع الأعمى (بدون نص)</div>
+      <div class="panel-hint">اسمع المقطع مرة أو مرتين وعيونك بعيد عن النص، وجاوب سؤال الفكرة العامة بس:</div>
+      <div class="q-box">
+        <div class="q-text" id="qText"></div>
+        <div id="qOptions"></div>
+        <div class="feedback" id="qFeedback"></div>
+      </div>
+    </div>
+
+    <!-- خطوة 2 -->
+    <div class="panel" id="panel-2">
+      <div class="panel-title" style="color:var(--c-step2)">2. تمرين فك الشفرة (أكمل الكلمات المسموعة)</div>
+      <div class="panel-hint">اسمع كويس واكتب الكلمات الناقصة (دي الكلمات اللي بتتنطق بسرعة أو بتتربط في الكلام):</div>
+      <div id="gapsContainer"></div>
+      <div class="action-row">
+        <button class="btn-primary" onclick="checkGaps()">✔ تصحيح إجاباتي</button>
+        <button class="btn-ghost" onclick="revealGaps()">👁 إظهار الحل</button>
+      </div>
+      <div class="feedback" id="gapsFeedback"></div>
+    </div>
+
+    <!-- خطوة 3 -->
+    <div class="panel" id="panel-3">
+      <div class="panel-title" style="color:var(--c-step3)">3. معمل تشريح النطق الأمريكي</div>
+      <div class="panel-hint">ليه سمعت الكلمات دي مختلفة عن شكلها المكتوب؟ ركز في الـ 4 أسرار دول:</div>
+      <table class="lab-table">
+        <thead>
+          <tr>
+            <th>المكتوب</th>
+            <th>المسموع فعلاً</th>
+            <th>السر الصوتي ببساطة</th>
+          </tr>
+        </thead>
+        <tbody id="labBody"></tbody>
+      </table>
+    </div>
+
+    <!-- خطوة 4 -->
+    <div class="panel" id="panel-4">
+      <div class="panel-title" style="color:var(--c-step4)">4. النص الكامل ووضع الترديد (Shadowing)</div>
+      <div class="panel-hint">فعّل زر «تكرار» فوق، بطّأ السرعة لـ 0.9x، وردّد كل جملة بصوتك مع المتحدث.</div>
+      <button class="btn-ghost" id="toggleArBtn" style="margin-bottom:12px;" onclick="toggleTranslation()">👁 إخفاء الترجمة العربية</button>
+      <div id="scriptContainer"></div>
+      <button class="btn-complete" id="completeBtn" onclick="markLessonDone()">✔ أتممت هذا الدرس بنجاح</button>
+    </div>
+  </div>
+
+  <script>
+    // بيانات أول درسين A1 (لاحقاً هنفصلها في ملف data/a1.js لكل الـ 20 درساً)
+    const LESSONS = [
+      {
+        id: "a1_01",
+        num: "درس 1",
+        title: "طلب قهوة في الكافيه (At the Coffee Shop)",
+        meta: "السرعة: 95 كلمة/دقيقة • المدة: ~40 ثانية",
+        audioSrc: "audio/a1/a1_01.mp3",
+        question: {
+          text: "إيه الطلب النهائي اللي العميل طلبه، وهيشربه فين؟",
+          options: [
+            "قهوة مثلجة كبيرة وهيشربها جوه الكافيه",
+            "قهوة سخنة متوسطة بحليب، وهياخدها تيك أواي (معاه بره)",
+            "شاي أخضر صغير وهيدفع بالفيزا"
+          ],
+          correctIndex: 1
+        },
+        dialogue: [
+          { sp: "Barista", en: "Hi there! What can I get for you today?", ar: "أهلاً بيك! أقدر أجبلك إيه النهارده؟" },
+          { sp: "Alex", en: "Hi! Can I have a medium cup of coffee, please?", ar: "أهلاً! ممكن فنجان قهوة متوسط من فضلك؟" },
+          { sp: "Barista", en: "Sure. Would you like milk or sugar with that?", ar: "أكيد. تحب معاها حليب أو سكر؟" },
+          { sp: "Alex", en: "Just a little milk, no sugar.", ar: "شوية حليب صغيرين بس، من غير سكر." },
+          { sp: "Barista", en: "Got it. Is that for here or to go?", ar: "فهمتك. هتشربها هنا ولا تيك أواي؟" },
+          { sp: "Alex", en: "To go, please. How much is it?", ar: "تيك أواي من فضلك. حسابها كام؟" },
+          { sp: "Barista", en: "That will be four dollars.", ar: "الحساب 4 دولار." }
+        ],
+        gaps: [
+          { sp: "Barista", before: "Hi there! What", ans: "can i", after: "get for you today?" },
+          { sp: "Alex", before: "Can I have a medium", ans: "cup of", after: "coffee, please?" },
+          { sp: "Alex", before: "Just a", ans: "little", after: "milk, no sugar." },
+          { sp: "Barista", before: "Is that for here or", ans: "to go", after: "?" },
+          { sp: "Barista", before: "That will be", ans: "four", after: "dollars." }
+        ],
+        lab: [
+          { written: "can I", heard: "kən-ai", note: "كلمة can مش بتتنطق كاملة وسط السؤال السريع، بتخف جداً وتتلزق في I." },
+          { written: "cup of", heard: "cuppa", note: "حرف الـ f في كلمة of غالباً بيسقط في النطق الأمريكي اليومي." },
+          { written: "little", heard: "liddle", note: "الـ t المزدوجة بين حرفين متحركين بتتقلب لصوت d خفيفة (Flap T)." },
+          { written: "for here", heard: "fər-here", note: "كلمة for بتتخفف لصوت «فِر» سريع ومش بتاخد ضغط في الكلام." }
+        ]
+      },
+      {
+        id: "a1_02",
+        num: "درس 2",
+        title: "السؤال عن الطريق (Asking for Directions)",
+        meta: "السرعة: 100 كلمة/دقيقة • المدة: ~45 ثانية",
+        audioSrc: "audio/a1/a1_02.mp3",
+        question: {
+          text: "إزاي الشخص هيوصل لمحطة المترو؟",
+          options: [
+            "يمشي على طول وبعدين يدخل شمال عند الإشارة",
+            "يرجع لورا وياخد أتوبيس لمدة 10 دقائق",
+            "يدخل يمين على طول وهتكون قدامه"
+          ],
+          correctIndex: 0
+        },
+        dialogue: [
+          { sp: "Maya", en: "Excuse me. Is there a subway station near here?", ar: "لو سمحت. في محطة مترو قريبة من هنا؟" },
+          { sp: "David", en: "Yes, there is one just a couple of minutes away.", ar: "أيوه، في واحدة على بُعد دقيقتين بس." },
+          { sp: "Maya", en: "Great! How do I get there?", ar: "ممتاز! أوصلها إزاي؟" },
+          { sp: "David", en: "Go straight down this street for two blocks.", ar: "امشي على طول في الشارع ده لمسافة شارعين (بلوكين)." },
+          { sp: "David", en: "Then turn left at the traffic light.", ar: "وبعدين ادخل شمال عند إشارة المرور." },
+          { sp: "Maya", en: "Straight for two blocks, then left at the light?", ar: "على طول شارعين، وبعدين شمال عند الإشارة؟" },
+          { sp: "David", en: "Exactly. You can't miss it.", ar: "بالظبط. مستحيل تتوه عنها." }
+        ],
+        gaps: [
+          { sp: "Maya", before: "Excuse me.", ans: "is there", after: "a subway station near here?" },
+          { sp: "David", before: "Yes, just a", ans: "couple of", after: "minutes away." },
+          { sp: "David", before: "Go", ans: "straight", after: "down this street for two blocks." },
+          { sp: "David", before: "Then turn", ans: "left", after: "at the traffic light." },
+          { sp: "David", before: "Exactly. You can't", ans: "miss it", after: "." }
+        ],
+        lab: [
+          { written: "is there a", heard: "iz-there-a", note: "التلات كلمات بيطلعوا كنفس واحد متصل بدون وقفة بينهم." },
+          { written: "a couple of", heard: "a coupla", note: "تعبير أمريكي شائع جداً؛ الـ of بتذوب تماماً مع كلمة couple." },
+          { written: "left at", heard: "lef-tat", note: "ربط الحرف الساكن (t) بالمتحرك اللي بعده (a) فبتسمعها كأنها كلمة واحدة." },
+          { written: "miss it", heard: "mi-sit", note: "صوت الـ s بيتربط مباشرة مع it فبتسمعها «ميسِت» بسرعة." }
+        ]
+      }
+    ];
+
+    let currentIdx = 0;
+    let currentRate = 1;
+    let isLoop = false;
+    let mp3Ready = false;
+    let ttsPlaying = false;
+    let showAr = true;
+    const audioEl = document.getElementById("realAudio");
+
+    function getCompleted() {
+      try { return JSON.parse(localStorage.getItem("us_listening_done_v1") || "[]"); }
+      catch { return []; }
+    }
+    function saveCompleted(arr) {
+      try { localStorage.setItem("us_listening_done_v1", JSON.stringify(arr)); } catch {}
+    }
+
+    function updateProgressUI() {
+      const done = getCompleted();
+      const total = LESSONS.length;
+      const count = LESSONS.filter(l => done.includes(l.id)).length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById("progressText").textContent = `${count} من ${total} دروس (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      renderLessonBar();
+    }
+
+    function renderLessonBar() {
+      const done = getCompleted();
+      const bar = document.getElementById("lessonBar");
+      bar.innerHTML = LESSONS.map((l, i) => `
+        <button class="lesson-pill ${i === currentIdx ? "active" : ""}" onclick="loadLesson(${i})">
+          <span>${l.num}</span>
+          ${done.includes(l.id) ? '<span class="done-dot">✓</span>' : ""}
+        </button>
+      `).join("");
+    }
+
+    function stopAllAudio() {
+      audioEl.pause();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      ttsPlaying = false;
+      document.getElementById("playBtn").textContent = "▶ تشغيل المقطع";
+    }
+
+    function loadLesson(idx) {
+      stopAllAudio();
+      currentIdx = idx;
+      const lesson = LESSONS[idx];
+
+      document.getElementById("lessonTitle").textContent = `${lesson.num}: ${lesson.title}`;
+      document.getElementById("lessonSpeedMeta").textContent = lesson.meta;
+
+      // محاولة تحميل الـ MP3 الحقيقي
+      mp3Ready = false;
+      const badge = document.getElementById("audioModeBadge");
+      badge.className = "audio-mode-pill";
+      badge.textContent = "وضع المعاينة الصوتية (حتى رفع ملف MP3)";
+
+      audioEl.src = lesson.audioSrc;
+      audioEl.playbackRate = currentRate;
+      audioEl.loop = isLoop;
+      audioEl.onloadedmetadata = () => {
+        mp3Ready = true;
+        badge.className = "audio-mode-pill mp3";
+        badge.textContent = "✔ صوت MP3 البشري جاهز";
+      };
+      audioEl.onerror = () => { mp3Ready = false; };
+      audioEl.onended = () => {
+        if (!isLoop) document.getElementById("playBtn").textContent = "▶ تشغيل المقطع";
+      };
+
+      // خطوة 1
+      document.getElementById("qText").textContent = lesson.question.text;
+      document.getElementById("qFeedback").textContent = "";
+      document.getElementById("qOptions").innerHTML = lesson.question.options.map((opt, i) => `
+        <button class="opt-btn" onclick="checkOption(${i}, this)">${opt}</button>
+      `).join("");
+
+      // خطوة 2
+      document.getElementById("gapsFeedback").textContent = "";
+      document.getElementById("gapsContainer").innerHTML = lesson.gaps.map((g, i) => `
+        <div class="gap-line">
+          <span class="speaker-tag">${g.sp}</span>
+          ${g.before}
+          <input type="text" class="gap-input" id="gap_${i}" placeholder="اكتب هنا" autocomplete="off" />
+          ${g.after}
+        </div>
+      `).join("");
+
+      // خطوة 3
+      document.getElementById("labBody").innerHTML = lesson.lab.map(item => `
+        <tr>
+          <td><span class="en-code">${item.written}</span></td>
+          <td><span class="heard-pill">${item.heard}</span></td>
+          <td>${item.note}</td>
+        </tr>
+      `).join("");
+
+      // خطوة 4
+      document.getElementById("scriptContainer").innerHTML = lesson.dialogue.map(line => `
+        <div class="script-line">
+          <div class="script-en"><span class="speaker-tag">${line.sp}</span>${line.en}</div>
+          <div class="script-ar ${showAr ? "" : "hidden"}">${line.ar}</div>
+        </div>
+      `).join("");
+
+      const done = getCompleted().includes(lesson.id);
+      const compBtn = document.getElementById("completeBtn");
+      compBtn.textContent = done ? "✔ تم إتمام هذا الدرس (اضغط لإعادة المراجعة)" : "✔ أتممت هذا الدرس بنجاح";
+
+      switchTab(1);
+      renderLessonBar();
+    }
+
+    function togglePlay() {
+      if (mp3Ready) {
+        if (audioEl.paused) {
+          audioEl.playbackRate = currentRate;
+          audioEl.play();
+          document.getElementById("playBtn").textContent = "⏸ إيقاف مؤقت";
+        } else {
+          audioEl.pause();
+          document.getElementById("playBtn").textContent = "▶ استكمال المقطع";
+        }
+        return;
+      }
+
+      // وضع المعاينة المؤقت (لو ملف MP3 لسه ماترفعش)
+      if (!("speechSynthesis" in window)) {
+        alert("المتصفح لا يدعم الصوت المؤقت. ارفع ملف MP3 للتشغيل.");
+        return;
+      }
+      if (ttsPlaying) {
+        stopAllAudio();
+        return;
+      }
+      playPreviewDialogue();
+    }
+
+    function playPreviewDialogue() {
+      const lesson = LESSONS[currentIdx];
+      window.speechSynthesis.cancel();
+      ttsPlaying = true;
+      document.getElementById("playBtn").textContent = "⏹ إيقاف المعاينة";
+
+      let i = 0;
+      const speakNext = () => {
+        if (!ttsPlaying) return;
+        if (i >= lesson.dialogue.length) {
+          if (isLoop) { i = 0; speakNext(); return; }
+          stopAllAudio();
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(lesson.dialogue[i].en);
+        u.lang = "en-US";
+        u.rate = currentRate * 0.92;
+        u.pitch = i % 2 === 0 ? 1.05 : 0.9;
+        u.onend = () => { i++; setTimeout(speakNext, 280); };
+        window.speechSynthesis.speak(u);
+      };
+      speakNext();
+    }
+
+    function rewindAudio() {
+      if (mp3Ready) {
+        audioEl.currentTime = Math.max(0, audioEl.currentTime - 5);
+      } else if (ttsPlaying) {
+        playPreviewDialogue();
+      }
+    }
+
+    function toggleLoop() {
+      isLoop = !isLoop;
+      audioEl.loop = isLoop;
+      document.getElementById("loopBtn").classList.toggle("active", isLoop);
+    }
+
+    function setSpeed(rate, btn) {
+      currentRate = rate;
+      audioEl.playbackRate = rate;
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function switchTab(step) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.step) === step));
+      document.querySelectorAll(".panel").forEach((p, i) => p.classList.toggle("active", i + 1 === step));
+    }
+
+    function checkOption(idx, btn) {
+      const q = LESSONS[currentIdx].question;
+      document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
+      const fb = document.getElementById("qFeedback");
+      if (idx === q.correctIndex) {
+        btn.classList.add("correct");
+        fb.style.color = "var(--c-step4)";
+        fb.textContent = "✔ ممتاز! فهمت الفكرة العامة صح — دلوقتي انتقل لخطوة 2 (فك الشفرة).";
+      } else {
+        btn.classList.add("wrong");
+        fb.style.color = "var(--danger)";
+        fb.textContent = "✖ قربت! اسمع المقطع مرة كمان وركز في التفاصيل وحاول تاني.";
+      }
+    }
+
+    function norm(s) {
+      return s.trim().toLowerCase().replace(/[.,!?']/g, "").replace(/\s+/g, " ");
+    }
+
+    function checkGaps() {
+      const gaps = LESSONS[currentIdx].gaps;
+      let score = 0;
+      gaps.forEach((g, i) => {
+        const el = document.getElementById(`gap_${i}`);
+        el.classList.remove("ok", "bad");
+        if (norm(el.value) === norm(g.ans)) {
+          el.classList.add("ok");
+          score++;
+        } else {
+          el.classList.add("bad");
+        }
+      });
+      const fb = document.getElementById("gapsFeedback");
+      fb.style.color = score === gaps.length ? "var(--c-step4)" : "var(--c-step2)";
+      fb.textContent = `نتيجتك: ${score} من ${gaps.length} — ${score === gaps.length ? "أداء رائع! ادخل على خطوة 3 لتشريح النطق." : "اسمع تاني الكلمات اللي باللون الأحمر وعدّلها."}`;
+    }
+
+    function revealGaps() {
+      LESSONS[currentIdx].gaps.forEach((g, i) => {
+        const el = document.getElementById(`gap_${i}`);
+        el.value = g.ans;
+        el.classList.remove("bad");
+        el.classList.add("ok");
+      });
+    }
+
+    function toggleTranslation() {
+      showAr = !showAr;
+      document.querySelectorAll(".script-ar").forEach(el => el.classList.toggle("hidden", !showAr));
+      document.getElementById("toggleArBtn").textContent = showAr ? "👁 إخفاء الترجمة العربية" : "👁 إظهار الترجمة العربية";
+    }
+
+    function markLessonDone() {
+      const id = LESSONS[currentIdx].id;
+      const done = getCompleted();
+      if (!done.includes(id)) {
+        done.push(id);
+        saveCompleted(done);
+      }
+      updateProgressUI();
+      document.getElementById("completeBtn").textContent = "✔ ممتاز! تم تسجيل إنجازك في هذا الدرس";
+    }
+
+    updateProgressUI();
+    loadLesson(0);
+  </script>
+</body>
+  </html>
+  
