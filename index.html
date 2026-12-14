@@ -117,7 +117,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
   <div class="soon-card" id="soonCard">
     <div style="font-size:2.4rem">🚀</div>
     <h2 id="soonTitle">المستوى قيد التجهيز</h2>
-    <p id="soonDesc">يتم الآن تسجيل حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستوى A1 المتاح حالياً!</p>
+    <p id="soonDesc">يتم الآن تسجيل حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستوى A1 أو A2 المتاحين حالياً!</p>
     <button class="back-a1-btn" id="backA1Btn" type="button">العودة إلى المستوى A1</button>
   </div>
 
@@ -176,7 +176,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
         <li><strong>استماع أعمى أولاً:</strong> شغّل الصوت واسمع الحلقة مرة كاملة من غير ما تبص على النص — ركّز بس تفهم الفكرة العامة.</li>
         <li><strong>فخاخ النطق:</strong> افتح تبويب «🎯 فخاخ النطق» عشان تشوف إزاي الأمريكيين بيختصروا الكلمات.</li>
         <li><strong>النص والترديد (Shadowing):</strong> افتح النص الإنجليزي، وارجع 10 ثواني وردد الجمل بصوت عالي مع المذيع.</li>
-        <li><strong>اختبار الفهم:</strong> حل الـ 3 أسئلة عشان تثبّت الدرس وتعلمه كمكتمل.</li>
+        <li><strong>اختبار الفهم:</strong> حل الأسئلة عشان تثبّت الدرس وتعلمه كمكتمل.</li>
       </ol>
       <h3 class="sec-title">أهم كلمات الحلقة</h3>
       <div class="vocab-grid" id="vocabGrid"></div>
@@ -204,7 +204,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
       <h3 class="sec-title">اختبر فهمك للحلقة</h3>
       <div id="quizContainer"></div>
       <div class="quiz-footer">
-        <div class="score-banner" id="scoreBanner">أجب على الأسئلة الثلاثة لمعرفة نتيجتك</div>
+        <div class="score-banner" id="scoreBanner">أجب على الأسئلة لمعرفة نتيجتك</div>
         <div class="footer-actions">
           <button class="complete-btn" id="completeBtn" type="button">✔ تحديد الدرس كمكتمل</button>
           <button class="next-btn" id="nextLessonBtn" type="button">الدرس التالي ⬅️</button>
@@ -218,13 +218,14 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
 const BUST = Date.now();
 const LEVELS = [
   {id:"a1", label:"A1 تأسيسي", tag:"متاح"},
-  {id:"a2", label:"A2 قبل المتوسط", tag:"قريباً"},
+  {id:"a2", label:"A2 قبل المتوسط", tag:"متاح"},
   {id:"b1", label:"B1 متوسط", tag:"قريباً"},
   {id:"b2", label:"B2 فوق المتوسط", tag:"قريباً"},
   {id:"c1", label:"C1 متقدم", tag:"قريباً"}
 ];
 const EXTRA_BATCHES = {
-  a1: ["a1_batch3.js", "a1_batch4.js", "a1_batch5.js"]
+  a1: ["a1_batch3.js", "a1_batch4.js", "a1_batch5.js"],
+  a2: ["a2_batch2.js", "a2_batch3.js", "a2_batch4.js", "a2_batch5.js"]
 };
 const loadedLevels = new Set();
 
@@ -282,8 +283,8 @@ async function switchLevel(lvl){
     $("courseMain").style.display = "none";
     $("soonCard").style.display = "block";
     const info = LEVELS.find(x => x.id === lvl);
-    $("soonTitle").textContent = lvl === "a1" ? "ملف a1.js غير موجود بعد" : `المستوى ${info.label} — قريباً`;
-    $("soonDesc").textContent = lvl === "a1" ? "تأكد من إنشاء ملف a1.js في الصفحة الرئيسية للمستودع بجانب index.html." : "يتم الآن تجهيز حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستوى A1 المتاح حالياً!";
+    $("soonTitle").textContent = `المستوى ${info.label} — قريباً`;
+    $("soonDesc").textContent = "يتم الآن تجهيز حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستوى A1 أو A2 المتاحين حالياً!";
     prog.textContent = "قريباً";
     return;
   }
@@ -374,7 +375,7 @@ nextBtn.onclick=()=>{if(curIdx<lessons.length-1){loadLesson(curIdx+1); window.sc
 
 function renderQuiz(l){
   qAns={}; const qc=$("quizContainer"), sb=$("scoreBanner"); qc.innerHTML="";
-  sb.textContent="أجب على الأسئلة الثلاثة لمعرفة نتيجتك";
+  sb.textContent="أجب على الأسئلة لمعرفة نتيجتك";
   l.quiz.forEach((it,qi)=>{
     const c=document.createElement("div"); c.className="quiz-item";
     c.innerHTML=`<p class="quiz-q">${qi+1}. ${it.q}</p><div class="quiz-opts"></div>`;
