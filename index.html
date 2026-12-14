@@ -1,971 +1,512 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>US Listening | الاستماع الأمريكي المكثف</title>
-  <style>
-    :root {
-      --bg: #0b1120;
-      --card: #131c31;
-      --card-2: #1b2640;
-      --border: #263554;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.14);
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.14);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.14);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 40px;
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Header */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
-    }
-    .brand h1 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: #fff;
-    }
-    .brand p {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .level-badge {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* Progress Bar */
-    .progress-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      margin-bottom: 8px;
-      color: var(--muted);
-    }
-    .progress-top strong { color: var(--green); }
-    .progress-track {
-      height: 8px;
-      background: var(--card-2);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--green));
-      transition: width 0.3s ease;
-    }
-
-    /* Lesson Selector */
-    .lesson-nav {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-    .lesson-nav::-webkit-scrollbar { display: none; }
-    .lesson-pill {
-      flex: 0 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 9px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-    .lesson-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .lesson-pill.done {
-      border-color: var(--green);
-    }
-    .pill-check {
-      color: var(--green);
-      font-weight: 800;
-    }
-    .lesson-pill.active .pill-check { color: #d1fae5; }
-
-    /* Audio Status Banner */
-    .status-banner {
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .status-ready { background: var(--green-bg); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
-    .status-fallback { background: var(--amber-bg); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
-    .status-loading { background: var(--card); color: var(--muted); border: 1px solid var(--border); }
-
-    /* Player Card */
-    .player-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .lesson-title-en {
-      direction: ltr;
-      text-align: left;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #fff;
-    }
-    .lesson-title-ar {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .seek-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      direction: ltr;
-      margin-bottom: 14px;
-    }
-    .time-txt {
-      font-size: 0.78rem;
-      color: var(--muted);
-      min-width: 36px;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-    input[type="range"] {
-      flex: 1;
-      accent-color: var(--primary);
-      cursor: pointer;
-      height: 6px;
-    }
-
-    .controls-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .ctrl-btn {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: 0.15s;
-    }
-    .ctrl-btn:active { transform: scale(0.96); }
-    .ctrl-btn.play-main {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      padding: 12px 24px;
-      font-size: 1rem;
-      min-width: 135px;
-    }
-    .ctrl-btn.loop-on {
-      background: var(--green-bg);
-      border-color: var(--green);
-      color: #34d399;
-    }
-
-    .speed-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .speed-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 5px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .speed-btn.active {
-      background: var(--card-2);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    /* Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 11px 8px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-    .tab-btn.active {
-      background: var(--card-2);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: none;
-    }
-    .panel.active { display: block; }
-
-    /* Transcript */
-    .transcript-tools {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .tool-btn {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .tool-btn.on {
-      border-color: var(--primary);
-      color: #93c5fd;
-    }
-    .dialogue-list.blurred .line-en,
-    .dialogue-list.blurred .line-ar {
-      filter: blur(6px);
-      user-select: none;
-    }
-    .line-item {
-      background: var(--card-2);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      border-right: 3px solid var(--primary);
-    }
-    .line-item.s2 { border-right-color: var(--green); }
-    .speaker-tag {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #93c5fd;
-      margin-bottom: 4px;
-      direction: ltr;
-      text-align: left;
-    }
-    .line-item.s2 .speaker-tag { color: #6ee7b7; }
-    .line-en {
-      direction: ltr;
-      text-align: left;
-      font-size: 0.98rem;
-      color: #fff;
-      font-weight: 500;
-      transition: filter 0.2s;
-    }
-    .line-ar {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-      display: none;
-    }
-    .show-ar .line-ar { display: block; }
-
-    /* Pronunciation Traps */
-    .trap-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-right: 4px solid var(--amber);
-      border-radius: 12px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-    }
-    .trap-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 6px;
-      direction: ltr;
-    }
-    .trap-phrase {
-      font-weight: 800;
-      color: #fff;
-      font-size: 0.98rem;
-    }
-    .trap-sound {
-      background: var(--amber-bg);
-      color: #fbbf24;
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-    .trap-note {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-    }
-
-    /* Quiz */
-    .quiz-q {
-      background: var(--card-2);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .quiz-q-text {
-      direction: ltr;
-      text-align: left;
-      font-weight: 700;
-      font-size: 0.96rem;
-      margin-bottom: 10px;
-      color: #fff;
-    }
-    .quiz-opt {
-      display: block;
-      width: 100%;
-      text-align: left;
-      direction: ltr;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 7px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: 0.15s;
-    }
-    .quiz-opt.correct {
-      background: var(--green-bg);
-      border-color: var(--green);
-      color: #6ee7b7;
-      font-weight: 700;
-    }
-    .quiz-opt.wrong {
-      background: var(--red-bg);
-      border-color: var(--red);
-      color: #fca5a5;
-    }
-    .quiz-feedback {
-      font-size: 0.84rem;
-      margin-top: 6px;
-      font-weight: 700;
-    }
-
-    /* Footer Actions */
-    .footer-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .action-btn {
-      flex: 1;
-      padding: 13px;
-      border-radius: 12px;
-      border: none;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-complete {
-      background: var(--green-bg);
-      border: 1px solid var(--green);
-      color: #34d399;
-    }
-    .btn-complete.done {
-      background: var(--green);
-      color: #06281e;
-    }
-    .btn-next {
-      background: var(--primary);
-      color: #fff;
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>US Listening | كورس الاستماع الأمريكي A1</title>
+<style>
+:root{--bg:#0b1220;--bg2:#111c33;--card:#16223a;--soft:#1d2d4d;--bd:#2a3c61;--tx:#f8fafc;--mu:#94a3b8;--pr:#38bdf8;--pr2:#0284c7;--am:#f59e0b;--pu:#a855f7;--gr:#10b981;--rd:#ef4444;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#13213e 0%,var(--bg) 55%);color:var(--tx);line-height:1.65;min-height:100vh;padding-bottom:48px}
+.container{max-width:760px;margin:0 auto;padding:16px 14px}
+.app-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(168,85,247,.12));border:1px solid var(--bd);border-radius:var(--r);margin-bottom:14px}
+.brand h1{margin:0;font-size:1.25rem;display:flex;align-items:center;gap:8px}
+.brand p{margin:2px 0 0;font-size:.82rem;color:var(--mu)}
+.progress-pill{background:var(--bg2);border:1px solid var(--bd);padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--pr);white-space:nowrap}
+.lesson-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:8px;scrollbar-width:none}
+.lesson-nav::-webkit-scrollbar{display:none}
+.lesson-btn{flex:0 0 auto;background:var(--card);color:var(--mu);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:.88rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit}
+.lesson-btn.active{background:linear-gradient(135deg,var(--pr2),#2563eb);color:#fff;border-color:var(--pr);box-shadow:0 4px 14px rgba(56,189,248,.28)}
+.done-dot{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:rgba(16,185,129,.2);color:var(--gr);font-size:.72rem}
+.lesson-btn.active .done-dot{background:rgba(255,255,255,.22);color:#fff}
+.hero-card,.panel{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.meta-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.15);color:var(--pr);border:1px solid rgba(56,189,248,.3)}
+.badge.dur{background:rgba(168,85,247,.15);color:#d8b4fe;border-color:rgba(168,85,247,.3)}
+.hero-card h2{margin:4px 0 2px;font-size:1.25rem;color:#fff}
+.hero-en{margin:0 0 10px;font-size:.9rem;color:var(--pr);direction:ltr;text-align:right;font-weight:600}
+.hero-goal{margin:0;font-size:.88rem;color:var(--mu)}
+.player-card{background:linear-gradient(180deg,#172542 0%,#121d33 100%);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.audio-status{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;font-size:.82rem;font-weight:700;margin-bottom:14px}
+.audio-status.loading{background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid rgba(245,158,11,.3)}
+.audio-status.ready{background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
+.audio-status.missing{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
+.seek-bar{width:100%;height:8px;accent-color:var(--pr);cursor:pointer;direction:ltr}
+.time-row{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mu);font-variant-numeric:tabular-nums;direction:ltr;margin:4px 0 14px}
+.controls-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}
+.ctrl-btn{background:var(--soft);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:.86rem;font-weight:700;cursor:pointer;font-family:inherit}
+.play-btn{background:linear-gradient(135deg,var(--pr),#2563eb);color:#fff;border:none;width:60px;height:60px;border-radius:50%;font-size:1.45rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(56,189,248,.35)}
+.speed-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid rgba(148,163,184,.14)}
+.speed-group{display:flex;align-items:center;gap:6px}
+.speed-label{font-size:.78rem;color:var(--mu)}
+.speed-btn,.loop-btn{background:var(--bg2);color:var(--mu);border:1px solid var(--bd);border-radius:8px;padding:5px 10px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit}
+.speed-btn{direction:ltr}
+.speed-btn.active{background:rgba(56,189,248,.2);color:var(--pr);border-color:var(--pr)}
+.loop-btn.active{background:rgba(16,185,129,.2);color:#6ee7b7;border-color:var(--gr)}
+.missing-box{display:none;margin-top:12px;padding:12px;background:rgba(15,23,42,.7);border:1px dashed rgba(248,113,113,.5);border-radius:12px;font-size:.84rem;color:#e2e8f0}
+.missing-box code{background:rgba(56,189,248,.16);color:#7dd3fc;padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block}
+.tts-btn{margin-top:10px;width:100%;background:rgba(245,158,11,.18);color:#fde68a;border:1px solid rgba(245,158,11,.45);border-radius:10px;padding:9px 12px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.tab-btn{background:var(--card);color:var(--mu);border:1px solid var(--bd);border-radius:12px;padding:10px 6px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
+.tab-btn.active[data-tab="guide"]{background:rgba(56,189,248,.18);color:#7dd3fc;border-color:var(--pr)}
+.tab-btn.active[data-tab="script"]{background:rgba(16,185,129,.18);color:#6ee7b7;border-color:var(--gr)}
+.tab-btn.active[data-tab="traps"]{background:rgba(168,85,247,.18);color:#d8b4fe;border-color:var(--pu)}
+.tab-btn.active[data-tab="quiz"]{background:rgba(245,158,11,.18);color:#fcd34d;border-color:var(--am)}
+.panel{display:none;margin-bottom:0}.panel.active{display:block}
+.sec-title{margin:0 0 12px;font-size:1rem;color:#fff}
+.steps-list{margin:0 0 18px;padding-right:20px;color:#cbd5e1;font-size:.9rem}
+.steps-list li{margin-bottom:8px}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.vocab-item,.line-card,.quiz-item{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.vocab-item{margin-bottom:0}
+.vocab-en{font-weight:700;color:var(--pr);font-size:.92rem;direction:ltr;text-align:left;margin-bottom:4px}
+.vocab-ar{font-size:.84rem;color:#e2e8f0}
+.toggle-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.toggle-chip{background:var(--bg2);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:7px 12px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit}
+.toggle-chip.on{background:rgba(16,185,129,.16);color:#6ee7b7;border-color:var(--gr)}
+.line-en{direction:ltr;text-align:left;font-size:.96rem;color:#f8fafc;line-height:1.7;margin-bottom:6px}
+.line-ar{font-size:.86rem;color:#94a3b8;border-top:1px solid rgba(148,163,184,.14);padding-top:6px}
+.hidden{display:none!important}
+.shadow-box{margin-top:18px;padding-top:14px;border-top:1px solid var(--bd)}
+.shadow-item{display:flex;flex-direction:column;gap:3px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.trap-card{background:var(--bg2);border:1px solid rgba(168,85,247,.35);border-radius:14px;padding:14px;margin-bottom:12px}
+.trap-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;direction:ltr}
+.trap-w{font-size:.95rem;font-weight:700;color:#f8fafc}
+.trap-s{font-size:.88rem;font-weight:700;color:#e9d5ff;background:rgba(168,85,247,.22);padding:4px 10px;border-radius:8px}
+.trap-ar{font-size:.88rem;font-weight:700;color:#fcd34d;margin-bottom:6px}
+.trap-n{font-size:.86rem;color:#cbd5e1;margin:0}
+.quiz-q{font-weight:700;font-size:.95rem;margin:0 0 10px;color:#fff}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.opt-btn{text-align:right;background:var(--card);color:#e2e8f0;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:.88rem;cursor:pointer;font-family:inherit}
+.opt-btn.correct{background:rgba(16,185,129,.22);border-color:var(--gr);color:#a7f3d0;font-weight:700}
+.opt-btn.wrong{background:rgba(239,68,68,.2);border-color:var(--rd);color:#fecaca}
+.quiz-footer{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.score-banner{text-align:center;padding:10px;border-radius:10px;background:rgba(56,189,248,.14);color:#7dd3fc;font-weight:700;font-size:.92rem}
+.complete-btn{width:100%;background:linear-gradient(135deg,var(--gr),#059669);color:#fff;border:none;border-radius:12px;padding:12px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit}
+.complete-btn.done{background:var(--soft);color:#6ee7b7;border:1px solid var(--gr)}
+@media(max-width:480px){.tabs{grid-template-columns:repeat(2,1fr)}.app-header{flex-direction:column;align-items:flex-start}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="brand">
-        <h1>🎧 US Listening</h1>
-        <p>الاستماع الأمريكي المكثف — الوحدة الأولى</p>
-      </div>
-      <div class="level-badge">المستوى A1</div>
+<div class="container">
+  <header class="app-header">
+    <div class="brand">
+      <h1>🎧 US Listening</h1>
+      <p>كورس الاستماع الأمريكي المتدرج — المستوى A1</p>
     </div>
+    <div class="progress-pill" id="overallProgress">0 / 5 دروس مكتملة</div>
+  </header>
 
-    <div class="progress-box">
-      <div class="progress-top">
-        <span>تقدمك في الوحدة الأولى</span>
-        <strong id="progressText">0 / 5 دروس</strong>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
+  <nav class="lesson-nav" id="lessonNav"></nav>
+
+  <section class="hero-card">
+    <div class="meta-row">
+      <span class="badge" id="lessonBadge">المستوى A1 • الدرس 1</span>
+      <span class="badge dur" id="lessonDuration">~3:30 دقيقة</span>
     </div>
+    <h2 id="lessonTitle"></h2>
+    <p class="hero-en" id="lessonEnTitle"></p>
+    <p class="hero-goal" id="lessonGoal"></p>
+  </section>
 
-    <div class="lesson-nav" id="lessonNav"></div>
-
-    <div class="status-banner status-loading" id="audioStatus">
-      ⏳ جاري تحميل ملف الصوت البشري...
+  <section class="player-card">
+    <div class="audio-status loading" id="audioStatus">
+      <span id="audioStatusText">⏳ جاري تجهيز ملف الصوت...</span>
+      <span id="audioFileTag" style="font-size:.74rem;opacity:.85;direction:ltr"></span>
     </div>
-
-    <div class="player-card">
-      <div class="lesson-title-en" id="titleEn"></div>
-      <div class="lesson-title-ar" id="titleAr"></div>
-
-      <audio id="audioEl" preload="metadata"></audio>
-
-      <div class="seek-row">
-        <span class="time-txt" id="curTime">0:00</span>
-        <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1" />
-        <span class="time-txt" id="durTime">0:00</span>
-      </div>
-
-      <div class="controls-row">
-        <button class="ctrl-btn" id="rewBtn" title="رجوع 5 ثواني">-5s ⏪</button>
-        <button class="ctrl-btn play-main" id="playBtn">▶ تشغيل</button>
-        <button class="ctrl-btn" id="fwdBtn" title="تقديم 5 ثواني">⏩ +5s</button>
-        <button class="ctrl-btn" id="loopBtn" title="تكرار للتقليد">🔁</button>
-      </div>
-
-      <div class="speed-row">
-        <button class="speed-btn" data-speed="0.75">0.75x بطيء</button>
-        <button class="speed-btn" data-speed="0.9">0.9x</button>
-        <button class="speed-btn active" data-speed="1">1.0x طبيعي</button>
-        <button class="speed-btn" data-speed="1.15">1.15x سريع</button>
-      </div>
+    <audio id="audioPlayer" preload="metadata"></audio>
+    <input type="range" id="seekBar" class="seek-bar" min="0" max="100" value="0" step="0.1"/>
+    <div class="time-row"><span id="currentTime">00:00</span><span id="totalTime">00:00</span></div>
+    <div class="controls-row">
+      <button class="ctrl-btn" id="skipBackBtn" type="button">⏪ 10ث</button>
+      <button class="play-btn" id="playPauseBtn" type="button" aria-label="تشغيل أو إيقاف">▶</button>
+      <button class="ctrl-btn" id="skipFwdBtn" type="button">10ث ⏩</button>
     </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="quiz">🎯 أسئلة الفهم</button>
-      <button class="tab-btn" data-tab="script">📝 النص والترجمة</button>
-      <button class="tab-btn" data-tab="traps">🔥 فخاخ النطق</button>
-    </div>
-
-    <div class="panel active" id="panel-quiz"></div>
-
-    <div class="panel" id="panel-script">
-      <div class="transcript-tools">
-        <button class="tool-btn on" id="blurToggle">👁️ إظهار / إخفاء النص</button>
-        <button class="tool-btn" id="arToggle">🌐 إظهار الترجمة العربية</button>
+    <div class="speed-row">
+      <div class="speed-group">
+        <span class="speed-label">السرعة:</span>
+        <button class="speed-btn" data-speed="0.75" type="button">0.75x</button>
+        <button class="speed-btn" data-speed="0.85" type="button">0.85x</button>
+        <button class="speed-btn active" data-speed="1" type="button">1x</button>
+        <button class="speed-btn" data-speed="1.15" type="button">1.15x</button>
       </div>
-      <div class="dialogue-list blurred" id="dialogueList"></div>
+      <button class="loop-btn" id="loopBtn" type="button">🔁 تكرار: متوقف</button>
     </div>
+    <div class="missing-box" id="missingBox">
+      <div>لم يتم العثور على ملف الصوت <code id="expectedFileCode"></code> في مجلد <code>audio/a1</code>.</div>
+      <button class="tts-btn" id="ttsFallbackBtn" type="button">🔊 تشغيل القصة مؤقتاً بصوت المتصفح (بديل)</button>
+    </div>
+  </section>
 
-    <div class="panel" id="panel-traps"></div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="guide" type="button">🎧 دليل الحلقة</button>
+    <button class="tab-btn" data-tab="script" type="button">📖 النص والترجمة</button>
+    <button class="tab-btn" data-tab="traps" type="button">🎯 فخاخ النطق</button>
+    <button class="tab-btn" data-tab="quiz" type="button">✅ اختبار الفهم</button>
+  </div>
 
-    <div class="footer-actions">
-      <button class="action-btn btn-complete" id="completeBtn">✓ علّم الدرس كمكتمل</button>
-      <button class="action-btn btn-next" id="nextBtn">الدرس التالي ←</button>
+  <div class="panel active" id="panel-guide">
+    <h3 class="sec-title">خطة المذاكرة السريعة (5 دقائق)</h3>
+    <ol class="steps-list">
+      <li><strong>استماع أعمى أولاً:</strong> شغّل الصوت واسمع الحلقة مرة كاملة من غير ما تبص على النص — ركّز بس تفهم الفكرة العامة.</li>
+      <li><strong>فخاخ النطق:</strong> افتح تبويب «🎯 فخاخ النطق» عشان تشوف إزاي الأمريكيين بيختصروا الكلمات.</li>
+      <li><strong>النص والترديد (Shadowing):</strong> افتح النص الإنجليزي، وارجع 10 ثواني وردد الجمل بصوت عالي مع المذيع.</li>
+      <li><strong>اختبار الفهم:</strong> حل الـ 3 أسئلة عشان تثبّت الدرس وتعلمه كمكتمل.</li>
+    </ol>
+    <h3 class="sec-title">أهم كلمات الحلقة</h3>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </div>
+
+  <div class="panel" id="panel-script">
+    <div class="toggle-bar">
+      <button class="toggle-chip on" id="toggleEnBtn" type="button">🇬🇧 إخفاء/إظهار الإنجليزي</button>
+      <button class="toggle-chip on" id="toggleArBtn" type="button">🇪🇬 إخفاء/إظهار الترجمة</button>
+    </div>
+    <h3 class="sec-title">قصة الحلقة كاملة</h3>
+    <div id="storyContainer"></div>
+    <div class="shadow-box">
+      <h3 class="sec-title">🗣️ جمل الترديد الأساسية (Listen &amp; Repeat)</h3>
+      <div id="shadowContainer"></div>
     </div>
   </div>
 
-  <script>
-    const LESSONS = [
-      {
-        id: "a1_01",
-        num: 1,
-        shortTitle: "1. الكافيه",
-        titleEn: "Lesson 1: Ordering Coffee at a Café",
-        titleAr: "الدرس الأول: طلب قهوة في كافيه",
-        audio: "audio/a1/a1_01.mp3",
-        lines: [
-          { s: 1, name: "Barista", en: "Hi there! What can I get for you today?", ar: "أهلاً! أقدر أجهزلك إيه النهاردة؟" },
-          { s: 2, name: "Customer", en: "Hi! Can I get a medium iced latte, please?", ar: "أهلاً! ممكن آيس لاتيه وسط، لو سمحت؟" },
-          { s: 1, name: "Barista", en: "Sure thing. Would you like any sugar or flavoring with that?", ar: "بالتأكيد. تحب تضيف سكر أو أي نكهة معاه؟" },
-          { s: 2, name: "Customer", en: "Just a little bit of vanilla, please.", ar: "شوية فانيليا بس، لو سمحت." },
-          { s: 1, name: "Barista", en: "Got it. Is that for here or to go?", ar: "تمام. هتشربه هنا ولا تيك أواي؟" },
-          { s: 2, name: "Customer", en: "To go, please. How much is it?", ar: "تيك أواي، لو سمحت. حسابه كام؟" },
-          { s: 1, name: "Barista", en: "That'll be four dollars and fifty cents.", ar: "حسابه أربعة دولار وخمسين سنت." },
-          { s: 2, name: "Customer", en: "Here you go. Thanks a lot!", ar: "اتفضل. شكراً جزيلاً!" }
-        ],
-        traps: [
-          { phrase: "What can I get for you?", sound: "Whadd-can-I get fer-ya?", note: "كلمة for you بتتخطف بسرعة جداً وبتتسمع fer-ya في الكلام الأمريكي اليومي." },
-          { phrase: "Would you like", sound: "Woo-joo like", note: "حرف d مع y بيندمجوا ويدوا صوت j خفيف (Woo-joo)." },
-          { phrase: "a little bit of", sound: "a liddle bid-ov", note: "حرف الـ t بيتحول لصوت d خفيف وسريع (Flap T)." },
-          { phrase: "for here or to go?", sound: "fer here er ta go?", note: "السؤال الأشهر في أي مطعم أو كافيه أمريكي (هنا ولا تيك أواي)." }
-        ],
-        quiz: [
-          {
-            q: "1. What drink did the customer order?",
-            options: ["A hot black coffee", "A medium iced latte", "A large green tea"],
-            ans: 1
-          },
-          {
-            q: "2. Is the order for here or to go?",
-            options: ["For here", "To go", "He didn't say"],
-            ans: 1
-          }
-        ]
-      },
-      {
-        id: "a1_02",
-        num: 2,
-        shortTitle: "2. جار جديد",
-        titleEn: "Lesson 2: Introducing Yourself to a New Neighbor",
-        titleAr: "الدرس الثاني: التعارف مع جار جديد",
-        audio: "audio/a1/a1_02.mp3",
-        lines: [
-          { s: 1, name: "Tom", en: "Hi! Are you my new neighbor?", ar: "أهلاً! إنتِ جارتي الجديدة؟" },
-          { s: 2, name: "Sara", en: "Yes, I am! I just moved in today. My name is Sara.", ar: "أيوه! أنا لسه ناقلة النهاردة. اسمي سارة." },
-          { s: 1, name: "Tom", en: "Nice to meet you, Sara. I'm Tom. I live right next door.", ar: "تشرفت بمعرفتك يا سارة. أنا توم، ساكن في الشقة اللي جنبك على طول." },
-          { s: 2, name: "Sara", en: "Nice to meet you too, Tom. Where are you from?", ar: "أنا كمان تشرفت بمعرفتك يا توم. إنت منين؟" },
-          { s: 1, name: "Tom", en: "I'm from Chicago. How about you?", ar: "أنا من شيكاغو. وإنتِ؟" },
-          { s: 2, name: "Sara", en: "I'm from Texas, so this city is totally new for me.", ar: "أنا من تكساس، فالمدينة دي جديدة عليا تماماً." },
-          { s: 1, name: "Tom", en: "Welcome to the building! If you need anything, just knock on my door.", ar: "أهلاً بيكي في العمارة! لو احتجتي أي حاجة، اخبطي على بابي علطول." },
-          { s: 2, name: "Sara", en: "That's so kind. Thanks a lot! See you around, Tom.", ar: "ده ذوق جداً منك. شكراً جزيلاً! أشوفك قريب يا توم." }
-        ],
-        traps: [
-          { phrase: "Nice to meet you", sound: "Nice-ta mee-chu", note: "حرف t في meet مع y في you بيقلبوا صوت ch." },
-          { phrase: "How about you?", sound: "How-a-bou-chu?", note: "نفس القاعدة: about you بتندمج وتتنطق a-bou-chu." },
-          { phrase: "just moved in", sound: "jus moved-in", note: "حرف t في just بيختفي تقريباً وسط الكلام السريع." },
-          { phrase: "Thanks a lot", sound: "Thank-sa-lot", note: "التلات كلمات بيتربطوا كأنهم كلمة واحدة متصلة." }
-        ],
-        quiz: [
-          {
-            q: "1. Where is Tom from?",
-            options: ["Texas", "Chicago", "New York"],
-            ans: 1
-          },
-          {
-            q: "2. Did Sara live in the building for a long time?",
-            options: ["Yes, two years", "No, she just moved in today", "She moved in last month"],
-            ans: 1
-          }
-        ]
-      },
-      {
-        id: "a1_03",
-        num: 3,
-        shortTitle: "3. الاتجاهات",
-        titleEn: "Lesson 3: Asking for Directions on the Street",
-        titleAr: "الدرس الثالث: السؤال عن الاتجاهات في الشارع",
-        audio: "audio/a1/a1_03.mp3",
-        lines: [
-          { s: 1, name: "Woman", en: "Excuse me! Is there a pharmacy near here?", ar: "لو سمحت! في صيدلية قريبة من هنا؟" },
-          { s: 2, name: "Man", en: "Yeah, there's a big one just two blocks away.", ar: "أيوه، في واحدة كبيرة على بُعد شارعين بس." },
-          { s: 1, name: "Woman", en: "Oh, great. How do I get there?", ar: "ممتاز. أروحلها إزاي؟" },
-          { s: 2, name: "Man", en: "Walk straight down this street until you see a bank.", ar: "امشي على طول في الشارع ده لحد ما تشوفي بنك." },
-          { s: 1, name: "Woman", en: "Okay, straight down to the bank. Then what?", ar: "تمام، على طول لحد البنك. وبعدين؟" },
-          { s: 2, name: "Man", en: "Turn left at the traffic light. It's right across from the park. You can't miss it.", ar: "لفي شمال عند إشارة المرور. هتلاقيها قدام الحديقة بالظبط، واضحة جداً ومستحيل تتوهي عنها." },
-          { s: 1, name: "Woman", en: "Got it! Thank you so much for your help.", ar: "فهمت! شكراً جداً على مساعدتك." },
-          { s: 2, name: "Man", en: "You're welcome. Have a good day!", ar: "العفو. أتمنالك يوم سعيد!" }
-        ],
-        traps: [
-          { phrase: "How do I", sound: "How-doo-I", note: "بتتخطف بسرعة من غير وقفة بين الكلمات." },
-          { phrase: "across from", sound: "across fr'm", note: "كلمة from بتتخفف جداً وسط الجملة." },
-          { phrase: "You can't miss it", sound: "You can(t) miss-it", note: "تعبير أمريكي معناه واضحة ومستحيل تتوه عنها، وحرف t في can't بيقف من غير نفس (Stop T)." }
-        ],
-        quiz: [
-          {
-            q: "1. Where should she turn left?",
-            options: ["At the supermarket", "At the traffic light", "At the park entrance"],
-            ans: 1
-          },
-          {
-            q: "2. What is right across from the pharmacy?",
-            options: ["The bank", "The hotel", "The park"],
-            ans: 2
-          }
-        ]
-      },
-      {
-        id: "a1_04",
-        num: 4,
-        shortTitle: "4. السوبر ماركت",
-        titleEn: "Lesson 4: Buying Groceries at the Supermarket",
-        titleAr: "الدرس الرابع: الشراء من السوبر ماركت",
-        audio: "audio/a1/a1_04.mp3",
-        lines: [
-          { s: 1, name: "Customer", en: "Excuse me, where can I find the eggs?", ar: "لو سمحتي، ألاقي البيض فين؟" },
-          { s: 2, name: "Staff", en: "They're in aisle four, right next to the milk.", ar: "موجود في الممر رقم أربعة، جنب اللبن على طول." },
-          { s: 1, name: "Customer", en: "Thanks! Do you have any fresh bread today?", ar: "شكراً! عندكم عيش طازة النهاردة؟" },
-          { s: 2, name: "Staff", en: "Yes, the bakery is in the back corner, on the left.", ar: "أيوه، المخبز في الركن اللي ورا على الشمال." },
-          { s: 1, name: "Customer", en: "Awesome. And how much are these apples?", ar: "رائع. والتفاح ده بكام؟" },
-          { s: 2, name: "Staff", en: "Let me check. They're two dollars a pound.", ar: "خليني أتأكد. سعره اتنين دولار للرطل." },
-          { s: 1, name: "Customer", en: "Perfect, I'll take a small bag of them. That's everything.", ar: "ممتاز، هاخد كيس صغير منه. كده تمام." },
-          { s: 2, name: "Staff", en: "Great! Let me know if you need help finding anything else.", ar: "تمام! قولي لو احتجت مساعدة تلاقي أي حاجة تانية." }
-        ],
-        traps: [
-          { phrase: "aisle", sound: "eye-ul (آيل)", note: "حرف s صامت تماماً، ومعناها ممر السوبر ماركت." },
-          { phrase: "Let me", sound: "Lemme", note: "في الأمريكي الطبيعي بتتسمع Lemme check / Lemme know." },
-          { phrase: "two dollars a pound", sound: "two dollar-za pound", note: "أداة a بتتلزق في آخر dollars وتتنطق متصلة." }
-        ],
-        quiz: [
-          {
-            q: "1. Which aisle are the eggs in?",
-            options: ["Aisle two", "Aisle four", "Aisle six"],
-            ans: 1
-          },
-          {
-            q: "2. How much are the apples?",
-            options: ["Two dollars a pound", "Four dollars a pound", "One dollar a bag"],
-            ans: 0
-          }
-        ]
-      },
-      {
-        id: "a1_05",
-        num: 5,
-        shortTitle: "5. الكاشير",
-        titleEn: "Lesson 5: Paying at the Checkout Counter",
-        titleAr: "الدرس الخامس: الدفع عند الكاشير",
-        audio: "audio/a1/a1_05.mp3",
-        lines: [
-          { s: 1, name: "Cashier", en: "Hi! Did you find everything okay today?", ar: "أهلاً! لقيت كل الحاجات اللي محتاجها النهاردة؟" },
-          { s: 2, name: "Customer", en: "Yes, I did. Just these few items.", ar: "أيوه، الحمد لله. هما الشوية دول بس." },
-          { s: 1, name: "Cashier", en: "Do you need a bag? They're ten cents each.", ar: "محتاج شنطة؟ الواحدة بـ 10 سنت." },
-          { s: 2, name: "Customer", en: "No thanks, I brought my own bag.", ar: "لا شكراً، أنا جايب شنطتي معايا." },
-          { s: 1, name: "Cashier", en: "Awesome. Your total comes to twelve dollars and fifty cents.", ar: "ممتاز. إجمالي الحساب 12 دولار و50 سنت." },
-          { s: 2, name: "Customer", en: "Can I pay with my card?", ar: "ينفع أدفع بالفيزا؟" },
-          { s: 1, name: "Cashier", en: "Of course. Just tap it on the screen right here.", ar: "طبعاً. بس لمّس الكارت على الشاشة هنا." },
-          { s: 2, name: "Customer", en: "All set. Could I get a receipt, please?", ar: "كده تمام. ممكن الإيصال، لو سمحتي؟" },
-          { s: 1, name: "Cashier", en: "Here you go. Have a great rest of your day!", ar: "اتفضل. أتمنالك بقية يوم سعيد!" }
-        ],
-        traps: [
-          { phrase: "Did you", sound: "Di-joo", note: "حرف d مع y بيندمجوا ويدوا صوت j (Di-joo find everything?)." },
-          { phrase: "twelve dollars and fifty cents", sound: "twelve dollars 'n fifty cents", note: "كلمة and بتتحول لحرف n خفيف وسريع وسط الأرقام." },
-          { phrase: "Could I", sound: "Coo-dai", note: "بتتقال كأنها كلمة واحدة متصلة." },
-          { phrase: "receipt", sound: "ri-seet", note: "حرف p صامت تماماً ومبيتنطقش." }
-        ],
-        quiz: [
-          {
-            q: "1. Did the customer buy a bag?",
-            options: ["Yes, he bought one", "No, he brought his own bag", "He bought two bags"],
-            ans: 1
-          },
-          {
-            q: "2. What was the total price?",
-            options: ["$10.50", "$12.50", "$15.20"],
-            ans: 1
-          }
-        ]
-      }
-    ];
+  <div class="panel" id="panel-traps">
+    <h3 class="sec-title">أهم 4 فخاخ نطق أمريكي في الحلقة</h3>
+    <div id="trapsContainer"></div>
+  </div>
 
-    let currentIdx = 0;
-    let useFallbackTTS = false;
-    let isLoop = false;
-    let currentSpeed = 1;
-    let isBlurred = true;
-    let showAr = false;
-    let completed = JSON.parse(localStorage.getItem("us_listening_done") || "[]");
+  <div class="panel" id="panel-quiz">
+    <h3 class="sec-title">اختبر فهمك للحلقة</h3>
+    <div id="quizContainer"></div>
+    <div class="quiz-footer">
+      <div class="score-banner" id="scoreBanner">أجب على الأسئلة الثلاثة لمعرفة نتيجتك</div>
+      <button class="complete-btn" id="completeBtn" type="button">✔ تحديد الدرس كمكتمل</button>
+    </div>
+  </div>
+</div>
 
-    const audio = document.getElementById("audioEl");
-    const playBtn = document.getElementById("playBtn");
-    const seekBar = document.getElementById("seekBar");
-    const curTime = document.getElementById("curTime");
-    const durTime = document.getElementById("durTime");
-    const audioStatus = document.getElementById("audioStatus");
+<script>
+const LESSONS = [
+  {
+    id: 1, shortTitle: "1. الكافيه", title: "القهوة الصباحية في الكافيه", enTitle: "Morning Coffee at the Café", level: "A1", durationHint: "~3:30 دقيقة",
+    expectedFile: "audio/a1/a1_01.mp3. (1).mp3",
+    audioCandidates: ["audio/a1/a1_01.mp3.%20(1).mp3", "audio/a1/a1_01.mp3", "audio/a1/a1_01%20(1).mp3"],
+    goal: "تتعلّم إزاي تطلب قهوة وأكل في كافيه أمريكي، وتلقط أسرع اختصارات النطق اللي بيقولها الباريستا كل يوم.",
+    vocab: [
+      {en:"iced latte",ar:"لاتيه مثلج"},{en:"flavoring",ar:"نكهة / إضافة طعم"},{en:"blueberry muffin",ar:"مافن بالتوت الأزرق"},
+      {en:"for here or to go",ar:"هنا ولا تيك أواي؟"},{en:"running late",ar:"متأخر على موعدي"},{en:"pickup counter",ar:"كاونتر استلام الطلب"}
+    ],
+    story: [
+      {en:"It’s Monday morning at seven thirty, and I’m still half asleep. I definitely need coffee before work, so I stop by my favorite neighborhood café down the street.",ar:"الوقت صباح الاثنين الساعة السابعة والنصف، وما زلت نصف نائم. أحتاج بالتأكيد إلى قهوة قبل العمل، لذا أمرّ على مقهى الحي المفضل لديّ في آخر الشارع."},
+      {en:"When I push open the door, the smell of fresh coffee hits me right away. There’s a short line of three people, and it moves pretty fast. A minute later, it’s my turn.",ar:"عندما أدفع الباب لأفتحه، تستقبلني رائحة القهوة الطازجة فوراً. يوجد طابور قصير من ثلاثة أشخاص، ويتحرك بسرعة كبيرة. بعد دقيقة، يأتي دوري."},
+      {en:"The barista smiles warmly and says, \"Hi there! What can I get for you today?\"",ar:"تبتسم صانعة القهوة بدفء وتقول: «أهلاً بك! ماذا يمكنني أن أُحضر لك اليوم؟»"},
+      {en:"I look up at the menu board and say, \"Hi! Can I get a medium iced latte, please?\"",ar:"أنظر إلى لوحة القائمة وأقول: «مرحباً! هل يمكنني الحصول على لاتيه مثلج وسط من فضلك؟»"},
+      {en:"\"Sure thing,\" she says, typing it into the screen. \"Would you like any sugar or flavoring with that?\"",ar:"تقول وهي تسجل الطلب على الشاشة: «بكل تأكيد. هل ترغب في أي سكر أو نكهة معه؟»"},
+      {en:"\"Just a little bit of vanilla, please,\" I reply. \"Nothing too sweet.\"",ar:"أجيب: «فقط القليل من الفانيليا من فضلك. لا أريد شيئاً حلواً جداً.»"},
+      {en:"\"Got it. Anything to eat this morning? Our blueberry muffins just came out of the oven.\"",ar:"«فهمت. هل تريد أي شيء للأكل هذا الصباح؟ مافن التوت الأزرق لدينا خرج لتوه من الفرن.»"},
+      {en:"That sounds too good to pass up, so I say, \"Ooh, yes, I’ll take one blueberry muffin too.\"",ar:"يبدو ذلك لذيذاً جداً لا يمكن تفويته، فأقول: «أوه، نعم، سآخذ واحدة من مافن التوت الأزرق أيضاً.»"},
+      {en:"She grabs a paper bag and asks, \"Is that for here or to go?\"",ar:"تمسك كيساً ورقياً وتسأل: «هل الطلب لتتناوله هنا أم سفري (تيك أواي)؟»"},
+      {en:"\"To go, please. I’m running a little late for work. How much is it?\"",ar:"«سفري من فضلك. أنا متأخر قليلاً عن العمل. كم الحساب؟»"},
+      {en:"\"Your total comes to seven dollars and fifty cents.\"",ar:"«إجمالي حسابك سبعة دولارات وخمسون سنتاً.»"},
+      {en:"I tap my card on the reader, grab my warm muffin, and wait by the pickup counter. Two minutes later, she calls my name and hands me my iced latte. \"Here you go! Have a great Monday!\"",ar:"أمرّر بطاقتي على جهاز الدفع، وآخذ المافن الدافئ، وأنتظر عند كاونتر الاستلام. بعد دقيقتين، تنادي اسمي وتناولني اللاتيه المثلج: «تفضل! أتمنى لك يوم اثنين رائعاً!»"},
+      {en:"\"Thanks a lot! You too,\" I say, heading out the door ready to start my day.",ar:"أقول: «شكراً جزيلاً! ولكِ أيضاً»، ثم أخرج من الباب مستعداً لبدء يومي."}
+    ],
+    shadowing: [
+      {en:"What can I get for you?",ar:"ماذا أحضر لك؟"},{en:"Can I get a medium iced latte, please?",ar:"ممكن لاتيه مثلج وسط لو سمحت؟"},
+      {en:"Would you like any sugar?",ar:"هل تريد أي سكر؟"},{en:"Just a little bit of vanilla.",ar:"فقط القليل من الفانيليا."},
+      {en:"Is that for here or to go?",ar:"هنا أم سفري؟"},{en:"I’m running a little late.",ar:"أنا متأخر قليلاً."}
+    ],
+    traps: [
+      {written:"What can I get for you?",spoken:"What can I get fer-ya?",arabicApprox:"وات كان آي جِت فِر-يا؟",note:"في الكلام الأمريكي الطبيعي، كلمة for you بتندمج بسرعة وتتنطق «فِر-يا» مش «فور يو» ببطء."},
+      {written:"Would you like",spoken:"Woo-joo like",arabicApprox:"وُودچو لايك",note:"لما حرف D في آخر Would يقابل Y في أول you، بيتحولوا مع بعض لصوت «چ» خفيف (Woo-joo)."},
+      {written:"a little bit of",spoken:"a liddle bid-ov",arabicApprox:"أَ ليدِل بِد-أوڤ",note:"قاعدة الـ Flap T الأمريكية: حرف الـ T بين صوتين متحركين بيتحول لصوت D خفيفة وسريعة جداً."},
+      {written:"for here or to go?",spoken:"fer here er ta go?",arabicApprox:"فِر هير إر تَ جو؟",note:"الكلمات الصغيرة زي for و or و to بتختصر وتبقى خفيفة وسريعة جداً وسط الجملة."}
+    ],
+    quiz: [
+      {q:"ماذا طلب المتحدث للأكل بجانب اللاتيه المثلج؟",options:["كرواسون بالشوكولاتة","مافن بالتوت الأزرق (Blueberry muffin)","ساندوتش جبنة","لم يطلب طعاماً"],answer:1},
+      {q:"هل كان الطلب للأكل في الكافيه أم سفري (To go)؟",options:["للأكل في الكافيه","سفري (To go) لأنه متأخر عن العمل","توصيل للمنزل","غير مذكور"],answer:1},
+      {q:"كم كان إجمالي الحساب؟",options:["5 دولارات","7 دولارات و50 سنتاً","10 دولارات","12 دولاراً"],answer:1}
+    ]
+  },
+  {
+    id: 2, shortTitle: "2. جار جديد", title: "التعارف مع جار جديد", enTitle: "Meeting a New Neighbor", level: "A1", durationHint: "~4:30 دقيقة",
+    expectedFile: "audio/a1/a1_02 (1).mp3",
+    audioCandidates: ["audio/a1/a1_02%20(1).mp3", "audio/a1/a1_02.mp3", "audio/a1/a1_02%20(2).mp3"],
+    goal: "تتعلّم تعبيرات التعارف الودودة مع الجيران أو الناس الجدد، وإزاي الأمريكيين بيدمجوا جمل التحية المشهورة.",
+    vocab: [
+      {en:"neighbor",ar:"جار"},{en:"apartment",ar:"شقة"},{en:"third floor",ar:"الطابق الثالث"},
+      {en:"right next door",ar:"في الشقة المجاورة مباشرة"},{en:"knock on my door",ar:"اطرق بابي"},{en:"See you around!",ar:"أراك قريباً!"}
+    ],
+    story: [
+      {en:"It is Saturday afternoon. I have a new apartment on the third floor. There are many big boxes. I am very tired.",ar:"الوقت بعد ظهر يوم السبت. لديّ شقة جديدة في الطابق الثالث. هناك الكثير من الصناديق الكبيرة. أنا متعبة جداً."},
+      {en:"I open my door to get one last box. The door next to mine opens too. A friendly man smiles at me. He says, \"Hi! Are you my new neighbor?\"",ar:"أفتح بابي لأحضر آخر صندوق. الباب المجاور لبابي يُفتح أيضاً. يبتسم لي رجل ودود ويقول: «مرحباً! هل أنتِ جارتي الجديدة؟»"},
+      {en:"I smile and say, \"Yes, I am! I moved in this morning. My name is Sara.\"",ar:"أبتسم وأقول: «نعم! انتقلت إلى هنا هذا الصباح. اسمي سارة.»"},
+      {en:"He says, \"Nice to meet you, Sara. I am Tom. I live right next door in apartment three-B.\"",ar:"يقول: «تشرفت بمعرفتك يا سارة. أنا توم. أسكن في الشقة المجاورة مباشرة، شقة 3B.»"},
+      {en:"I say, \"Nice to meet you too, Tom. How long have you lived in this building?\"",ar:"أقول: «تشرفت بمعرفتك أيضاً يا توم. منذ متى وأنت تسكن في هذا المبنى؟»"},
+      {en:"Tom says, \"About two years. It is a very quiet place. Everyone here is nice. Where are you from?\"",ar:"يقول توم: «حوالي سنتين. إنه مكان هادئ جداً. الجميع هنا لطيفون. من أين أنتِ؟»"},
+      {en:"I say, \"I am from Texas. I moved here for a new job. How about you?\"",ar:"أقول: «أنا من تكساس. انتقلت إلى هنا من أجل وظيفة جديدة. ماذا عنك؟»"},
+      {en:"Tom says, \"I am from Chicago. Let me help you with those boxes.\"",ar:"يقول توم: «أنا من شيكاغو. دعيني أساعدك في حمل تلك الصناديق.»"},
+      {en:"I say, \"Oh, thank you so much! You are very kind.\"",ar:"أقول: «أوه، شكراً جزيلاً لك! أنت لطيف جداً.»"},
+      {en:"Tom puts the boxes in my kitchen. He says, \"Welcome to the building, Sara! Knock on my door if you need help.\"",ar:"يضع توم الصناديق في مطبخي ويقول: «أهلاً بكِ في المبنى يا سارة! اطرقي بابي إذا احتجتِ أي مساعدة.»"},
+      {en:"I say, \"Thanks a lot, Tom! See you around!\" — Tom smiles and says, \"See you around, Sara!\"",ar:"أقول: «شكراً جزيلاً يا توم! أراك قريباً!» — يبتسم توم ويقول: «أراكِ قريباً يا سارة!»"}
+    ],
+    shadowing: [
+      {en:"Are you my new neighbor?",ar:"هل أنت جاري الجديد؟"},{en:"Nice to meet you.",ar:"تشرفت بمعرفتك."},
+      {en:"I live right next door.",ar:"أسكن في الشقة المجاورة مباشرة."},{en:"Where are you from?",ar:"من أين أنت؟"},
+      {en:"How about you?",ar:"ماذا عنك؟"},{en:"Thanks a lot! See you around!",ar:"شكراً جزيلاً! أراك قريباً!"}
+    ],
+    traps: [
+      {written:"Nice to meet you",spoken:"Nice-ta mee-chu",arabicApprox:"نايس-تَ ميتشو",note:"التقاء الـ T في آخر meet مع الـ Y في أول you بيطلع صوت «تش» (mee-chu)، وكلمة to بتبقى «تَ» خفيفة."},
+      {written:"How about you?",spoken:"How a-bou-chu?",arabicApprox:"هاو أباوتشو؟",note:"نفس القاعدة: حرف الـ T في about مع الـ Y في you بيتحولوا لصوت «تش» سلس جداً."},
+      {written:"Let me help you",spoken:"Lemme help ya",arabicApprox:"لِمي هِلب يَ",note:"في الكلام الأمريكي اليومي، Let me بتندمج وتتنطق بسرعة «لِمي» (Lemme)."},
+      {written:"Knock on my door",spoken:"Nok-on my door",arabicApprox:"نوك-أون ماي دور",note:"حرف الـ K الأول في كلمة knock صامت تماماً وميتنطقش أبداً، و knock بيلزق في on."}
+    ],
+    quiz: [
+      {q:"لماذا انتقلت سارة إلى هذه المدينة الجديدة؟",options:["للدراسة في الجامعة","من أجل وظيفة جديدة","للزواج","للسياحة فقط"],answer:1},
+      {q:"من أين توم في الأصل؟",options:["تكساس","نيويورك","شيكاغو","لوس أنجلوس"],answer:2},
+      {q:"منذ متى يسكن توم في هذا المبنى؟",options:["منذ أسبوع","منذ ستة أشهر","منذ حوالي سنتين","منذ عشر سنوات"],answer:2}
+    ]
+  },
+  {
+    id: 3, shortTitle: "3. الاتجاهات", title: "السؤال عن الاتجاهات في الشارع", enTitle: "Asking for Directions", level: "A1", durationHint: "~4:30 دقيقة",
+    expectedFile: "audio/a1/a1_03 (1).mp3",
+    audioCandidates: ["audio/a1/a1_03%20(1).mp3", "audio/a1/a1_03.mp3", "audio/a1/a1_03%20(2).mp3"],
+    goal: "تتعلّم إزاي تسأل أي شخص في الشارع عن مكان وتفهم وصف الاتجاهات الأساسية بوضوح وبطء (مستوى A1 صافي).",
+    vocab: [
+      {en:"pharmacy",ar:"صيدلية"},{en:"medicine",ar:"دواء"},{en:"walk straight",ar:"امشِ على طول / بشكل مستقيم"},
+      {en:"turn left",ar:"اتجه يساراً"},{en:"on your right",ar:"على يمينك"},{en:"across from",ar:"مقابل / في وشّ"}
+    ],
+    story: [
+      {en:"It is Tuesday afternoon. I am walking in the city. I do not know this street. I need some medicine. I want to find a pharmacy. I look at my phone, but my phone is dead. I have no map.",ar:"الوقت بعد ظهر يوم الثلاثاء. أنا أمشي في المدينة. لا أعرف هذا الشارع. أحتاج إلى بعض الدواء. أريد أن أجد صيدلية. أنظر إلى هاتفي، لكن بطاريته فارغة تماماً. ليس لديّ خريطة."},
+      {en:"I see a friendly man on the street. He is walking with his dog. I walk to him and say, \"Excuse me. Is there a pharmacy near here?\"",ar:"أرى رجلاً ودوداً في الشارع. إنه يتمشى مع كلبه. أمشي إليه وأقول: «لو سمحت. هل توجد صيدلية قريبة من هنا؟»"},
+      {en:"The man smiles and says, \"Yes! There is a big pharmacy near here.\"",ar:"يبتسم الرجل ويقول: «نعم! توجد صيدلية كبيرة قريبة من هنا.»"},
+      {en:"I ask, \"How do I get there?\"",ar:"أسأل: «كيف أصل إلى هناك؟»"},
+      {en:"He points down the street. He says, \"It is very easy. Walk straight down this street. You will see a big bank on your right.\"",ar:"يشير إلى امتداد الشارع ويقول: «الأمر سهل جداً. امشِ بشكل مستقيم في هذا الشارع. سترى بنكاً كبيراً على يمينك.»"},
+      {en:"I say, \"Okay. Walk straight to the bank. Then what?\"",ar:"أقول: «حسناً. أمشي مستقيماً حتى البنك. ثم ماذا؟»"},
+      {en:"He says, \"Turn left at the bank. Walk for one minute. The pharmacy is on the left. It has a big green sign. It is across from the park.\"",ar:"يقول: «اتجه يساراً عند البنك. امشِ لمدة دقيقة واحدة. الصيدلية على اليسار. لها لافتة خضراء كبيرة. إنها مقابل الحديقة.»"},
+      {en:"I smile and say, \"Thank you very much!\" — He says, \"You are welcome. Have a nice day!\"",ar:"أبتسم وأقول: «شكراً جزيلاً لك!» — فيقول: «على الرحب والسعة. أتمنى لك يوماً لطيفاً!»"},
+      {en:"I walk straight, turn left, and find the pharmacy. It is so easy!",ar:"أمشي بشكل مستقيم، ثم أتجه يساراً، وأجد الصيدلية. الأمر سهل جداً!"}
+    ],
+    shadowing: [
+      {en:"Excuse me.",ar:"لو سمحت / عفواً."},{en:"Is there a pharmacy near here?",ar:"هل توجد صيدلية قريبة من هنا؟"},
+      {en:"How do I get there?",ar:"كيف أصل إلى هناك؟"},{en:"Walk straight down this street.",ar:"امشِ على طول في هذا الشارع."},
+      {en:"Turn left at the bank.",ar:"اتجه يساراً عند البنك."},{en:"It is across from the park.",ar:"إنها مقابل الحديقة."}
+    ],
+    traps: [
+      {written:"pharmacy",spoken:"FAR-ma-see",arabicApprox:"فار-مَ-سي",note:"حرفا PH في الإنجليزي بيتنطقوا دايماً زي حرف F (ف)، والتركيز الصوتي على أول مقطع."},
+      {written:"walk straight",spoken:"wawk strayt",arabicApprox:"ووك ستريت",note:"حرف L في كلمة walk صامت تماماً (ميتنطقش)، وحروف GH في كلمة straight كمان صامتة."},
+      {written:"How do I get there?",spoken:"How-doo-I get there?",arabicApprox:"هاو-دو-آي جِت ذير؟",note:"في الكلام الطبيعي، الثلاث كلمات How do I بيتقالوا ورا بعض بسلاسة من غير وقفات بينهم."},
+      {written:"across from",spoken:"a-KROSS fr'm",arabicApprox:"أكروس فْرم",note:"تعبير أمريكي أساسي معناه «في وشّ المكان / على الناحية التانية من الشارع»، وكلمة from بتتخطف بسرعة."}
+    ],
+    quiz: [
+      {q:"ما المكان الذي كان يبحث عنه المتحدث؟",options:["بنك","صيدلية (Pharmacy)","مطعم","محطة قطار"],answer:1},
+      {q:"ما لون اللافتة (Sign) الموجودة على الصيدلية؟",options:["أحمر","أزرق","أخضر (Green)","أصفر"],answer:2},
+      {q:"أين تقع الصيدلية؟",options:["مقابل الحديقة (Across from the park)","خلف البنك مباشرة","بجوار المدرسة","في المول التجاري"],answer:0}
+    ]
+  },
+  {
+    id: 4, shortTitle: "4. السوبر ماركت", title: "السوبر ماركت والكاشير", enTitle: "At the Supermarket", level: "A1", durationHint: "~4:30 دقيقة",
+    expectedFile: "audio/a1/a1_04.mp3",
+    audioCandidates: ["audio/a1/a1_04.mp3", "audio/a1/a1_04%20(1).mp3"],
+    goal: "تتعلّم إزاي تسأل عن أماكن المنتجات وأسعارها جوه السوبر ماركت وتتعامل مع الكاشير بكل سهولة.",
+    vocab: [
+      {en:"basket",ar:"سلة تسوق"},{en:"aisle",ar:"ممر (بين الرفوف)"},{en:"fresh bread",ar:"خبز طازج"},
+      {en:"a pound",ar:"باوند / رطل (حوالي نصف كيلو)"},{en:"cashier",ar:"الكاشير / أمين الصندوق"},{en:"my own bag",ar:"شنطتي الخاصة"}
+    ],
+    story: [
+      {en:"It is Sunday afternoon. My kitchen is empty. I need food for the week. I need eggs, milk, bread, and apples. I take my shopping bag and walk to the supermarket.",ar:"الوقت بعد ظهر يوم الأحد. مطبخي فارغ. أحتاج إلى طعام للأسبوع. أحتاج بيضاً وحليباً وخبزاً وتفاحاً. آخذ حقيبة التسوق وأمشي إلى السوبر ماركت."},
+      {en:"I open the door and take a small basket. First, I look for the eggs. I do not see them. I see a friendly worker. I walk to her and say, \"Excuse me. Where are the eggs?\"",ar:"أفتح الباب وآخذ سلة صغيرة. أولاً، أبحث عن البيض. لا أراه. أرى موظفة ودودة. أمشي إليها وأقول: «لو سمحتِ. أين البيض؟»"},
+      {en:"She smiles and points. She says, \"They are in aisle four. They are next to the milk.\"",ar:"تبتسم وتشير قائلة: «البيض في الممر رقم أربعة. إنه بجوار الحليب.»"},
+      {en:"I say, \"Thank you! Where is the fresh bread?\"",ar:"أقول: «شكراً لكِ! أين الخبز الطازج؟»"},
+      {en:"She says, \"The bread is in the back, on the left.\"",ar:"تقول: «الخبز في الخلف، على جهة اليسار.»"},
+      {en:"I take eggs, milk, and warm bread. Next, I go to the fruit section. I see nice red apples. I ask a worker, \"How much are the apples?\"",ar:"آخذ البيض والحليب والخبز الدافئ. بعد ذلك، أذهب إلى قسم الفاكهة. أرى تفاحاً أحمر جميلاً. أسأل موظفاً: «بكم التفاح؟»"},
+      {en:"He says, \"They are two dollars a pound.\" — I say, \"Great! I will take a small bag.\"",ar:"يقول: «سعره دولاران للباوند (الرطل).» — أقول: «رائع! سآخذ كيساً صغيراً.»"},
+      {en:"Then I go to the cashier. She smiles and asks, \"Hi! Do you need a bag?\"",ar:"ثم أذهب إلى الكاشير. تبتسم وتسأل: «أهلاً! هل تحتاج إلى كيس؟»"},
+      {en:"I say, \"No, thank you. I have my own bag.\" — She says, \"Your total is twelve dollars.\"",ar:"أقول: «لا، شكراً لكِ. معي حقيبتي الخاصة.» — فتقول: «إجمالي حسابك اثنا عشر دولاراً.»"},
+      {en:"I pay with my card and walk home happy.",ar:"أدفع ببطاقتي وأمشي عائداً إلى المنزل سعيداً."}
+    ],
+    shadowing: [
+      {en:"Where are the eggs?",ar:"أين البيض؟"},{en:"They are next to the milk.",ar:"إنهم بجوار الحليب."},
+      {en:"How much are the apples?",ar:"بكم التفاح؟"},{en:"I will take a small bag.",ar:"سآخذ كيساً صغيراً."},
+      {en:"Do you need a bag?",ar:"هل تحتاج إلى كيس؟"},{en:"I have my own bag.",ar:"معي شنطتي الخاصة."}
+    ],
+    traps: [
+      {written:"aisle four",spoken:"EYE-ul four",arabicApprox:"آيِل فور",note:"فخ شهير جداً! كلمة aisle فيها حرف S مكتوب لكنه صامت تماماً وميتنطقش أبداً."},
+      {written:"two dollars a pound",spoken:"two dollar-za pound",arabicApprox:"تو دولار-زَ باوند",note:"الأمريكيين بيستخدموا الـ Pound في وزن الخضار والفاكهة، وصوت الـ S في dollars بيلزق في a."},
+      {written:"next to",spoken:"neks-ta",arabicApprox:"نِكس-تَ",note:"لما تنتهي كلمة بـ T واللي بعدها تبدأ بـ T، بننطق T واحدة بس مش اتنين."},
+      {written:"How much are...?",spoken:"How much-er...?",arabicApprox:"هاو ماتش-إر...؟",note:"للسؤال عن سعر الجمع (زي apples أو eggs) بنستخدم How much are، وبتنطق are خفيفة جداً."}
+    ],
+    quiz: [
+      {q:"في أي ممر يوجد البيض؟",options:["الممر الأول","الممر الثاني","الممر الرابع بجوار الحليب (Aisle four)","الممر السادس"],answer:2},
+      {q:"ما سعر التفاح؟",options:["دولار واحد للباوند","دولاران للباوند (Two dollars a pound)","خمسة دولارات للباوند","اثنا عشر دولاراً"],answer:1},
+      {q:"كم كان إجمالي الفاتورة عند الكاشير؟",options:["10 دولارات","12 دولاراً (Twelve dollars)","15 دولاراً","20 دولاراً"],answer:1}
+    ]
+  },
+  {
+    id: 5, shortTitle: "5. المطعم", title: "طلب الأكل في مطعم", enTitle: "Ordering Food at a Restaurant", level: "A1", durationHint: "~4:30 دقيقة",
+    expectedFile: "audio/a1/a1_05.mp3",
+    audioCandidates: ["audio/a1/a1_05.mp3", "audio/a1/a1_05%20(1).mp3"],
+    goal: "تتعلّم خطوات طلب الأكل في مطعم أمريكي بالكامل: من حجز الطاولة لحد طلب الفاتورة والدفع.",
+    vocab: [
+      {en:"waiter",ar:"نادل / جرسون"},{en:"table for one",ar:"طاولة لشخص واحد"},{en:"menu",ar:"قائمة الطعام"},
+      {en:"chicken soup",ar:"شوربة دجاج"},{en:"the check",ar:"الفاتورة / الشيك"},{en:"leave a tip",ar:"يترك بقشيشاً"}
+    ],
+    story: [
+      {en:"It is Friday night. I am very hungry. I do not want to cook dinner tonight. I walk to a nice small restaurant near my home.",ar:"الوقت ليلة الجمعة. أنا جائع جداً. لا أريد أن أطبخ العشاء الليلة. أمشي إلى مطعم صغير لطيف بالقرب من منزلي."},
+      {en:"I open the door and smile. A friendly waiter walks to me. He says, \"Good evening! Table for one?\"",ar:"أفتح الباب وأبتسم. يمشي نحوي نادل ودود ويقول: «مساء الخير! طاولة لشخص واحد؟»"},
+      {en:"I say, \"Yes, please. A table for one.\"",ar:"أقول: «نعم من فضلك. طاولة لشخص واحد.»"},
+      {en:"He shows me a quiet table near the window. He gives me the menu and says, \"Here is the menu. What would you like to drink?\"",ar:"يريني طاولة هادئة بالقرب من النافذة. يعطيني القائمة ويقول: «تفضل القائمة. ماذا تود أن تشرب؟»"},
+      {en:"I say, \"Just water, please.\"",ar:"أقول: «ماء فقط، من فضلك.»"},
+      {en:"Two minutes later, he brings my water. He asks, \"Are you ready to order?\"",ar:"بعد دقيقتين، يحضر لي الماء ويسأل: «هل أنت مستعد للطلب؟»"},
+      {en:"I look at the menu and say, \"Yes, I am. I would like the chicken soup and a cheese sandwich, please.\"",ar:"أنظر إلى القائمة وأقول: «نعم. أود شوربة الدجاج وساندوتش جبن، من فضلك.»"},
+      {en:"He writes it down and says, \"Great choice! Anything else?\" — I say, \"No, that is all. Thank you.\"",ar:"يكتب الطلب ويقول: «اختيار رائع! أي شيء آخر؟» — أقول: «لا، هذا كل شيء. شكراً لك.»"},
+      {en:"Ten minutes later, my food comes. The soup is hot, and the sandwich is fresh. Everything tastes amazing.",ar:"بعد عشر دقائق، يصل طعامي. الشوربة ساخنة، والساندوتش طازج. طعم كل شيء رائع."},
+      {en:"When I finish eating, I say, \"Excuse me. Can I have the check, please?\"",ar:"عندما أنتهي من الأكل، أقول: «لو سمحت. هل يمكنني الحصول على الفاتورة من فضلك؟»"},
+      {en:"He brings the check. I pay fifteen dollars, leave a tip, and say, \"Thank you! The food was great.\" — He smiles and says, \"Thank you! Have a good night!\"",ar:"يحضر الفاتورة. أدفع خمسة عشر دولاراً، وأترك بقشيشاً، وأقول: «شكراً لك! كان الطعام رائعاً.» — يبتسم ويقول: «شكراً لك! أتمنى لك ليلة سعيدة!»"}
+    ],
+    shadowing: [
+      {en:"A table for one, please.",ar:"طاولة لشخص واحد من فضلك."},{en:"What would you like to drink?",ar:"ماذا تود أن تشرب؟"},
+      {en:"Just water, please.",ar:"ماء فقط من فضلك."},{en:"Are you ready to order?",ar:"هل أنت مستعد للطلب؟"},
+      {en:"I would like the chicken soup.",ar:"أود شوربة الدجاج."},{en:"Can I have the check, please?",ar:"ممكن الفاتورة لو سمحت؟"}
+    ],
+    traps: [
+      {written:"What would you like?",spoken:"What woo-joo like?",arabicApprox:"وات وودچو لايك؟",note:"أشهر سؤال في أي مطعم أمريكي — التقاء D مع Y في would you بيتنطق «وودچو»."},
+      {written:"water",spoken:"WAH-der",arabicApprox:"وادر",note:"في النطق الأمريكي (General American)، حرف T في water بيتحول لـ D خفيفة (Flap T) والـ R واضحة في الآخر."},
+      {written:"the check",spoken:"the check",arabicApprox:"ذا تشِك",note:"في أمريكا بيقولوا the check لطلب فاتورة المطعم (أما في بريطانيا بيقولوا the bill)."},
+      {written:"Anything else?",spoken:"Any-thing else?",arabicApprox:"إني-ثينج إلس؟",note:"سؤال ثابت بيقوله الجرسون أو الكاشير بعد طلبك، والرد الأشهر عليه: No, that’s all. Thanks!"}
+    ],
+    quiz: [
+      {q:"ماذا طلب المتحدث ليشرب؟",options:["عصير برتقال","قهوة ساخنة","ماء فقط (Just water)","شاي مثلج"],answer:2},
+      {q:"ماذا طلب المتحدث للأكل؟",options:["بيتزا وسلطة","شوربة دجاج وساندوتش جبن","برجر وبطاطس","مكرونة فقط"],answer:1},
+      {q:"كم دفع المتحدث قيمة الفاتورة (قبل البقشيش)؟",options:["10 دولارات","12 دولاراً","15 دولاراً (Fifteen dollars)","25 دولاراً"],answer:2}
+    ]
+  }
+];
 
-    function fmtTime(sec) {
-      if (!isFinite(sec)) return "0:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? "0" : ""}${s}`;
-    }
+const BUST=Date.now(), KEY="us_listening_a1_v3";
+let doneIds=new Set(JSON.parse(localStorage.getItem(KEY)||"[]")), curIdx=0, showEn=true, showAr=true, qAns={}, cands=[], cIdx=0, ready=false, token=0, speed=1, loop=false, ttsOn=false;
+const $=id=>document.getElementById(id);
+const audio=$("audioPlayer"), nav=$("lessonNav"), prog=$("overallProgress"), statusEl=$("audioStatus"), statusTx=$("audioStatusText"), fileTag=$("audioFileTag"), missBox=$("missingBox"), seek=$("seekBar"), curT=$("currentTime"), totT=$("totalTime"), playBtn=$("playPauseBtn"), loopBtn=$("loopBtn"), ttsBtn=$("ttsFallbackBtn"), compBtn=$("completeBtn");
 
-    function updateProgress() {
-      const doneCount = LESSONS.filter(l => completed.includes(l.id)).length;
-      document.getElementById("progressText").textContent = `${doneCount} / ${LESSONS.length} دروس`;
-      document.getElementById("progressFill").style.width = `${(doneCount / LESSONS.length) * 100}%`;
-    }
+const fmt=s=>!isFinite(s)||s<0?"00:00":String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0");
+const setStatus=(t,m,f="")=>{statusEl.className="audio-status "+t;statusTx.textContent=m;fileTag.textContent=f;};
+const stopTTS=()=>{if("speechSynthesis"in window)window.speechSynthesis.cancel();ttsOn=false;ttsBtn.textContent="🔊 تشغيل القصة مؤقتاً بصوت المتصفح (بديل)";};
 
-    function renderNav() {
-      const nav = document.getElementById("lessonNav");
-      nav.innerHTML = "";
-      LESSONS.forEach((l, i) => {
-        const isDone = completed.includes(l.id);
-        const btn = document.createElement("button");
-        btn.className = `lesson-pill ${i === currentIdx ? "active" : ""} ${isDone ? "done" : ""}`;
-        btn.innerHTML = `${isDone ? '<span class="pill-check">✓</span>' : ""}<span>${l.shortTitle}</span>`;
-        btn.onclick = () => loadLesson(i);
-        nav.appendChild(btn);
-      });
-    }
+function saveProg(){
+  localStorage.setItem(KEY,JSON.stringify([...doneIds]));
+  prog.textContent=`${doneIds.size} / ${LESSONS.length} دروس مكتملة`;
+  renderNav(); updateCompBtn();
+}
+function renderNav(){
+  nav.innerHTML="";
+  LESSONS.forEach((l,i)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="lesson-btn"+(i===curIdx?" active":"");
+    b.innerHTML=`${l.shortTitle} ${doneIds.has(l.id)?'<span class="done-dot">✓</span>':""}`;
+    b.onclick=()=>loadLesson(i); nav.appendChild(b);
+  });
+}
+function updateCompBtn(){
+  const ok=doneIds.has(LESSONS[curIdx].id);
+  compBtn.classList.toggle("done",ok);
+  compBtn.textContent=ok?"✅ تم إتمام هذا الدرس (اضغط للإلغاء)":"✔ تحديد الدرس كمكتمل";
+}
+function tryNext(tk){
+  if(tk!==token)return;
+  if(cIdx>=cands.length){
+    ready=false; setStatus("missing","⚠️ ملف الصوت غير موجود لهذا الدرس","");
+    missBox.style.display="block"; $("expectedFileCode").textContent=LESSONS[curIdx].expectedFile;
+    playBtn.textContent="▶"; seek.value=0; curT.textContent="00:00"; totT.textContent="00:00"; return;
+  }
+  setStatus("loading","⏳ جاري تحميل الصوت البشري...","");
+  audio.dataset.tk=String(tk);
+  audio.src=`${cands[cIdx]}?v=${BUST}`;
+  audio.load();
+}
+audio.addEventListener("loadedmetadata",()=>{
+  if(Number(audio.dataset.tk)!==token)return;
+  ready=true; missBox.style.display="none"; audio.playbackRate=speed; audio.loop=loop;
+  totT.textContent=fmt(audio.duration);
+  setStatus("ready","✅ الصوت البشري جاهز للاستماع",decodeURIComponent(cands[cIdx].split("/").pop()));
+});
+audio.addEventListener("error",()=>{if(Number(audio.dataset.tk)!==token||ready)return;cIdx++;tryNext(token);});
+audio.addEventListener("timeupdate",()=>{if(!isFinite(audio.duration)||!audio.duration)return;seek.value=(audio.currentTime/audio.duration)*100;curT.textContent=fmt(audio.currentTime);});
+audio.addEventListener("play",()=>{stopTTS();playBtn.textContent="⏸";});
+audio.addEventListener("pause",()=>{playBtn.textContent="▶";});
+audio.addEventListener("ended",()=>{if(!loop)playBtn.textContent="▶";});
 
-    function stopAllAudio() {
-      audio.pause();
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      playBtn.textContent = "▶ تشغيل";
-    }
+playBtn.onclick=()=>{if(!ready){ttsBtn.click();return;} audio.paused?audio.play().catch(()=>{}):audio.pause();};
+$("skipBackBtn").onclick=()=>{if(ready)audio.currentTime=Math.max(0,audio.currentTime-10);};
+$("skipFwdBtn").onclick=()=>{if(ready)audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10);};
+seek.oninput=()=>{if(ready&&isFinite(audio.duration))audio.currentTime=(seek.value/100)*audio.duration;};
+document.querySelectorAll(".speed-btn").forEach(b=>b.onclick=()=>{
+  speed=parseFloat(b.dataset.speed); audio.playbackRate=speed;
+  document.querySelectorAll(".speed-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+});
+loopBtn.onclick=()=>{loop=!loop;audio.loop=loop;loopBtn.classList.toggle("active",loop);loopBtn.textContent=loop?"🔁 تكرار: شغّال":"🔁 تكرار: متوقف";};
+ttsBtn.onclick=()=>{
+  if(!("speechSynthesis"in window))return alert("متصفحك لا يدعم القراءة الصوتية البديلة.");
+  if(ttsOn){stopTTS();return;}
+  const u=new SpeechSynthesisUtterance(LESSONS[curIdx].story.map(s=>s.en).join(" "));
+  u.lang="en-US"; u.rate=Math.min(.95,speed*.85); u.onend=u.onerror=stopTTS;
+  ttsOn=true; ttsBtn.textContent="⏹ إيقاف صوت المتصفح البديل";
+  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+};
+document.querySelectorAll(".tab-btn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab-btn,.panel").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); $("panel-"+b.dataset.tab).classList.add("active");
+});
+const applyVis=()=>{
+  document.querySelectorAll(".line-en").forEach(e=>e.classList.toggle("hidden",!showEn));
+  document.querySelectorAll(".line-ar").forEach(e=>e.classList.toggle("hidden",!showAr));
+  $("toggleEnBtn").classList.toggle("on",showEn); $("toggleArBtn").classList.toggle("on",showAr);
+};
+$("toggleEnBtn").onclick=()=>{showEn=!showEn;applyVis();};
+$("toggleArBtn").onclick=()=>{showAr=!showAr;applyVis();};
+compBtn.onclick=()=>{const id=LESSONS[curIdx].id;doneIds.has(id)?doneIds.delete(id):doneIds.add(id);saveProg();};
 
-    function loadLesson(index) {
-      stopAllAudio();
-      currentIdx = index;
-      const lesson = LESSONS[index];
-
-      document.getElementById("titleEn").textContent = lesson.titleEn;
-      document.getElementById("titleAr").textContent = lesson.titleAr;
-
-      // Audio setup
-      useFallbackTTS = false;
-      audioStatus.className = "status-banner status-loading";
-      audioStatus.textContent = "⏳ جاري تحميل ملف الصوت البشري...";
-      seekBar.value = 0;
-      curTime.textContent = "0:00";
-      durTime.textContent = "0:00";
-
-      audio.src = `${lesson.audio}?v=1`;
-      audio.playbackRate = currentSpeed;
-      audio.loop = isLoop;
-      audio.load();
-
-      // Render Dialogue
-      const list = document.getElementById("dialogueList");
-      list.innerHTML = lesson.lines.map(line => `
-        <div class="line-item ${line.s === 2 ? "s2" : ""}">
-          <div class="speaker-tag">${line.name}</div>
-          <div class="line-en">${line.en}</div>
-          <div class="line-ar">${line.ar}</div>
-        </div>
-      `).join("");
-      list.classList.toggle("blurred", isBlurred);
-      list.classList.toggle("show-ar", showAr);
-
-      // Render Traps
-      const trapsEl = document.getElementById("panel-traps");
-      trapsEl.innerHTML = lesson.traps.map(t => `
-        <div class="trap-card">
-          <div class="trap-top">
-            <span class="trap-phrase">${t.phrase}</span>
-            <span class="trap-sound">🔊 ${t.sound}</span>
-          </div>
-          <div class="trap-note">${t.note}</div>
-        </div>
-      `).join("");
-
-      // Render Quiz
-      const quizEl = document.getElementById("panel-quiz");
-      quizEl.innerHTML = lesson.quiz.map((q, qi) => `
-        <div class="quiz-q" id="qbox-${qi}">
-          <div class="quiz-q-text">${q.q}</div>
-          ${q.options.map((opt, oi) => `
-            <button class="quiz-opt" onclick="answerQuiz(${qi}, ${oi}, ${q.ans})">${opt}</button>
-          `).join("")}
-          <div class="quiz-feedback" id="qfb-${qi}"></div>
-        </div>
-      `).join("");
-
-      // Complete button state
-      const compBtn = document.getElementById("completeBtn");
-      const isDone = completed.includes(lesson.id);
-      compBtn.classList.toggle("done", isDone);
-      compBtn.textContent = isDone ? "✓ تم إكمال الدرس" : "✓ علّم الدرس كمكتمل";
-
-      // Next button
-      document.getElementById("nextBtn").textContent =
-        index < LESSONS.length - 1 ? "الدرس التالي ←" : "العودة للدرس الأول ↺";
-
-      renderNav();
-      updateProgress();
-    }
-
-    window.answerQuiz = function(qi, picked, correct) {
-      const box = document.getElementById(`qbox-${qi}`);
-      const opts = box.querySelectorAll(".quiz-opt");
-      const fb = document.getElementById(`qfb-${qi}`);
-      opts.forEach((b, i) => {
-        b.classList.remove("correct", "wrong");
-        if (i === correct) b.classList.add("correct");
-        else if (i === picked) b.classList.add("wrong");
-      });
-      if (picked === correct) {
-        fb.style.color = "#34d399";
-        fb.textContent = "✓ إجابة صحيحة! ممتاز.";
-      } else {
-        fb.style.color = "#fca5a5";
-        fb.textContent = "✕ جرّب تسمع المقطع تاني — الإجابة الصحيحة متحددة بالأخضر.";
-      }
-    };
-
-    // Audio Events
-    audio.addEventListener("canplay", () => {
-      useFallbackTTS = false;
-      audioStatus.className = "status-banner status-ready";
-      audioStatus.textContent = "✅ الصوت البشري جاهز (MP3)";
-      durTime.textContent = fmtTime(audio.duration);
-    });
-
-    audio.addEventListener("error", () => {
-      useFallbackTTS = true;
-      audioStatus.className = "status-banner status-fallback";
-      audioStatus.textContent = "⚠️ ملف الصوت ده لسه مترفعش في audio/a1 — شغّال بالصوت البديل مؤقتاً";
-    });
-
-    audio.addEventListener("timeupdate", () => {
-      if (audio.duration) {
-        seekBar.value = (audio.currentTime / audio.duration) * 100;
-        curTime.textContent = fmtTime(audio.currentTime);
-      }
-    });
-
-    audio.addEventListener("ended", () => {
-      if (!isLoop) playBtn.textContent = "▶ تشغيل";
-    });
-
-    function playFallbackTTS() {
-      if (!("speechSynthesis" in window)) return;
-      if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-        playBtn.textContent = "▶ تشغيل";
-        return;
-      }
-      const lesson = LESSONS[currentIdx];
-      const text = lesson.lines.map(l => l.en).join(". ");
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-US";
-      u.rate = currentSpeed;
-      u.onend = () => { playBtn.textContent = "▶ تشغيل"; };
-      playBtn.textContent = "⏸ إيقاف";
-      window.speechSynthesis.speak(u);
-    }
-
-    playBtn.onclick = () => {
-      if (useFallbackTTS) {
-        playFallbackTTS();
-        return;
-      }
-      if (audio.paused) {
-        audio.play();
-        playBtn.textContent = "⏸ إيقاف";
-      } else {
-        audio.pause();
-        playBtn.textContent = "▶ تشغيل";
-      }
-    };
-
-    seekBar.oninput = () => {
-      if (audio.duration) {
-        audio.currentTime = (seekBar.value / 100) * audio.duration;
-      }
-    };
-
-    document.getElementById("rewBtn").onclick = () => {
-      audio.currentTime = Math.max(0, audio.currentTime - 5);
-    };
-    document.getElementById("fwdBtn").onclick = () => {
-      if (audio.duration) audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
-    };
-
-    document.getElementById("loopBtn").onclick = function() {
-      isLoop = !isLoop;
-      audio.loop = isLoop;
-      this.classList.toggle("loop-on", isLoop);
-    };
-
-    document.querySelectorAll(".speed-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentSpeed = parseFloat(btn.dataset.speed);
-        audio.playbackRate = currentSpeed;
+function renderQuiz(l){
+  qAns={}; const qc=$("quizContainer"), sb=$("scoreBanner"); qc.innerHTML="";
+  sb.textContent="أجب على الأسئلة الثلاثة لمعرفة نتيجتك";
+  l.quiz.forEach((it,qi)=>{
+    const c=document.createElement("div"); c.className="quiz-item";
+    c.innerHTML=`<p class="quiz-q">${qi+1}. ${it.q}</p><div class="quiz-opts"></div>`;
+    const ow=c.querySelector(".quiz-opts");
+    it.options.forEach((ot,oi)=>{
+      const b=document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=ot;
+      b.onclick=()=>{
+        qAns[qi]=oi;
+        ow.querySelectorAll(".opt-btn").forEach((x,i)=>{
+          x.classList.remove("correct","wrong");
+          if(i===it.answer)x.classList.add("correct"); else if(i===oi&&oi!==it.answer)x.classList.add("wrong");
+        });
+        const ac=Object.keys(qAns).length, cc=l.quiz.filter((q,i)=>qAns[i]===q.answer).length;
+        if(ac===l.quiz.length){
+          sb.textContent=`نتيجتك: ${cc} من ${l.quiz.length} ${cc===l.quiz.length?"🎉 ممتاز!":"👏 جرّب تسمع الحلقة مرة تانية"}`;
+          if(cc===l.quiz.length&&!doneIds.has(l.id)){doneIds.add(l.id);saveProg();}
+        }else sb.textContent=`أجبت على ${ac} من ${l.quiz.length} أسئلة`;
       };
+      ow.appendChild(b);
     });
-
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
-      };
-    });
-
-    // Transcript Toggles
-    document.getElementById("blurToggle").onclick = function() {
-      isBlurred = !isBlurred;
-      document.getElementById("dialogueList").classList.toggle("blurred", isBlurred);
-      this.classList.toggle("on", isBlurred);
-    };
-    document.getElementById("arToggle").onclick = function() {
-      showAr = !showAr;
-      document.getElementById("dialogueList").classList.toggle("show-ar", showAr);
-      this.classList.toggle("on", showAr);
-    };
-
-    // Complete & Next
-    document.getElementById("completeBtn").onclick = () => {
-      const id = LESSONS[currentIdx].id;
-      if (completed.includes(id)) completed = completed.filter(x => x !== id);
-      else completed.push(id);
-      localStorage.setItem("us_listening_done", JSON.stringify(completed));
-      loadLesson(currentIdx);
-    };
-
-    document.getElementById("nextBtn").onclick = () => {
-      loadLesson((currentIdx + 1) % LESSONS.length);
-    };
-
-    loadLesson(0);
-  </script>
+    qc.appendChild(c);
+  });
+}
+function loadLesson(i){
+  curIdx=i; const l=LESSONS[i];
+  audio.pause(); stopTTS(); ready=false; seek.value=0; curT.textContent="00:00"; totT.textContent="00:00"; playBtn.textContent="▶"; missBox.style.display="none";
+  $("lessonBadge").textContent=`المستوى ${l.level} • الدرس ${l.id}`;
+  $("lessonDuration").textContent=l.durationHint;
+  $("lessonTitle").textContent=l.title; $("lessonEnTitle").textContent=l.enTitle; $("lessonGoal").textContent=l.goal;
+  $("vocabGrid").innerHTML=l.vocab.map(v=>`<div class="vocab-item"><div class="vocab-en">${v.en}</div><div class="vocab-ar">${v.ar}</div></div>`).join("");
+  $("storyContainer").innerHTML=l.story.map(s=>`<div class="line-card"><div class="line-en">${s.en}</div><div class="line-ar">${s.ar}</div></div>`).join("");
+  $("shadowContainer").innerHTML=l.shadowing.map(s=>`<div class="shadow-item"><div class="line-en" style="margin:0;font-weight:700">${s.en}</div><div class="line-ar" style="border:none;padding:0">${s.ar}</div></div>`).join("");
+  applyVis();
+  $("trapsContainer").innerHTML=l.traps.map(t=>`<div class="trap-card"><div class="trap-top"><span class="trap-w">${t.written}</span><span class="trap-s">🎙️ ${t.spoken}</span></div><div class="trap-ar">النطق التقريبي: ${t.arabicApprox}</div><p class="trap-n">${t.note}</p></div>`).join("");
+  renderQuiz(l); renderNav(); updateCompBtn();
+  token++; cands=l.audioCandidates; cIdx=0; tryNext(token);
+}
+prog.textContent=`${doneIds.size} / ${LESSONS.length} دروس مكتملة`;
+loadLesson(0);
+</script>
 </body>
 </html>
