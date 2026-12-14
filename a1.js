@@ -253,5 +253,250 @@ window.COURSE_DATA.a1 = [
       {q:"ماذا طلب المتحدث للأكل؟",options:["بيتزا وسلطة","شوربة دجاج وساندوتش جبن","برجر وبطاطس","مكرونة فقط"],answer:1},
       {q:"كم دفع المتحدث قيمة الفاتورة (قبل البقشيش)؟",options:["10 دولارات","12 دولاراً","15 دولاراً (Fifteen dollars)","25 دولاراً"],answer:2}
     ]
+  },
+  {
+    id: 6,
+    shortTitle: "6. الروتين الصباحي",
+    title: "روتيني الصباحي",
+    enTitle: "My Morning Routine",
+    level: "A1",
+    durationHint: "~4:30 دقيقة",
+    expectedFile: "audio/a1/a1_06.mp3",
+    audioCandidates: ["audio/a1/a1_06.mp3", "audio/a1/a1_06%20(1).mp3"],
+    goal: "تتعلّم أفعال الروتين اليومي من الصحيان لحد ركوب المواصلات للعمل، وتفهم التعبيرات الزمنية البسيطة.",
+    vocab: [
+      {en:"wake up",ar:"يستيقظ من النوم"},
+      {en:"brush my teeth",ar:"أغسل أسناني بالفرشاة"},
+      {en:"get dressed",ar:"أرتدي ملابسي"},
+      {en:"wallet",ar:"محفظة نقود"},
+      {en:"bus stop",ar:"محطة الأتوبيس"},
+      {en:"on time",ar:"في الموعد المحدد"}
+    ],
+    story: [
+      {en:"Every weekday, I wake up at seven o'clock. I turn off my alarm and stretch my arms. First, I go to the bathroom. I wash my face with cold water and brush my teeth.",ar:"في كل يوم عمل، أستيقظ الساعة السابعة. أطفئ المنبه وأمدّ ذراعيّ. أولاً، أذهب إلى الحمام. أغسل وجهي بماء بارد وأغسل أسناني."},
+      {en:"Next, I walk to the kitchen. I make a hot cup of coffee. Then I cook two eggs and make some toast. I sit at the table and eat my breakfast at seven thirty.",ar:"بعد ذلك، أمشي إلى المطبخ. أُعدّ كوباً ساخناً من القهوة. ثم أطهو بيضتين وأجهّز بعض التوست. أجلس على المائدة وأتناول فطوري الساعة السابعة والنصف."},
+      {en:"After breakfast, I get dressed for work. I put on clean jeans and a blue shirt. I check the weather outside. Today, it is sunny and cool, so I take a light jacket.",ar:"بعد الفطور، أرتدي ملابسي للعمل. أرتدي بنطال جينز نظيفاً وقميصاً أزرق. أتفقد الطقس بالخارج. اليوم الجو مشمس ولطيف البرودة، لذا آخذ جاكيتاً خفيفاً."},
+      {en:"At eight o'clock, I grab my keys, my wallet, and my phone. I lock the door and walk to the bus stop near my house.",ar:"في الساعة الثامنة، ألتقط مفاتيحي ومحفظتي وهاتفي. أغلق الباب بالمفتاح وأمشي إلى محطة الأتوبيس القريبة من منزلي."},
+      {en:"I wait for five minutes. The morning bus arrives on time. I get on the bus, find a seat by the window, and listen to music on my way to work.",ar:"أنتظر خمس دقائق. يصل أتوبيس الصباح في موعده. أركب الأتوبيس، وأجد مقعداً بجوار النافذة، وأستمع إلى الموسيقى في طريقي إلى العمل."}
+    ],
+    shadowing: [
+      {en:"I wake up at seven o'clock.",ar:"أستيقظ الساعة السابعة."},
+      {en:"I wash my face and brush my teeth.",ar:"أغسل وجهي وأغسل أسناني."},
+      {en:"I make a hot cup of coffee.",ar:"أُعدّ كوباً ساخناً من القهوة."},
+      {en:"I eat my breakfast at seven thirty.",ar:"أتناول فطوري الساعة السابعة والنصف."},
+      {en:"I grab my keys and my wallet.",ar:"آخذ مفاتيحي ومحفظتي."},
+      {en:"I take the bus to work.",ar:"أذهب إلى العمل بالأتوبيس."}
+    ],
+    traps: [
+      {written:"wake up",spoken:"WAY-kup",arabicApprox:"وَي-كَب",note:"بنربط حرف الـ K في آخر wake مع حرف الـ U في up فتتنطق كأنها كلمة واحدة خفيفة «وَي-كَب»."},
+      {written:"seven o'clock",spoken:"SEV-un a-KLOCK",arabicApprox:"سِڤِن أَ-كلوك",note:"كلمة o'clock بتتنطق «أَ-كلوك» من غير تقطيع حاد، والـ T في آخرها واضحة وخفيفة."},
+      {written:"get dressed",spoken:"ged DREST",arabicApprox:"جِد درِست",note:"حرف T في get بيتحول لـ D خفيفة (Flap T)، وحرفا ED في آخر dressed بيتنطقوا T خفيفة مش «إد»."},
+      {written:"on time",spoken:"ON-tyme",arabicApprox:"أون-تايم",note:"تعبير شائع جداً معناه «في ميعاده بالضبط»، وبتنطق الكلمتين متواصلتين بسلاسة."}
+    ],
+    quiz: [
+      {q:"في أي ساعة يستيقظ المتحدث في أيام العمل؟",options:["السادسة صباحاً","السابعة صباحاً (Seven o'clock)","الثامنة صباحاً","التاسعة صباحاً"],answer:1},
+      {q:"ماذا يتناول المتحدث على الفطور؟",options:["فول وطعمية","بيضتين وبعض التوست (Two eggs and some toast)","شوفان وحليب","فطيرة فقط"],answer:1},
+      {q:"بأي وسيلة يذهب المتحدث إلى العمل؟",options:["بالسيارة الخاصة","بالقطار","بالأتوبيس (The bus)","سيراً على الأقدام"],answer:2}
+    ]
+  },
+  {
+    id: 7,
+    shortTitle: "7. شراء ملابس",
+    title: "شراء ملابس جديدة",
+    enTitle: "Shopping for Clothes",
+    level: "A1",
+    durationHint: "~4:30 دقيقة",
+    expectedFile: "audio/a1/a1_07.mp3",
+    audioCandidates: ["audio/a1/a1_07.mp3", "audio/a1/a1_07%20(1).mp3"],
+    goal: "تتعلّم جمل التسوق في محلات الملابس: السؤال عن المقاس، تجربة القطعة، والسؤال عن السعر والدفع.",
+    vocab: [
+      {en:"clothing store",ar:"محل ملابس"},
+      {en:"looking for",ar:"أبحث عن"},
+      {en:"What size are you?",ar:"ما مقاسك؟"},
+      {en:"try it on",ar:"أجرّب قياسها"},
+      {en:"fitting room",ar:"غرفة القياس (البروفة)"},
+      {en:"in cash",ar:"نقداً / كاش"}
+    ],
+    story: [
+      {en:"It is Saturday morning. The weather is getting cold. My old jacket is too small. I need a new warm jacket. I walk to a nice clothing store in the mall.",ar:"الوقت صباح يوم السبت. الجو يبدأ في البرودة. الجاكيت القديم أصبح صغيراً جداً عليّ. أحتاج إلى جاكيت جديد دافئ. أمشي إلى محل ملابس لطيف في المول."},
+      {en:"I open the door and look around. There are many shirts, pants, and jackets. A friendly worker walks to me. She smiles and says, \"Hi! Can I help you today?\"",ar:"أفتح الباب وألقي نظرة حولي. هناك الكثير من القمصان والبناطيل والجاكيتات. تمشي نحوي موظفة ودودة. تبتسم وتقول: «مرحباً! هل يمكنني مساعدتك اليوم؟»"},
+      {en:"I say, \"Yes, please. I am looking for a warm jacket.\"",ar:"أقول: «نعم من فضلك. أبحث عن جاكيت دافئ.»"},
+      {en:"She says, \"Right this way. We have blue and black jackets here. What size are you?\"",ar:"تقول: «من هذا الاتجاه. لدينا جاكيتات زرقاء وسوداء هنا. ما مقاسك؟»"},
+      {en:"I say, \"I am a medium.\"",ar:"أقول: «مقاسي وسط (Medium).»"},
+      {en:"She hands me a nice black jacket. I ask, \"Can I try it on?\"",ar:"تناولني جاكيتاً أسود جميلاً. أسأل: «هل يمكنني تجربته؟»"},
+      {en:"She points and says, \"Of course! The fitting room is right over there.\"",ar:"تشير وتقول: «بالطبع! غرفة القياس هناك مباشرة.»"},
+      {en:"I go inside and try on the black jacket. It is soft, warm, and fits me very well. I walk out and ask, \"How much is this jacket?\"",ar:"أدخل وأجرّب الجاكيت الأسود. إنه ناعم ودافئ ومقاسه مضبوط عليّ جداً. أخرج وأسأل: «بكم هذا الجاكيت؟»"},
+      {en:"She checks the price tag and says, \"It is forty dollars.\"",ar:"تتفقد بطاقة السعر وتقول: «سعره أربعون دولاراً.»"},
+      {en:"I smile and say, \"Great! I will take it.\" — I pay forty dollars in cash, take my bag, and say, \"Thank you very much!\"",ar:"أبتسم وأقول: «رائع! سآخذه.» — أدفع أربعين دولاراً نقداً، وآخذ حقيبتي، وأقول: «شكراً جزيلاً لكِ!»"}
+    ],
+    shadowing: [
+      {en:"Can I help you today?",ar:"هل يمكنني مساعدتك اليوم؟"},
+      {en:"I am looking for a warm jacket.",ar:"أبحث عن جاكيت دافئ."},
+      {en:"What size are you?",ar:"ما مقاسك؟"},
+      {en:"Can I try it on?",ar:"هل يمكنني تجربته؟"},
+      {en:"How much is this jacket?",ar:"بكم هذا الجاكيت؟"},
+      {en:"Great! I will take it.",ar:"رائع! سآخذه."}
+    ],
+    traps: [
+      {written:"try it on",spoken:"TRY-did-on",arabicApprox:"تراي-ديد-أون",note:"الـ T في it بتتحول لـ D خفيفة وسط الكلام، وبتلاقي الكلمات التلاتة مربوطين كأنهم جملة واحدة سريعة."},
+      {written:"forty dollars",spoken:"FOR-dee DOL-lerz",arabicApprox:"فور-دي دولَرز",note:"في النطق الأمريكي، حرف الـ T في forty بيتحول لصوت D خفيف جداً (Flap T)."},
+      {written:"over there",spoken:"OH-ver THERE",arabicApprox:"أوڤر ذير",note:"تعبير شائع جداً للإشارة لمكان قريب ظاهر قدام العين، وحرف الـ R واضح في الكلمتين."},
+      {written:"in cash",spoken:"in KASH",arabicApprox:"إن كاش",note:"بمعنى الدفع نقداً بالعملة الورقية، عكس الدفع بالبطاقة."}
+    ],
+    quiz: [
+      {q:"ماذا يريد المتحدث أن يشتري؟",options:["حذاء رياضياً","جاكيتاً دافئاً (A warm jacket)","بنطالاً جينز","قبعة"],answer:1},
+      {q:"ما لون الجاكيت الذي جرّبه المتحدث؟",options:["أزرق","أحمر","أسود (Black)","رمادي"],answer:2},
+      {q:"كم كان سعر الجاكيت؟",options:["25 دولاراً","30 دولاراً","40 دولاراً (Forty dollars)","50 دولاراً"],answer:2}
+    ]
+  },
+  {
+    id: 8,
+    shortTitle: "8. التاكسي",
+    title: "ركوب التاكسي",
+    enTitle: "Taking a Taxi",
+    level: "A1",
+    durationHint: "~4:30 دقيقة",
+    expectedFile: "audio/a1/a1_08.mp3",
+    audioCandidates: ["audio/a1/a1_08.mp3", "audio/a1/a1_08%20(1).mp3"],
+    goal: "تتعلّم جمل ركوب التاكسي في المدينة، السؤال عن زحمة المرور، وتحديد الأجرة والبقشيش.",
+    vocab: [
+      {en:"train station",ar:"محطة القطار"},
+      {en:"sidewalk",ar:"رصيف المشاة"},
+      {en:"in a hurry",ar:"مستعجل / في عجلة"},
+      {en:"light traffic",ar:"زحمة مرور خفيفة"},
+      {en:"Keep the change.",ar:"خلي الباقي معاك"},
+      {en:"safe trip",ar:"رحلة آمنة / طريق السلامة"}
+    ],
+    story: [
+      {en:"It is Wednesday morning. I am going to the train station. I have a big, heavy bag. I do not want to walk. I decide to take a taxi.",ar:"الوقت صباح يوم الأربعاء. أنا ذاهب إلى محطة القطار. معي حقيبة كبيرة وثقيلة. لا أريد أن أمشي. أقرر أن أركب تاكسي."},
+      {en:"I stand on the sidewalk and see a yellow taxi. I wave my hand. The taxi stops right in front of me. I put my bag in the back and get inside.",ar:"أقف على الرصيف وأرى تاكسي أصفر. ألوّح بيدي. يتوقف التاكسي أمامي مباشرة. أضع حقيبتي في الخلف وأركب بالداخل."},
+      {en:"The driver smiles and says, \"Good morning! Where are you going?\"",ar:"يبتسم السائق ويقول: «صباح الخير! إلى أين أنت ذاهب؟»"},
+      {en:"I say, \"Good morning. To the train station, please.\"",ar:"أقول: «صباح الخير. إلى محطة القطار من فضلك.»"},
+      {en:"The driver starts driving. He asks, \"Are you in a hurry today?\"",ar:"يبدأ السائق القيادة ويسأل: «هل أنت مستعجل اليوم؟»"},
+      {en:"I look at my watch and say, \"Yes, a little. My train leaves at ten o'clock.\"",ar:"أنظر إلى ساعتي وأقول: «نعم، قليلاً. قطاري يتحرك الساعة العاشرة.»"},
+      {en:"He says, \"Do not worry. Traffic is very light this morning. We will get there in ten minutes.\"",ar:"يقول: «لا تقلق. حركة المرور خفيفة جداً هذا الصباح. سنصل إلى هناك خلال عشر دقائق.»"},
+      {en:"I sit back and look out the window. Ten minutes later, we arrive at the front door of the station.",ar:"أجلس للخلف وأنظر من النافذة. بعد عشر دقائق، نصل إلى الباب الأمامي للمحطة."},
+      {en:"The driver says, \"Here we are! That is fifteen dollars, please.\"",ar:"يقول السائق: «وصلنا! الحساب خمسة عشر دولاراً من فضلك.»"},
+      {en:"I hand him twenty dollars and say, \"Thank you! Keep the change.\" — He smiles and says, \"Thanks a lot! Have a safe trip!\" — I grab my bag and walk into the station with plenty of time.",ar:"أعطيه عشرين دولاراً وأقول: «شكراً لك! احتفظ بالباقي.» — يبتسم ويقول: «شكراً جزيلاً! رحلة سعيدة وآمنة!» — آخذ حقيبتي وأدخل المحطة ومعي وقت كافٍ."}
+    ],
+    shadowing: [
+      {en:"Where are you going?",ar:"إلى أين أنت ذاهب؟"},
+      {en:"To the train station, please.",ar:"إلى محطة القطار من فضلك."},
+      {en:"Are you in a hurry?",ar:"هل أنت مستعجل؟"},
+      {en:"My train leaves at ten o'clock.",ar:"قطاري يتحرك الساعة العاشرة."},
+      {en:"We will get there in ten minutes.",ar:"سنصل إلى هناك خلال عشر دقائق."},
+      {en:"Thank you! Keep the change.",ar:"شكراً لك! خلي الباقي معاك."}
+    ],
+    traps: [
+      {written:"Where are you going?",spoken:"Where-er-ya GO-in?",arabicApprox:"وير-إر-يَ جو-إن؟",note:"الكلمات بتتداخل بسرعة في الكلام الطبيعي، وحرف الـ G في آخر going أحياناً بيخف في النطق السريع."},
+      {written:"in a hurry",spoken:"in-a HUR-ee",arabicApprox:"إن-أَ هَري",note:"حرف الـ R بيتنطق بوضوح وحيوية بعد حرف الـ U القصير."},
+      {written:"Here we are!",spoken:"HERE-wee-ar!",arabicApprox:"هير-وي-آر!",note:"جملة ثابتة بيقولها السائق أو المرافق لما توصلوا للمكان المطلوب."},
+      {written:"Keep the change.",spoken:"Keep-tha CHANGE.",arabicApprox:"كيب-ذَ تشينج",note:"عبارة يومية سهلة جداً ومعناها «خلي الباقي معاك» كإكرامية بسيطة."}
+    ],
+    quiz: [
+      {q:"إلى أين يريد المتحدث الذهاب؟",options:["إلى المطار","إلى محطة القطار (The train station)","إلى المستشفى","إلى الفندق"],answer:1},
+      {q:"في أي ساعة يتحرك القطار؟",options:["التاسعة صباحاً","العاشرة صباحاً (Ten o'clock)","الحادية عشرة","الثانية عشرة"],answer:1},
+      {q:"كم كانت أجرة التاكسي؟",options:["10 دولارات","15 دولاراً (Fifteen dollars)","20 دولاراً","25 دولاراً"],answer:1}
+    ]
+  },
+  {
+    id: 9,
+    shortTitle: "9. زيارة الطبيب",
+    title: "زيارة الطبيب",
+    enTitle: "At the Doctor",
+    level: "A1",
+    durationHint: "~4:30 دقيقة",
+    expectedFile: "audio/a1/a1_09.mp3",
+    audioCandidates: ["audio/a1/a1_09.mp3", "audio/a1/a1_09%20(1).mp3"],
+    goal: "تتعلّم مصطلحات الأعراض البسيطة وأسئلة الطبيب ونصائحه العلاجية اليومية.",
+    vocab: [
+      {en:"sore throat",ar:"التهاب / ألم في الحلق"},
+      {en:"headache",ar:"صداع"},
+      {en:"waiting room",ar:"غرفة الانتظار"},
+      {en:"fever",ar:"حمى / سخونة"},
+      {en:"a small cold",ar:"نزلة برد خفيفة"},
+      {en:"feel better soon",ar:"أتمنى لك الشفاء العاجل"}
+    ],
+    story: [
+      {en:"It is Thursday morning. I wake up and I do not feel well. I have a sore throat and a bad headache. I decide to go to the clinic near my home.",ar:"الوقت صباح يوم الخميس. أستيقظ ولا أشعر أنني بحالة جيدة. لديّ ألم في الحلق وصداع شديد. أقرر الذهاب إلى العيادة القريبة من منزلي."},
+      {en:"I walk in and give my name to the nurse. I sit in the waiting room for ten minutes. Then the doctor calls my name.",ar:"أدخل وأعطي اسمي للممرضة. أجلس في غرفة الانتظار لمدة عشر دقائق. ثم ينادي الطبيب اسمي."},
+      {en:"I walk into the room. The doctor smiles and says, \"Hello! Please have a seat. What is wrong today?\"",ar:"أدخل الغرفة. يبتسم الطبيب ويقول: «مرحباً! تفضل بالجلوس. ما المشكلة اليوم؟»"},
+      {en:"I say, \"Hi, Doctor. I feel sick. I have a sore throat and a headache.\"",ar:"أقول: «مرحباً يا دكتور. أشعر بالتعب. لديّ ألم في الحلق وصداع.»"},
+      {en:"The doctor asks, \"How long have you felt this way?\" — I say, \"Since yesterday evening.\"",ar:"يسأل الطبيب: «منذ متى وأنت تشعر بهذا؟» — أقول: «منذ مساء أمس.»"},
+      {en:"He asks, \"Do you have a fever?\" — I say, \"No, I do not think so.\"",ar:"يسأل: «هل تعاني من حمى أو سخونة؟» — أقول: «لا، لا أعتقد ذلك.»"},
+      {en:"The doctor checks my throat and listens to my breathing. Then he smiles and says, \"Do not worry. You just have a small cold.\"",ar:"يفحص الطبيب حلقي ويستمع إلى تنفسي. ثم يبتسم ويقول: «لا تقلق. لديك فقط نزلة برد خفيفة.»"},
+      {en:"I ask, \"What should I do?\"",ar:"أسأل: «ماذا يجب أن أفعل؟»"},
+      {en:"He says, \"Drink lots of warm tea and water. Rest at home for two days. Take this medicine before bed.\"",ar:"يقول: «اشرب الكثير من الشاي الدافئ والماء. استرح في المنزل ليومين. خذ هذا الدواء قبل النوم.»"},
+      {en:"I say, \"Okay. Thank you so much, Doctor.\" — He says, \"You are welcome. I hope you feel better soon!\"",ar:"أقول: «حسناً. شكراً جزيلاً لك يا دكتور.» — فيقول: «على الرحب والسعة. أتمنى أن تتحسن قريباً!»"}
+    ],
+    shadowing: [
+      {en:"I do not feel well.",ar:"أنا لا أشعر أنني بخير."},
+      {en:"What is wrong today?",ar:"ما المشكلة اليوم؟"},
+      {en:"I have a sore throat and a headache.",ar:"لديّ ألم في الحلق وصداع."},
+      {en:"Do you have a fever?",ar:"هل لديك سخونة أو حمى؟"},
+      {en:"Drink lots of warm tea and water.",ar:"اشرب الكثير من الشاي الدافئ والماء."},
+      {en:"I hope you feel better soon.",ar:"أتمنى أن تتحسن قريباً."}
+    ],
+    traps: [
+      {written:"What is wrong?",spoken:"WUT-iz-rawng?",arabicApprox:"وَت-إز-رونج؟",note:"سؤال طبيعي جداً ومعناه «مالك أو إيه المشكلة؟»، وحرف الـ W في wrong صامت تماماً."},
+      {written:"headache",spoken:"HED-ayk",arabicApprox:"هِد-إيك",note:"الكلمة مركّبة من head + ache وحرفا CH هنا بيتنطقوا K مش «تش»."},
+      {written:"lots of",spoken:"LOTS-uv",arabicApprox:"لوتس-أڤ",note:"بمعنى «الكثير من»، وبتتقال بسرعة وخفة وسط الجملة."},
+      {written:"feel better",spoken:"FEEL bed-er",arabicApprox:"فيل بِد-إر",note:"حرف الـ T في better بيتحول لـ D خفيفة (Flap T) في النطق الأمريكي."}
+    ],
+    quiz: [
+      {q:"ما الأعراض التي يعاني منها المتحدث اليوم؟",options:["ألم في المعدة فقط","ألم في الحلق وصداع (A sore throat and a headache)","ألم في الظهر","كسر في الذراع"],answer:1},
+      {q:"ماذا قال الطبيب إن لديه؟",options:["إنفلونزا حادة","نزلة برد خفيفة (A small cold)","حساسية موسمية","لا شيء"],answer:1},
+      {q:"كم يوماً يجب أن يستريح في المنزل؟",options:["يوم واحد","يومان (Two days)","ثلاثة أيام","أسبوع كامل"],answer:1}
+    ]
+  },
+  {
+    id: 10,
+    shortTitle: "10. عطلة الأسبوع",
+    title: "خطط عطلة نهاية الأسبوع",
+    enTitle: "Weekend Plans",
+    level: "A1",
+    durationHint: "~4:30 دقيقة",
+    expectedFile: "audio/a1/a1_10.mp3",
+    audioCandidates: ["audio/a1/a1_10.mp3", "audio/a1/a1_10%20(1).mp3"],
+    goal: "تتعلّم جمل الحديث عن خطط الإجازة والأنشطة الترفيهية في المستقبل القريب والبعيد البسيط.",
+    vocab: [
+      {en:"weekend plans",ar:"خطط عطلة نهاية الأسبوع"},
+      {en:"sleep late",ar:"أنام متأخراً (أصحى متأخر)"},
+      {en:"watch a movie",ar:"أشاهد فيلماً"},
+      {en:"play soccer",ar:"ألعب كرة قدم"},
+      {en:"visit my parents",ar:"أزور والديّ"},
+      {en:"That sounds fun.",ar:"يبدو ذلك ممتعاً."}
+    ],
+    story: [
+      {en:"It is Friday afternoon at work. Everyone is happy because the weekend is almost here. My friend Alex walks over to my desk with a big smile.",ar:"الوقت بعد ظهر يوم الجمعة في العمل. الجميع سعداء لأن عطلة نهاية الأسبوع اقتربت. يمشي صديقي أليكس نحو مكتبي بابتسامة كبيرة."},
+      {en:"He says, \"Hey! Happy Friday! What are your plans for the weekend?\"",ar:"يقول: «مرحباً! جمعة مباركة! ما خططك لعطلة نهاية الأسبوع؟»"},
+      {en:"I smile and say, \"Hi, Alex! I am very excited. On Saturday morning, I want to sleep late. Then I will clean my room and drink coffee.\"",ar:"أبتسم وأقول: «أهلاً يا أليكس! أنا متحمس جداً. صباح السبت أريد أن أصحى متأخراً. ثم سأنظف غرفتي وأشرب قهوة.»"},
+      {en:"Alex asks, \"Nice! What about Saturday night?\"",ar:"يسأل أليكس: «جميل! وماذا عن مساء السبت؟»"},
+      {en:"I say, \"On Saturday night, I am going to watch a movie with my brother. We will order a big pizza too. How about you?\"",ar:"أقول: «مساء السبت، سأشاهد فيلماً مع أخي. وسنطلب بيتزا كبيرة أيضاً. ماذا عنك؟»"},
+      {en:"Alex says, \"On Saturday morning, I will play soccer at the park with my friends.\"",ar:"يقول أليكس: «صباح السبت، سألعب كرة قدم في الحديقة مع أصدقائي.»"},
+      {en:"I say, \"That sounds fun! What will you do on Sunday?\"",ar:"أقول: «يبدو ذلك ممتعاً! ماذا ستفعل يوم الأحد؟»"},
+      {en:"Alex smiles and says, \"On Sunday, I am going to visit my parents. My mom makes the best lunch.\"",ar:"يبتسم أليكس ويقول: «يوم الأحد، سأزور والديّ. والدتي تُعدّ أفضل غداء.»"},
+      {en:"I say, \"Awesome! I will just stay home on Sunday and read a good book.\"",ar:"أقول: «رائع! سأبقى في المنزل فقط يوم الأحد وأقرأ كتاباً جيداً.»"},
+      {en:"Alex says, \"Have a great weekend!\" — I say, \"You too, Alex! See you on Monday!\"",ar:"يقول أليكس: «أتمنى لك عطلة نهاية أسبوع رائعة!» — أقول: «ولك أيضاً يا أليكس! نلتقي يوم الاثنين!»"}
+    ],
+    shadowing: [
+      {en:"What are your plans for the weekend?",ar:"ما خططك لعطلة نهاية الأسبوع؟"},
+      {en:"I want to sleep late.",ar:"أريد أن أصحى متأخراً."},
+      {en:"I am going to watch a movie.",ar:"سأشاهد فيلماً."},
+      {en:"I will play soccer at the park.",ar:"سألعب كرة قدم في الحديقة."},
+      {en:"I am going to visit my parents.",ar:"سأزور والديّ."},
+      {en:"Have a great weekend!",ar:"أتمنى لك عطلة نهاية أسبوع رائعة!"}
+    ],
+    traps: [
+      {written:"What are your plans?",spoken:"WUT-er-yer PLANS?",arabicApprox:"وَت-إر-يِر بلانز؟",note:"كلمة your في الكلام الأمريكي السريع بتتخفف لـ «يِر» وبتلزق في اللي قبلها واللي بعدها."},
+      {written:"sleep late",spoken:"SLEEP layt",arabicApprox:"سليب ليت",note:"بمعنى السهر أو عدم الاستيقاظ مبكراً — عكس wake up early."},
+      {written:"That sounds fun.",spoken:"That SOWNZ fun.",arabicApprox:"ذات ساوندز فَن",note:"تعبير يومي مشهور جداً للرد على فكرة أو خطة عجبتك وحسيت إنها حلوة."},
+      {written:"See you on Monday.",spoken:"SEE-ya on MUN-dee",arabicApprox:"سي-يَ أون مَن-دي",note:"بنستخدم حرف الجر on دايماً قبل أيام الأسبوع في الإنجليزي."}
+    ],
+    quiz: [
+      {q:"ماذا سيفعل المتحدث مساء السبت؟",options:["يخرج مع أصدقائه","يشاهد فيلماً مع أخيه ويطلب بيتزا (Watch a movie with his brother)","يسافر بالقطار","يذهب للعمل"],answer:1},
+      {q:"أي رياضة سيلعبها أليكس صباح السبت؟",options:["كرة السلة","التنس","كرة القدم (Soccer)","السباحة"],answer:2},
+      {q:"من سيزوره أليكس يوم الأحد؟",options:["صديقه أليكس","والديه (His parents)","مديره في العمل","جاره"],answer:1}
+    ]
   }
 ];
