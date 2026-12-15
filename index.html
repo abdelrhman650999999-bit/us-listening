@@ -21,7 +21,9 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
 .level-bar::-webkit-scrollbar,.lesson-nav::-webkit-scrollbar{display:none}
 .lvl-btn{flex:0 0 auto;background:var(--bg2);color:var(--mu);border:1px solid var(--bd);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px}
 .lvl-btn.active{background:rgba(56,189,248,.2);color:#fff;border-color:var(--pr)}
+.lvl-btn.ext-open{border-color:rgba(245,158,11,.55);color:#fde68a}
 .lvl-tag{font-size:.66rem;padding:1px 6px;border-radius:999px;background:rgba(148,163,184,.16);color:var(--mu)}
+.lvl-tag.ok{background:rgba(16,185,129,.22);color:#6ee7b7}
 .lvl-btn.active .lvl-tag{background:var(--gr);color:#052e16}
 .lesson-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:8px;scrollbar-width:none}
 .lesson-btn{flex:0 0 auto;background:var(--card);color:var(--mu);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:.88rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit}
@@ -117,7 +119,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
   <div class="soon-card" id="soonCard">
     <div style="font-size:2.4rem">🚀</div>
     <h2 id="soonTitle">المستوى قيد التجهيز</h2>
-    <p id="soonDesc">يتم الآن تسجيل حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستوى A1 أو A2 المتاحين حالياً!</p>
+    <p id="soonDesc">يتم الآن تسجيل حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستويات A1 أو A2 أو B1 المتاحة حالياً!</p>
     <button class="back-a1-btn" id="backA1Btn" type="button">العودة إلى المستوى A1</button>
   </div>
 
@@ -219,7 +221,7 @@ const BUST = Date.now();
 const LEVELS = [
   {id:"a1", label:"A1 تأسيسي", tag:"متاح"},
   {id:"a2", label:"A2 قبل المتوسط", tag:"متاح"},
-  {id:"b1", label:"B1 متوسط", tag:"قريباً"},
+  {id:"b1", label:"B1 متوسط", tag:"متاح", url:"b1.html"},
   {id:"b2", label:"B2 فوق المتوسط", tag:"قريباً"},
   {id:"c1", label:"C1 متقدم", tag:"قريباً"}
 ];
@@ -244,9 +246,14 @@ function renderLevelBar(){
   const lb = $("levelBar"); lb.innerHTML = "";
   LEVELS.forEach(lv => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "lvl-btn" + (lv.id===activeLevel ? " active" : "");
-    b.innerHTML = `${lv.label} <span class="lvl-tag">${window.COURSE_DATA[lv.id] ? "متاح" : lv.tag}</span>`;
-    b.onclick = () => switchLevel(lv.id);
+    const isAvail = Boolean(window.COURSE_DATA[lv.id] || lv.url || lv.tag === "متاح");
+    b.type = "button";
+    b.className = "lvl-btn" + (lv.id===activeLevel ? " active" : "") + (lv.url ? " ext-open" : "");
+    b.innerHTML = `${lv.label} <span class="lvl-tag${isAvail ? " ok" : ""}">${isAvail ? "متاح" : lv.tag}</span>`;
+    b.onclick = () => {
+      if(lv.url){ window.location.href = lv.url; return; }
+      switchLevel(lv.id);
+    };
     lb.appendChild(b);
   });
 }
@@ -284,7 +291,7 @@ async function switchLevel(lvl){
     $("soonCard").style.display = "block";
     const info = LEVELS.find(x => x.id === lvl);
     $("soonTitle").textContent = `المستوى ${info.label} — قريباً`;
-    $("soonDesc").textContent = "يتم الآن تجهيز حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستوى A1 أو A2 المتاحين حالياً!";
+    $("soonDesc").textContent = "يتم الآن تجهيز حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستويات A1 أو A2 أو B1 المتاحة حالياً!";
     prog.textContent = "قريباً";
     return;
   }
@@ -413,334 +420,6 @@ function loadLesson(i){
   $("trapsContainer").innerHTML=l.traps.map(t=>`<div class="trap-card"><div class="trap-top"><span class="trap-w">${t.written}</span><span class="trap-s">🎙️ ${t.spoken}</span></div><div class="trap-ar">النطق التقريبي: ${t.arabicApprox}</div><p class="trap-n">${t.note}</p></div>`).join("");
   renderQuiz(l); updateProgressUI();
   token++; cands=[...l.audioCandidates, ...l.audioCandidates.map(x=>x.replace("audio/a2/","audio/a1/a2/"))]; cIdx=0; tryNext(token);
-}
-
-switchLevel("a1");
-</script>
-</body>
-</html>
-9,.22);border-color:var(--gr);color:#a7f3d0;font-weight:700}
-.opt-btn.wrong{background:rgba(239,68,68,.2);border-color:var(--rd);color:#fecaca}
-.quiz-footer{margin-top:14px;display:flex;flex-direction:column;gap:10px}
-.score-banner{text-align:center;padding:10px;border-radius:10px;background:rgba(56,189,248,.14);color:#7dd3fc;font-weight:700;font-size:.92rem}
-.footer-actions{display:flex;gap:8px}
-.complete-btn{flex:1;background:linear-gradient(135deg,var(--gr),#059669);color:#fff;border:none;border-radius:12px;padding:12px;font-size:.92rem;font-weight:700;cursor:pointer;font-family:inherit}
-.complete-btn.done{background:var(--soft);color:#6ee7b7;border:1px solid var(--gr)}
-.next-btn{background:var(--soft);color:#7dd3fc;border:1px solid var(--pr);border-radius:12px;padding:12px 14px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
-@media(max-width:480px){.tabs{grid-template-columns:repeat(2,1fr)}.app-header{flex-direction:column;align-items:flex-start}.footer-actions{flex-direction:column}}
-</style>
-</head>
-<body>
-<div class="container">
-  <header class="app-header">
-    <div class="brand">
-      <h1>🎧 US Listening</h1>
-      <p id="subTitle">كورس الاستماع الأمريكي المتدرج — A1 إلى C1</p>
-    </div>
-    <div class="progress-pill" id="overallProgress">0 / 0 مكتمل</div>
-  </header>
-
-  <div class="level-bar" id="levelBar"></div>
-
-  <div class="soon-card" id="soonCard">
-    <div style="font-size:2.4rem">🚀</div>
-    <h2 id="soonTitle">المستوى قيد التجهيز</h2>
-    <p id="soonDesc">يتم الآن تسجيل حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستوى A1 أو A2 المتاحين حالياً!</p>
-    <button class="back-a1-btn" id="backA1Btn" type="button">العودة إلى المستوى A1</button>
-  </div>
-
-  <main id="courseMain">
-    <nav class="lesson-nav" id="lessonNav"></nav>
-
-    <section class="hero-card">
-      <div class="meta-row">
-        <span class="badge" id="lessonBadge">المستوى A1 • الدرس 1</span>
-        <span class="badge dur" id="lessonDuration">~4:30 دقيقة</span>
-      </div>
-      <h2 id="lessonTitle"></h2>
-      <p class="hero-en" id="lessonEnTitle"></p>
-      <p class="hero-goal" id="lessonGoal"></p>
-    </section>
-
-    <section class="player-card">
-      <div class="audio-status loading" id="audioStatus">
-        <span id="audioStatusText">⏳ جاري تجهيز ملف الصوت...</span>
-        <span id="audioFileTag" style="font-size:.74rem;opacity:.85;direction:ltr"></span>
-      </div>
-      <audio id="audioPlayer" preload="metadata"></audio>
-      <input type="range" id="seekBar" class="seek-bar" min="0" max="100" value="0" step="0.1"/>
-      <div class="time-row"><span id="currentTime">00:00</span><span id="totalTime">00:00</span></div>
-      <div class="controls-row">
-        <button class="ctrl-btn" id="skipBackBtn" type="button">⏪ 10ث</button>
-        <button class="play-btn" id="playPauseBtn" type="button" aria-label="تشغيل أو إيقاف">▶</button>
-        <button class="ctrl-btn" id="skipFwdBtn" type="button">10ث ⏩</button>
-      </div>
-      <div class="speed-row">
-        <div class="speed-group">
-          <span class="speed-label">السرعة:</span>
-          <button class="speed-btn" data-speed="0.75" type="button">0.75x</button>
-          <button class="speed-btn" data-speed="0.85" type="button">0.85x</button>
-          <button class="speed-btn active" data-speed="1" type="button">1x</button>
-          <button class="speed-btn" data-speed="1.15" type="button">1.15x</button>
-        </div>
-        <button class="loop-btn" id="loopBtn" type="button">🔁 تكرار: متوقف</button>
-      </div>
-      <div class="missing-box" id="missingBox">
-        <div>لم يتم العثور على ملف الصوت <code id="expectedFileCode"></code> في مجلد الصوت.</div>
-        <button class="tts-btn" id="ttsFallbackBtn" type="button">🔊 تشغيل القصة مؤقتاً بصوت المتصفح (بديل)</button>
-      </div>
-    </section>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="guide" type="button">🎧 دليل الحلقة</button>
-      <button class="tab-btn" data-tab="script" type="button">📖 النص والترجمة</button>
-      <button class="tab-btn" data-tab="traps" type="button">🎯 فخاخ النطق</button>
-      <button class="tab-btn" data-tab="quiz" type="button">✅ اختبار الفهم</button>
-    </div>
-
-    <div class="panel active" id="panel-guide">
-      <h3 class="sec-title">خطة المذاكرة السريعة (5 دقائق)</h3>
-      <ol class="steps-list">
-        <li><strong>استماع أعمى أولاً:</strong> شغّل الصوت واسمع الحلقة مرة كاملة من غير ما تبص على النص — ركّز بس تفهم الفكرة العامة.</li>
-        <li><strong>فخاخ النطق:</strong> افتح تبويب «🎯 فخاخ النطق» عشان تشوف إزاي الأمريكيين بيختصروا الكلمات.</li>
-        <li><strong>النص والترديد (Shadowing):</strong> افتح النص الإنجليزي، وارجع 10 ثواني وردد الجمل بصوت عالي مع المذيع.</li>
-        <li><strong>اختبار الفهم:</strong> حل الأسئلة عشان تثبّت الدرس وتعلمه كمكتمل.</li>
-      </ol>
-      <h3 class="sec-title">أهم كلمات الحلقة</h3>
-      <div class="vocab-grid" id="vocabGrid"></div>
-    </div>
-
-    <div class="panel" id="panel-script">
-      <div class="toggle-bar">
-        <button class="toggle-chip on" id="toggleEnBtn" type="button">🇬🇧 إخفاء/إظهار الإنجليزي</button>
-        <button class="toggle-chip on" id="toggleArBtn" type="button">🇪🇬 إخفاء/إظهار الترجمة</button>
-      </div>
-      <h3 class="sec-title">قصة الحلقة كاملة</h3>
-      <div id="storyContainer"></div>
-      <div class="shadow-box">
-        <h3 class="sec-title">🗣️ جمل الترديد الأساسية (Listen &amp; Repeat)</h3>
-        <div id="shadowContainer"></div>
-      </div>
-    </div>
-
-    <div class="panel" id="panel-traps">
-      <h3 class="sec-title">أهم 4 فخاخ نطق أمريكي في الحلقة</h3>
-      <div id="trapsContainer"></div>
-    </div>
-
-    <div class="panel" id="panel-quiz">
-      <h3 class="sec-title">اختبر فهمك للحلقة</h3>
-      <div id="quizContainer"></div>
-      <div class="quiz-footer">
-        <div class="score-banner" id="scoreBanner">أجب على الأسئلة لمعرفة نتيجتك</div>
-        <div class="footer-actions">
-          <button class="complete-btn" id="completeBtn" type="button">✔ تحديد الدرس كمكتمل</button>
-          <button class="next-btn" id="nextLessonBtn" type="button">الدرس التالي ⬅️</button>
-        </div>
-      </div>
-    </div>
-  </main>
-</div>
-
-<script>
-const BUST = Date.now();
-const LEVELS = [
-  {id:"a1", label:"A1 تأسيسي", tag:"متاح"},
-  {id:"a2", label:"A2 قبل المتوسط", tag:"متاح"},
-  {id:"b1", label:"B1 متوسط", tag:"قريباً"},
-  {id:"b2", label:"B2 فوق المتوسط", tag:"قريباً"},
-  {id:"c1", label:"C1 متقدم", tag:"قريباً"}
-];
-const EXTRA_BATCHES = {
-  a1: ["a1_batch3.js", "a1_batch4.js", "a1_batch5.js"],
-  a2: ["a2_batch2.js", "a2_batch3.js", "a2_batch4.js", "a2_batch5.js"]
-};
-const loadedLevels = new Set();
-
-window.COURSE_DATA = window.COURSE_DATA || {};
-let activeLevel = "a1", lessons = [], curIdx = 0, showEn = true, showAr = true, qAns = {}, cands = [], cIdx = 0, ready = false, token = 0, speed = 1, loop = false, ttsOn = false;
-const $=id=>document.getElementById(id);
-const audio=$("audioPlayer"), nav=$("lessonNav"), prog=$("overallProgress"), statusEl=$("audioStatus"), statusTx=$("audioStatusText"), fileTag=$("audioFileTag"), missBox=$("missingBox"), seek=$("seekBar"), curT=$("currentTime"), totT=$("totalTime"), playBtn=$("playPauseBtn"), loopBtn=$("loopBtn"), ttsBtn=$("ttsFallbackBtn"), compBtn=$("completeBtn"), nextBtn=$("nextLessonBtn");
-
-const getDoneSet = lvl => new Set(JSON.parse(localStorage.getItem("us_listening_done_" + lvl) || "[]"));
-const saveDoneSet = (lvl, s) => localStorage.setItem("us_listening_done_" + lvl, JSON.stringify([...s]));
-const fmt = s => !isFinite(s)||s<0 ? "00:00" : String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0");
-const setStatus = (t,m,f="") => {statusEl.className="audio-status "+t; statusTx.textContent=m; fileTag.textContent=f;};
-const stopTTS = () => {if("speechSynthesis"in window)window.speechSynthesis.cancel(); ttsOn=false; ttsBtn.textContent="🔊 تشغيل القصة مؤقتاً بصوت المتصفح (بديل)";};
-
-function renderLevelBar(){
-  const lb = $("levelBar"); lb.innerHTML = "";
-  LEVELS.forEach(lv => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "lvl-btn" + (lv.id===activeLevel ? " active" : "");
-    b.innerHTML = `${lv.label} <span class="lvl-tag">${window.COURSE_DATA[lv.id] ? "متاح" : lv.tag}</span>`;
-    b.onclick = () => switchLevel(lv.id);
-    lb.appendChild(b);
-  });
-}
-
-function loadOneScript(src){
-  return new Promise(resolve => {
-    const sc = document.createElement("script");
-    sc.src = `${src}?v=${BUST}`;
-    sc.onload = () => resolve(true);
-    sc.onerror = () => resolve(false);
-    document.body.appendChild(sc);
-  });
-}
-
-async function loadLevelScript(lvl){
-  if(loadedLevels.has(lvl)) return Boolean(window.COURSE_DATA[lvl] && window.COURSE_DATA[lvl].length);
-  const mainOk = await loadOneScript(`${lvl}.js`);
-  if(!mainOk) return false;
-  const extras = EXTRA_BATCHES[lvl] || [];
-  for(const file of extras){
-    await loadOneScript(file);
-  }
-  loadedLevels.add(lvl);
-  return Boolean(window.COURSE_DATA[lvl] && window.COURSE_DATA[lvl].length);
-}
-
-async function switchLevel(lvl){
-  activeLevel = lvl;
-  audio.pause(); stopTTS();
-  renderLevelBar();
-  const ok = await loadLevelScript(lvl);
-  renderLevelBar();
-  if(!ok){
-    $("courseMain").style.display = "none";
-    $("soonCard").style.display = "block";
-    const info = LEVELS.find(x => x.id === lvl);
-    $("soonTitle").textContent = `المستوى ${info.label} — قريباً`;
-    $("soonDesc").textContent = "يتم الآن تجهيز حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستوى A1 أو A2 المتاحين حالياً!";
-    prog.textContent = "قريباً";
-    return;
-  }
-  $("soonCard").style.display = "none";
-  $("courseMain").style.display = "block";
-  lessons = window.COURSE_DATA[lvl];
-  loadLesson(0);
-}
-
-function updateProgressUI(){
-  const done = getDoneSet(activeLevel);
-  prog.textContent = `${done.size} / ${lessons.length} دروس مكتملة`;
-  nav.innerHTML = "";
-  lessons.forEach((l, i) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "lesson-btn" + (i===curIdx ? " active" : "");
-    b.innerHTML = `${l.shortTitle} ${done.has(l.id) ? '<span class="done-dot">✓</span>' : ""}`;
-    b.onclick = () => loadLesson(i);
-    nav.appendChild(b);
-  });
-  const isDone = done.has(lessons[curIdx].id);
-  compBtn.classList.toggle("done", isDone);
-  compBtn.textContent = isDone ? "✅ تم إتمام هذا الدرس (اضغط للإلغاء)" : "✔ تحديد الدرس كمكتمل";
-  nextBtn.style.display = curIdx < lessons.length - 1 ? "inline-block" : "none";
-}
-
-function tryNext(tk){
-  if(tk!==token) return;
-  if(cIdx>=cands.length){
-    ready=false; setStatus("missing","⚠️ ملف الصوت غير موجود لهذا الدرس","");
-    missBox.style.display="block"; $("expectedFileCode").textContent=lessons[curIdx].expectedFile;
-    playBtn.textContent="▶"; seek.value=0; curT.textContent="00:00"; totT.textContent="00:00"; return;
-  }
-  setStatus("loading","⏳ جاري تحميل الصوت البشري...","");
-  audio.dataset.tk = String(tk);
-  audio.src = `${cands[cIdx]}?v=${BUST}`;
-  audio.load();
-}
-
-audio.addEventListener("loadedmetadata",()=>{
-  if(Number(audio.dataset.tk)!==token) return;
-  ready=true; missBox.style.display="none"; audio.playbackRate=speed; audio.loop=loop;
-  totT.textContent=fmt(audio.duration);
-  setStatus("ready","✅ الصوت البشري جاهز للاستماع",decodeURIComponent(cands[cIdx].split("/").pop()));
-});
-audio.addEventListener("error",()=>{if(Number(audio.dataset.tk)!==token||ready)return; cIdx++; tryNext(token);});
-audio.addEventListener("timeupdate",()=>{if(!isFinite(audio.duration)||!audio.duration)return; seek.value=(audio.currentTime/audio.duration)*100; curT.textContent=fmt(audio.currentTime);});
-audio.addEventListener("play",()=>{stopTTS(); playBtn.textContent="⏸";});
-audio.addEventListener("pause",()=>{playBtn.textContent="▶";});
-audio.addEventListener("ended",()=>{if(!loop)playBtn.textContent="▶";});
-
-playBtn.onclick=()=>{if(!ready){ttsBtn.click();return;} audio.paused?audio.play().catch(()=>{}):audio.pause();};
-$("skipBackBtn").onclick=()=>{if(ready)audio.currentTime=Math.max(0,audio.currentTime-10);};
-$("skipFwdBtn").onclick=()=>{if(ready)audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10);};
-seek.oninput=()=>{if(ready&&isFinite(audio.duration))audio.currentTime=(seek.value/100)*audio.duration;};
-document.querySelectorAll(".speed-btn").forEach(b=>b.onclick=()=>{
-  speed=parseFloat(b.dataset.speed); audio.playbackRate=speed;
-  document.querySelectorAll(".speed-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active");
-});
-loopBtn.onclick=()=>{loop=!loop; audio.loop=loop; loopBtn.classList.toggle("active",loop); loopBtn.textContent=loop?"🔁 تكرار: شغّال":"🔁 تكرار: متوقف";};
-ttsBtn.onclick=()=>{
-  if(!("speechSynthesis"in window))return alert("متصفحك لا يدعم القراءة الصوتية البديلة.");
-  if(ttsOn){stopTTS();return;}
-  const u=new SpeechSynthesisUtterance(lessons[curIdx].story.map(s=>s.en).join(" "));
-  u.lang="en-US"; u.rate=Math.min(.95,speed*.85); u.onend=u.onerror=stopTTS;
-  ttsOn=true; ttsBtn.textContent="⏹ إيقاف صوت المتصفح البديل";
-  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
-};
-document.querySelectorAll(".tab-btn").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".tab-btn,.panel").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active"); $("panel-"+b.dataset.tab).classList.add("active");
-});
-const applyVis=()=>{
-  document.querySelectorAll(".line-en").forEach(e=>e.classList.toggle("hidden",!showEn));
-  document.querySelectorAll(".line-ar").forEach(e=>e.classList.toggle("hidden",!showAr));
-  $("toggleEnBtn").classList.toggle("on",showEn); $("toggleArBtn").classList.toggle("on",showAr);
-};
-$("toggleEnBtn").onclick=()=>{showEn=!showEn; applyVis();};
-$("toggleArBtn").onclick=()=>{showAr=!showAr; applyVis();};
-$("backA1Btn").onclick=()=>switchLevel("a1");
-
-compBtn.onclick=()=>{
-  const done=getDoneSet(activeLevel), id=lessons[curIdx].id;
-  done.has(id)?done.delete(id):done.add(id);
-  saveDoneSet(activeLevel,done); updateProgressUI();
-};
-nextBtn.onclick=()=>{if(curIdx<lessons.length-1){loadLesson(curIdx+1); window.scrollTo({top:0,behavior:"smooth"});}};
-
-function renderQuiz(l){
-  qAns={}; const qc=$("quizContainer"), sb=$("scoreBanner"); qc.innerHTML="";
-  sb.textContent="أجب على الأسئلة لمعرفة نتيجتك";
-  l.quiz.forEach((it,qi)=>{
-    const c=document.createElement("div"); c.className="quiz-item";
-    c.innerHTML=`<p class="quiz-q">${qi+1}. ${it.q}</p><div class="quiz-opts"></div>`;
-    const ow=c.querySelector(".quiz-opts");
-    it.options.forEach((ot,oi)=>{
-      const b=document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=ot;
-      b.onclick=()=>{
-        qAns[qi]=oi;
-        ow.querySelectorAll(".opt-btn").forEach((x,i)=>{
-          x.classList.remove("correct","wrong");
-          if(i===it.answer)x.classList.add("correct"); else if(i===oi&&oi!==it.answer)x.classList.add("wrong");
-        });
-        const ac=Object.keys(qAns).length, cc=l.quiz.filter((q,i)=>qAns[i]===q.answer).length;
-        if(ac===l.quiz.length){
-          sb.textContent=`نتيجتك: ${cc} من ${l.quiz.length} ${cc===l.quiz.length?"🎉 ممتاز!":"👏 جرّب تسمع الحلقة مرة تانية"}`;
-          if(cc===l.quiz.length){const d=getDoneSet(activeLevel); if(!d.has(l.id)){d.add(l.id); saveDoneSet(activeLevel,d); updateProgressUI();}}
-        }else sb.textContent=`أجبت على ${ac} من ${l.quiz.length} أسئلة`;
-      };
-      ow.appendChild(b);
-    });
-    qc.appendChild(c);
-  });
-}
-
-function loadLesson(i){
-  curIdx=i; const l=lessons[i];
-  audio.pause(); stopTTS(); ready=false; seek.value=0; curT.textContent="00:00"; totT.textContent="00:00"; playBtn.textContent="▶"; missBox.style.display="none";
-  $("lessonBadge").textContent=`المستوى ${l.level} • الدرس ${l.id}`;
-  $("lessonDuration").textContent=l.durationHint;
-  $("lessonTitle").textContent=l.title; $("lessonEnTitle").textContent=l.enTitle; $("lessonGoal").textContent=l.goal;
-  $("vocabGrid").innerHTML=l.vocab.map(v=>`<div class="vocab-item"><div class="vocab-en">${v.en}</div><div class="vocab-ar">${v.ar}</div></div>`).join("");
-  $("storyContainer").innerHTML=l.story.map(s=>`<div class="line-card"><div class="line-en">${s.en}</div><div class="line-ar">${s.ar}</div></div>`).join("");
-  $("shadowContainer").innerHTML=l.shadowing.map(s=>`<div class="shadow-item"><div class="line-en" style="margin:0;font-weight:700">${s.en}</div><div class="line-ar" style="border:none;padding:0">${s.ar}</div></div>`).join("");
-  applyVis();
-  $("trapsContainer").innerHTML=l.traps.map(t=>`<div class="trap-card"><div class="trap-top"><span class="trap-w">${t.written}</span><span class="trap-s">🎙️ ${t.spoken}</span></div><div class="trap-ar">النطق التقريبي: ${t.arabicApprox}</div><p class="trap-n">${t.note}</p></div>`).join("");
-  renderQuiz(l); updateProgressUI();
-  token++; cands=l.audioCandidates; cIdx=0; tryNext(token);
 }
 
 switchLevel("a1");
