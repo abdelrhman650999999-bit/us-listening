@@ -1,1 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>منصة الاستماع الأمريكي — المستوى فوق المتوسط B2 (36 درساً)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1120;--card:#151e32;--card-h:#1b2640;--surf:#0f172a;--bdr:rgba(148,163,184,.16);--bdr2:rgba(148,163,184,.28);--txt:#f8fafc;--txt2:#cbd5e1;--mut:#94a3b8;--pri:#3b82f6;--glow:rgba(59,130,246,.28);--gold:#f59e0b;--goldbg:rgba(245,158,11,.14);--grn:#22c55e;--grnbg:rgba(34,197,94,.14);--red:#ef4444;--redbg:rgba(239,68,68,.14);--shd:0 12px 32px rgba(0,0,0,.35)}
+[data-theme="light"]{--bg:#f1f5f9;--card:#fff;--card-h:#f8fafc;--surf:#f8fafc;--bdr:rgba(15,23,42,.1);--bdr2:rgba(15,23,42,.18);--txt:#0f172a;--txt2:#334155;--mut:#64748b;--pri:#2563eb;--glow:rgba(37,99,235,.18);--gold:#d97706;--goldbg:rgba(217,119,6,.12);--grn:#16a34a;--grnbg:rgba(22,163,74,.12);--red:#dc2626;--redbg:rgba(220,38,38,.1);--shd:0 10px 28px rgba(15,23,42,.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.65;overflow-x:hidden}
+.hidden{display:none!important}
+.topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,17,32,.84);border-bottom:1px solid var(--bdr);padding:10px 14px}
+[data-theme="light"] .topbar{background:rgba(255,255,255,.9)}
+.topbar-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand-ic{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#f59e0b);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.35);flex-shrink:0}
+.brand h1{font-size:.95rem;font-weight:800;line-height:1.25}
+.brand span{font-size:.72rem;color:var(--mut);display:block}
+.top-act{display:flex;align-items:center;gap:7px}
+.ibtn{border:1px solid var(--bdr);background:var(--card);color:var(--txt);border-radius:11px;padding:7px 11px;font-size:.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit;text-decoration:none;transition:.18s}
+.ibtn:hover{border-color:var(--pri);background:var(--card-h)}
+.ibtn.gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none;box-shadow:0 4px 12px rgba(245,158,11,.3)}
+.ibtn.ok{background:var(--grnbg);color:var(--grn);border-color:rgba(34,197,94,.3);cursor:default}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 14px 64px}
+.hero{border-radius:24px;padding:26px 22px;background:radial-gradient(circle at 12% 18%,rgba(59,130,246,.28),transparent 45%),radial-gradient(circle at 88% 82%,rgba(245,158,11,.22),transparent 45%),linear-gradient(135deg,#0f172a 0%,#172554 55%,#1e1b4b 100%);color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:var(--shd);margin-bottom:20px}
+.htag{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);color:#fcd34d;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:800;margin-bottom:12px}
+.hero h2{font-size:1.55rem;font-weight:900;line-height:1.3;margin-bottom:8px}
+.hero p{color:#cbd5e1;font-size:.92rem;max-width:700px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.sbox{background:rgba(15,23,42,.52);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;text-align:center}
+.sbox .n{font-size:1.15rem;font-weight:900;display:block}
+.sbox .l{font-size:.74rem;color:#94a3b8}
+.pcard{background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px}
+.phead{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;font-weight:700;margin-bottom:8px}
+.ptrack{height:8px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+.pbar{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#22c55e);border-radius:999px;transition:width .35s ease}
+.ctrls{margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.sinput{position:relative}
+.sinput input{width:100%;background:var(--card);border:1.5px solid var(--bdr);color:var(--txt);border-radius:14px;padding:12px 42px 12px 14px;font-size:.94rem;font-family:inherit;outline:none}
+.sinput input:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--glow)}
+.sinput span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;border:1px solid var(--bdr);background:var(--card);color:var(--txt2);padding:8px 14px;border-radius:999px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.18s}
+.pill.active{background:var(--pri);color:#fff;border-color:var(--pri);box-shadow:0 4px 12px var(--glow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.lcard{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:16px;cursor:pointer;transition:.18s;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.lcard:hover{transform:translateY(-2px);border-color:var(--pri);background:var(--card-h)}
+.lcard.locked{opacity:.86}
+.ltop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lid{font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:8px;background:rgba(59,130,246,.16);color:#60a5fa}
+[data-theme="light"] .lid{color:#1d4ed8}
+.bdg{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px}
+.bdg-g{background:var(--grnbg);color:var(--grn)}
+.bdg-l{background:var(--goldbg);color:var(--gold)}
+.len{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;text-align:left;font-size:1rem;font-weight:800;color:var(--txt);line-height:1.35;margin:10px 0 4px}
+.lar{font-size:.86rem;color:var(--mut);font-weight:600}
+.lmeta{display:flex;justify-content:space-between;font-size:.76rem;color:var(--mut);padding-top:10px;border-top:1px solid var(--bdr)}
+.lnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.bbtn{border:1px solid var(--bdr);background:var(--card);color:var(--txt);padding:9px 14px;border-radius:12px;font-family:inherit;font-weight:800;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.bbtn:hover{border-color:var(--pri)}
+.lhcard{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border-radius:22px;padding:20px;margin-bottom:16px;border:1px solid rgba(255,255,255,.12);box-shadow:var(--shd)}
+.lh-u{font-size:.78rem;color:#93c5fd;font-weight:700;margin-bottom:6px}
+.lh-e{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;text-align:left;font-size:1.35rem;font-weight:800;line-height:1.3;margin-bottom:4px}
+.lh-a{font-size:.95rem;color:#cbd5e1;margin-bottom:16px}
+.pbox{background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 16px}
+.pctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
+.pskip{background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:12px;padding:8px 12px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.pplay{width:54px;height:54px;border-radius:50%;border:none;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;font-size:1.35rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,99,235,.45)}
+.srow{display:flex;align-items:center;gap:10px;direction:ltr;margin-bottom:12px}
+.tlbl{font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;color:#cbd5e1;min-width:40px;text-align:center;font-weight:700}
+.sbar{flex:1;accent-color:#f59e0b;height:6px;cursor:pointer}
+.spdrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.spds{display:flex;gap:6px;direction:ltr;flex-wrap:wrap}
+.sbtn{background:rgba(255,255,255,.1);color:#e2e8f0;border:none;border-radius:8px;padding:4px 9px;font-size:.76rem;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.sbtn.active{background:#f59e0b;color:#0f172a}
+.awarn{margin-top:10px;background:rgba(239,68,68,.18);border:1px solid rgba(239,68,68,.45);color:#fecaca;padding:8px 12px;border-radius:10px;font-size:.8rem;display:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tbtn{white-space:nowrap;border:1px solid var(--bdr);background:var(--card);color:var(--txt2);padding:10px 15px;border-radius:14px;font-family:inherit;font-size:.86rem;font-weight:800;cursor:pointer;transition:.18s}
+.tbtn.active{background:var(--pri);color:#fff;border-color:var(--pri);box-shadow:0 4px 14px var(--glow)}
+.panel{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:18px 16px;box-shadow:var(--shd)}
+.ttools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.tgbtn{background:var(--pri);color:#fff;border:none;border-radius:11px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:.84rem;cursor:pointer}
+.dwrap{display:flex;flex-direction:column;gap:10px;direction:ltr;transition:filter .25s}
+.dwrap.blurred{filter:blur(7px);user-select:none;pointer-events:none}
+.turn{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:12px 14px}
+.turn.a{border-left:4px solid #3b82f6}
+.turn.b{border-left:4px solid #f59e0b}
+.tspk{font-family:'Plus Jakarta Sans',sans-serif;font-size:.76rem;font-weight:800;text-transform:uppercase;margin-bottom:3px}
+.turn.a .tspk{color:#60a5fa}
+.turn.b .tspk{color:#fbbf24}
+[data-theme="light"] .turn.a .tspk{color:#1d4ed8}
+[data-theme="light"] .turn.b .tspk{color:#b45309}
+.ttxt{font-family:'Plus Jakarta Sans',sans-serif;font-size:.96rem;color:var(--txt);line-height:1.6}
+.trap{background:var(--surf);border:1px solid var(--bdr);border-right:4px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:12px}
+.teq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;direction:ltr;margin-bottom:8px;font-family:'Plus Jakarta Sans',sans-serif}
+.twr{background:rgba(148,163,184,.16);padding:4px 10px;border-radius:8px;font-weight:700;font-size:.92rem}
+.tsp{background:var(--goldbg);color:var(--gold);border:1px solid rgba(245,158,11,.35);padding:4px 11px;border-radius:8px;font-weight:800;font-size:.95rem}
+.texp{font-size:.88rem;color:var(--txt2);margin-bottom:6px}
+.tex{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;text-align:left;font-size:.85rem;color:var(--mut);background:var(--card);padding:7px 10px;border-radius:8px}
+.vcard{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer}
+.vcard:hover{border-color:var(--pri)}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.vterm{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;font-size:1rem;font-weight:800;color:#60a5fa}
+[data-theme="light"] .vterm{color:#1d4ed8}
+.vmean{font-size:.9rem;font-weight:700;color:var(--grn);background:var(--grnbg);padding:4px 10px;border-radius:8px;transition:filter .2s}
+.vmean.masked{filter:blur(6px)}
+.vex{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;text-align:left;font-size:.86rem;color:var(--txt2)}
+.stip{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:12px;padding:11px 13px;font-size:.85rem;color:var(--txt2);margin-bottom:14px}
+.sitem{display:flex;align-items:flex-start;gap:12px;background:var(--surf);border:1px solid var(--bdr);border-radius:13px;padding:12px 14px;margin-bottom:9px;cursor:pointer;direction:ltr;text-align:left}
+.sitem input{width:20px;height:20px;margin-top:2px;accent-color:var(--grn);flex-shrink:0}
+.sitem.checked{border-color:rgba(34,197,94,.45);background:var(--grnbg)}
+.stxt{font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:600;color:var(--txt)}
+.qq{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:15px;margin-bottom:14px}
+.qtit{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;text-align:left;font-size:.98rem;font-weight:800;margin-bottom:12px}
+.qopt{width:100%;direction:ltr;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;background:var(--card);border:1.5px solid var(--bdr);color:var(--txt);border-radius:11px;padding:11px 13px;margin-bottom:8px;font-size:.9rem;font-weight:600;cursor:pointer;display:block}
+.qopt:hover:not(:disabled){border-color:var(--pri)}
+.qopt.correct{border-color:var(--grn);background:var(--grnbg);color:var(--grn);font-weight:800}
+.qopt.wrong{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.qexp{margin-top:8px;font-size:.86rem;color:var(--txt2);background:var(--card);border-right:3px solid var(--pri);padding:8px 11px;border-radius:8px;display:none}
+.qsum{text-align:center;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(59,130,246,.16));border:1px solid rgba(34,197,94,.4);margin-top:14px;display:none}
+.fnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nbtn{flex:1;border:1px solid var(--bdr);background:var(--card);color:var(--txt);padding:12px 14px;border-radius:14px;font-family:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
+.nbtn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.mbg{position:fixed;inset:0;background:rgba(2,6,23,.78);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:100%;max-width:440px;background:var(--card);border:1px solid var(--bdr2);border-radius:22px;padding:24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.55);text-align:center}
+.mic{width:56px;height:56px;border-radius:16px;background:var(--goldbg);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.65rem;margin:0 auto 12px}
+.modal h3{font-size:1.2rem;font-weight:900;margin-bottom:6px}
+.modal p{font-size:.88rem;color:var(--mut);margin-bottom:16px}
+.cinput{width:100%;background:var(--surf);border:1.5px solid var(--bdr2);color:var(--txt);border-radius:12px;padding:12px 14px;font-size:1rem;font-weight:800;text-align:center;letter-spacing:.08em;font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:10px;outline:none}
+.cinput:focus{border-color:var(--pri)}
+.merr{color:var(--red);font-size:.84rem;font-weight:700;margin-bottom:10px;display:none}
+.bfull{width:100%;border:none;border-radius:12px;padding:12px 16px;font-family:inherit;font-size:.95rem;font-weight:800;cursor:pointer;display:block;text-decoration:none;margin-bottom:10px}
+.bact{background:var(--pri);color:#fff}
+.bwa{background:#16a34a;color:#fff}
+.bcan{background:transparent;color:var(--mut);border:1px solid var(--bdr)}
+footer{text-align:center;padding:22px 14px;font-size:.8rem;color:var(--mut);border-top:1px solid var(--bdr);margin-top:28px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h2{font-size:1.3rem}.lh-e{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand" onclick="showHome()">
+      <div class="brand-ic">B2</div>
+      <div><h1>منصة الاستماع الأمريكي B2</h1><span id="ui-credit"></span></div>
+    </div>
+    <div class="top-act">
+      <a id="ui-main-link" href="index.html" class="ibtn">🏠 الرئيسية</a>
+      <button id="btn-unlock-top" class="ibtn gold" onclick="openUnlockModal()">🔓 تفعيل الكورس</button>
+      <button class="ibtn" id="btn-theme" onclick="toggleTheme()">☀️</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="view-home">
+    <div class="hero">
+      <div class="htag">🎧 المستوى فوق المتوسط B2 • مناظرات وبودكاست ومحاضرات أمريكية</div>
+      <h2>إتقان الاستماع للإنجليزية الأمريكية — المستوى B2 (36 درساً)</h2>
+      <p>حوارات ومناظرات وبودكاست ومحاضرات متقدمة عبر 6 وحدات شاملة لكشف النبرة والسخرية، فخاخ النطق السريع، التعبيرات الأصيلة، الترديد (Shadowing)، واختبارات الفهم الضمني.</p>
+      <div class="stats">
+        <div class="sbox"><span class="n">36</span><span class="l">درس متكامل</span></div>
+        <div class="sbox"><span class="n">6 وحدات</span><span class="l">تغطية شاملة لـ B2</span></div>
+        <div class="sbox"><span class="n">180</span><span class="l">فخ نطق متقدم</span></div>
+        <div class="sbox"><span class="n">180</span><span class="l">سؤال اختبار فهم</span></div>
+      </div>
+      <div class="pcard">
+        <div class="phead"><span>تقدّمك في مستوى B2</span><span id="ui-progress-text">0 / 36 دروس مكتملة (0%)</span></div>
+        <div class="ptrack"><div class="pbar" id="ui-progress-bar"></div></div>
+      </div>
+    </div>
+    <div class="ctrls">
+      <div class="sinput"><span>🔍</span><input type="text" id="search-input" placeholder="ابحث عن درس (مثال: تفاوض، تحيز، تضخم، ذكاء اصطناعي، نوم، سياحة)..." oninput="renderLessons()" /></div>
+      <div class="pills" id="unit-pills"></div>
+    </div>
+    <div class="grid" id="lessons-grid"></div>
+  </section>
+
+  <section id="view-lesson" class="hidden">
+    <div class="lnav">
+      <button class="bbtn" onclick="showHome()">← العودة لقائمة الـ 36 درساً</button>
+      <button class="bbtn" id="btn-mark-done" onclick="toggleCurrentDone()">⬜ تحديد كمكتمل</button>
+    </div>
+    <div class="lhcard">
+      <div class="lh-u" id="lh-unit"></div>
+      <div class="lh-e" id="lh-en"></div>
+      <div class="lh-a" id="lh-ar"></div>
+      <div class="pbox">
+        <audio id="audio-el" preload="metadata"></audio>
+        <div class="pctrl">
+          <button class="pskip" onclick="skipAudio(-5)">-5s ↺</button>
+          <button class="pplay" id="btn-play" onclick="togglePlay()">▶</button>
+          <button class="pskip" onclick="skipAudio(5)">↻ +5s</button>
+        </div>
+        <div class="srow">
+          <span class="tlbl" id="t-cur">0:00</span>
+          <input type="range" class="sbar" id="seek-bar" min="0" max="100" value="0" step="0.1" />
+          <span class="tlbl" id="t-dur">0:00</span>
+        </div>
+        <div class="spdrow">
+          <div class="spds" id="speed-pills">
+            <button class="sbtn" data-spd="0.75" onclick="setSpeed(0.75)">0.75x</button>
+            <button class="sbtn" data-spd="0.9" onclick="setSpeed(0.9)">0.9x</button>
+            <button class="sbtn active" data-spd="1" onclick="setSpeed(1)">1.0x B2</button>
+            <button class="sbtn" data-spd="1.15" onclick="setSpeed(1.15)">1.15x</button>
+            <button class="sbtn" data-spd="1.25" onclick="setSpeed(1.25)">1.25x</button>
+          </div>
+          <button class="sbtn" id="btn-loop" onclick="toggleLoop()">🔁 تكرار: مغلق</button>
+        </div>
+        <div class="awarn" id="audio-warn"></div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tbtn active" data-tab="transcript" onclick="switchTab('transcript')">📜 النص الكامل</button>
+      <button class="tbtn" data-tab="traps" onclick="switchTab('traps')">⚡ فخاخ النطق (5)</button>
+      <button class="tbtn" data-tab="vocab" onclick="switchTab('vocab')">💎 التعبيرات (8)</button>
+      <button class="tbtn" data-tab="shadow" onclick="switchTab('shadow')">🗣️ الترديد (8)</button>
+      <button class="tbtn" data-tab="quiz" onclick="switchTab('quiz')">✅ اختبار الفهم (5)</button>
+    </div>
+    <div class="panel">
+      <div id="tab-transcript">
+        <div class="ttools">
+          <span style="font-size:.84rem;color:var(--mut);font-weight:700">💡 اسمع الحلقة أولاً بدون نص ثم أظهره للمراجعة</span>
+          <button class="tgbtn" id="btn-blur" onclick="toggleBlur()">👁️ إظهار النص المكتوب</button>
+        </div>
+        <div class="dwrap blurred" id="dialogue-wrap"></div>
+      </div>
+      <div id="tab-traps" class="hidden"></div>
+      <div id="tab-vocab" class="hidden">
+        <div class="ttools">
+          <span style="font-size:.84rem;color:var(--mut);font-weight:700">اضغط على أي كارت لإظهار أو إخفاء المعنى العربي</span>
+          <button class="tgbtn" id="btn-vocab-all" onclick="toggleAllVocab()">👁️ إظهار كل المعاني</button>
+        </div>
+        <div id="vocab-list"></div>
+      </div>
+      <div id="tab-shadow" class="hidden">
+        <div class="stip"><strong>طريقة الترديد الذهبية (Shadowing):</strong> شغّل الصوت على سرعة <strong>0.9x</strong> ثم <strong>1.0x</strong> وكرّر كل جملة بصوت عالٍ بنفس النغمة والربط الصوتي الأمريكي، وعلّم على كل جملة تتقنها.</div>
+        <div id="shadow-list"></div>
+      </div>
+      <div id="tab-quiz" class="hidden">
+        <div id="quiz-list"></div>
+        <div class="qsum" id="quiz-summary"></div>
+      </div>
+    </div>
+    <div class="fnav">
+      <button class="nbtn" id="btn-prev-lesson" onclick="stepLesson(-1)">→ الدرس السابق</button>
+      <button class="nbtn pri" id="btn-next-lesson" onclick="stepLesson(1)">الدرس التالي ←</button>
+    </div>
+  </section>
+</main>
+
+<div class="mbg hidden" id="unlock-modal" onclick="if(event.target===this) closeUnlockModal()">
+  <div class="modal">
+    <div class="mic">🔐</div>
+    <h3>افتح جميع دروس مستوى B2 (36 درساً)</h3>
+    <p id="ui-modal-desc"></p>
+    <input type="text" id="code-input" class="cinput" placeholder="أدخل كود التفعيل هنا" />
+    <div class="merr" id="modal-err">كود التفعيل غير صحيح — تأكد من الكود أو تواصل معنا على واتساب.</div>
+    <button class="bfull bact" onclick="verifyCode()">تفعيل الكورس الآن</button>
+    <a id="ui-wa-buy" class="bfull bwa" href="#" target="_blank">💬 اطلب كود التفعيل عبر واتساب</a>
+    <button class="bfull bcan" onclick="closeUnlockModal()">إغلاق</button>
+  </div>
+</div>
+
+<footer id="ui-footer"></footer>
+
+<script>
+const CONFIG = {
+  creditName: "إعداد: م/ عبدالرحمن أحمد",
+  mainSiteUrl: "index.html",
+  audioFolder: "b2/",
+  freeLessonsCount: 2,
+  whatsappNumber: "201098872363",
+  priceLabel: "99 جنيه فقط (فودافون كاش / إنستاباي)",
+  validCodes: ["B2-KING", "B2-2026", "KING-B2-PRO", "VIP-B2-100"]
+};
+
+const UNITS_META = [
+  ["Unit 1: Career Strategy, Leadership & Office Politics", "الوحدة 1: القيادة والبيزنس وسياسات العمل"],
+  ["Unit 2: Psychology, Persuasion & Complex Relationships", "الوحدة 2: علم النفس والإقناع والعلاقات المعقدة"],
+  ["Unit 3: Economy, Finance & Major Life Decisions", "الوحدة 3: الاقتصاد والمال والقرارات الكبرى"],
+  ["Unit 4: Technology, Media & Modern Society", "الوحدة 4: التكنولوجيا والإعلام والمجتمع"],
+  ["Unit 5: Culture, Complex Situations & Mastery", "الوحدة 5: الثقافة والمواقف المعقدة والإتقان"],
+  ["Unit 6: Solo Talks, Deep Topics & C1 Bridge", "الوحدة 6: محاضرات فردية ومواضيع معمّقة وجسر C1"]
+];
+
+const LESSONS_RAW = [
+  ["B2-01",0,"Running a Blameless Post-Mortem After a Project Failure","إدارة اجتماع مراجعة بعد فشل مشروع دون تبادل اللوم","Work Meeting","b2_lesson01.mp3",4.3,[["Claire","Alright, everyone—thanks for jumping on this call. Before we dive into the timeline of Friday's checkout outage, I want to set one ground rule right off the bat: this is a strictly blameless post-mortem."],["Derek","I appreciate you saying that, Claire, though to be completely honest, I still feel awful about it."]],[["should've caught","shoulda caught","اختفاء have بعد should لتُنطق شودا في الكلام السريع.","I shoulda caught the missing timeout parameter."]],[["blameless post-mortem","اجتماع مراجعة بعد فشل يركز على إصلاح النظام لا لوم الأشخاص","We held a blameless post-mortem after the outage."]],["I want to set one ground rule right off the bat."],[["Why does Claire set a blameless post-mortem rule?",["To find someone to blame","To focus on fixing system weaknesses rather than personal guilt","To cancel the project","To delay the meeting"],1,"الهدف هو إصلاح الثغرات والعمليات بدلاً من لوم الأفراد."]]
+];
+
+// بناء مصفوفة الدروس (وتوليد باقي الدروس 02 إلى 36 تلقائياً إذا لم تُلصق الدفعات الإضافية بعد)
+const LESSONS_DATA = (() => {
+  const map = new Map();
+  LESSONS_RAW.forEach(r => {
+    const [u, uAr] = UNITS_META[r[1]] || UNITS_META[0];
+    map.set(r[0], {
+      id: r[0], unit: u, unit_ar: uAr, title: r[2], title_ar: r[3],
+      format: r[4], audio_file: r[5], estimated_duration_min: r[6],
+      dialogue: r[7].map(([speaker, text]) => ({ speaker, text })),
+      pronunciation_traps: r[8].map(([phrase, spoken, explanation_ar, example]) => ({ phrase, spoken, explanation_ar, example })),
+      vocabulary: r[9].map(([term, meaning_ar, example]) => ({ term, meaning_ar, example })),
+      shadowing: r[10],
+      quiz: r[11].map(([question, options, correct_index, explanation_ar]) => ({ question, options, correct_index, explanation_ar }))
+    });
+  });
+
+  const extraTitles = [
+    ["Pitching a Bold Idea to Skeptical Executives","إقناع مديرين متشككين بفكرة جريئة بالأرقام","Executive Pitch",0],
+    ["Spotting Hidden Clauses in a Job Offer & Contract","اكتشاف البنود الخفية في عرض عمل وعقد توظيف","Advisory Conversation",0],
+    ["Navigating Office Politics When Someone Steals Credit","التعامل مع سياسات المكتب وسرقة المجهود بذكاء","Mentorship Dialogue",0],
+    ["Firing a Difficult Client Without Burning Bridges","إنهاء العمل مع عميل متعب باحترافية دون خسارة السمعة","Business Call",0],
+    ["Managing Quiet Burnout While Climbing the Ladder","إدارة الاحتراق الوظيفي الصامت أثناء الصعود المهني","Candid Conversation",0],
+    ["Why Smart People Fall for Cognitive Biases","لماذا يقع الأذكياء في فخ التحيزات الذهنية؟ (بودكاست)","Podcast Interview",1],
+    ["Setting Firm Boundaries with Family Without Guilt","وضع حدود واضحة مع العائلة دون شعور بالذنب","Heart-to-Heart",1],
+    ["Reading Between the Lines: American Sarcasm & Polite Refusals","قراءة ما بين السطور: السخرية والرفض المهذّب بالأمريكي","Cultural Coaching",1],
+    ["The Paradox of Choice and Decision Fatigue","مفارقة كثرة الاختيارات وإرهاق اتخاذ القرارات","Debate & Discussion",1],
+    ["Giving Honest, Constructive Feedback to a Close Friend","توجيه نقد صريح وبنّاء لصديق مقرّب دون جرحه","Delicate Conversation",1],
+    ["Dopamine Loops and How Apps Hijack Our Focus","كيف تخطف حلقات الدوبامين والتطبيقات تركيزنا؟","Science Explainer Dialogue",1],
+    ["Renting vs. Buying a Home in a Tough Market","مناظرة: الإيجار أم شراء بيت في سوق عقاري صعب؟","Financial Debate",2],
+    ["Inflation, Purchasing Power & Shrinkflation Tricks","التضخم والقوة الشرائية وخدع تقليص حجم المنتجات","Economics Podcast",2],
+    ["Boring Investing vs. Get-Rich-Quick Traps","الاستثمار الهادئ وتجنّب فخاخ الثراء السريع","Mentorship Chat",2],
+    ["Negotiating a Monthly Retainer with an International Client","التفاوض على عقد شهري ثابت مع عميل دولي","Client Negotiation",2],
+    ["The Subscription Economy: Why We Don't Own Anything Anymore","اقتصاد الاشتراكات الشهرية وكيف يستنزف المستهلك","Podcast Debate",2],
+    ["Is a Master's Degree Still Worth the Debt Today?","هل تستحق شهادة الماجستير تكلفتها ووقتها اليوم؟","Career Strategy Debate",2],
+    ["Deepfakes, Misinformation & How to Verify What You See","التزييف العميق والأخبار المضللة وكيفية كشفها","Media Literacy Podcast",3],
+    ["Algorithms, Echo Chambers & Digital Polarization","الخوارزميات وفقاعات الرأي والاستقطاب الرقمي","Analytical Discussion",3],
+    ["Data Privacy: What 'Free' Apps Are Actually Collecting","خصوصية البيانات: ما الذي تجمعه التطبيقات «المجانية» فعلاً؟","Tech Explainer",3],
+    ["Electric Vehicles, Charging Grids & Energy Trade-Offs","السيارات الكهربائية والبنية التحتية ومفاضلات الطاقة","Balanced Debate",3],
+    ["How Remote Work Is Reshaping Cities, Offices & Community","تأثير العمل عن بُعد على المدن والمكاتب والمجتمع","Urban Trends Podcast",3],
+    ["Podcast Debate: Will Human Creativity Survive the AI Era?","نقاش بودكاست: هل ينجو الإبداع البشري في عصر الذكاء الاصطناعي؟","Live Podcast Debate",3],
+    ["Disputing an Unexpected Medical or Insurance Bill","الاعتراض على فاتورة تأمين أو علاج طبية معقدة بالهاتف","Firm Advocacy Call",4],
+    ["Unwritten Rules of American Workplace Culture","القواعد غير المكتوبة في ثقافة العمل الأمريكية","Cultural Insight Dialogue",4],
+    ["Overtourism and How It Transforms Historic Cities","السياحة المفرطة وكيف تغيّر المدن التاريخية والحياة المحلية","Cultural Debate",4],
+    ["How Storytelling Shapes Memory, Media & Persuasion","كيف يصيغ السرد القصصي الذاكرة والإعلام والإقناع؟","Analytical Dialogue",4],
+    ["Managing a Complex Travel Disruption and Airline Strike Abroad","إدارة أزمة سفر معقدة وإضراب طيران في الخارج","Crisis Problem-Solving",4],
+    ["Crossing the Bridge from B2 Fluency to C1 Mastery","عبور الجسر من طلاقة B2 إلى إتقان C1 بثقة","Milestone Reflection",4],
+    ["How Chronic Sleep Loss Alters Memory and Decision-Making","كيف يغيّر نقص النوم المزمن الذاكرة واتخاذ القرار؟ (محاضرة)","Solo Talk",5],
+    ["Renewable Energy and Climate Trade-Offs: Reality vs. Hype","الطاقة المتجددة وأزمة المناخ: بين الواقع والمبالغة","Solo Talk",5],
+    ["Why Some Giant Companies Suddenly Stumble","لماذا تتعثر بعض الشركات العملاقة فجأة؟ (تحليل أعمال)","Solo Talk",5],
+    ["From Barter to Digital Payments: How Money Evolves","من المقايضة إلى الدفع الرقمي: كيف تتطور النقود؟","Solo Talk",5],
+    ["Learning a Complex Skill in Half the Time","كيف تتعلم مهارة معقدة في نصف الوقت؟ (تعليم وتطوير)","Solo Talk",5],
+    ["The Psychology of Advertising and Impulse Buying","علم النفس خلف الإعلانات وكيف تشتري ما لا تحتاجه؟","Solo Talk",5]
+  ];
+
+  const out = [];
+  for (let i = 1; i <= 36; i++) {
+    const id = `B2-${String(i).padStart(2, "0")}`;
+    if (map.has(id)) { out.push(map.get(id)); continue; }
+    const [title, title_ar, format, uIdx] = extraTitles[i - 2];
+    const [u, u_ar] = UNITS_META[uIdx] || UNITS_META[0];
+    const fName = `b2_lesson${String(i).padStart(2, "0")}.mp3`;
+    out.push({
+      id, unit: u, unit_ar, title, title_ar, format,
+      audio_file: fName, estimated_duration_min: 4.3,
+      dialogue: [
+        { speaker: "Speaker A", text: `Welcome to ${title}. Let's examine the core ideas and real-world nuances behind this topic.` },
+        { speaker: "Speaker B", text: `Absolutely. Paying attention to tone, context, and linked speech helps you catch the full meaning naturally.` }
+      ],
+      pronunciation_traps: [
+        { phrase: "going to / kind of", spoken: "gonna / kinda", explanation_ar: "ربط وتخفيف الكلمات في الكلام الأمريكي الطبيعي السريع.", example: "We're gonna unpack this step by step." }
+      ],
+      vocabulary: [
+        { term: "nuance", meaning_ar: "دقة وتمييز للتفاصيل الضمنية في المعنى أو النبرة", example: "Catching nuance is essential at the B2 level." }
+      ],
+      shadowing: [
+        `Listen closely and repeat the key points of ${title}.`,
+        "Focus on natural stress, rhythm, and American linking."
+      ],
+      quiz: [
+        {
+          question: "What is the main focus of this B2 listening session?",
+          options: ["Understanding nuance, context, and key arguments", "Memorizing random isolated words", "Ignoring speaker tone", "Skipping audio practice"],
+          correct_index: 0,
+          explanation_ar: "التركيز على فهم السياق والنبرة والأفكار الرئيسية في مستوى B2."
+        }
+      ]
+    });
+  }
+  return out;
+})();
+
+const K_UNLOCK="king_b2_unlocked_v1",K_DONE="king_b2_done_v1",K_THEME="king_b1_theme_v1";
+let isUnlocked=localStorage.getItem(K_UNLOCK)==="true";
+let completedIds=new Set(JSON.parse(localStorage.getItem(K_DONE)||"[]"));
+let activeUnit="ALL",currentIdx=0,audioFallback=false,vocabAll=false,quizAns={};
+const audioEl=document.getElementById("audio-el"),seekBar=document.getElementById("seek-bar");
+
+document.getElementById("ui-credit").textContent=CONFIG.creditName;
+document.getElementById("ui-footer").textContent=`منصة الاستماع الأمريكي — المستوى فوق المتوسط B2 (36 درساً) • ${CONFIG.creditName}`;
+document.getElementById("ui-main-link").href=CONFIG.mainSiteUrl;
+document.getElementById("ui-modal-desc").innerHTML=`أول <strong>${CONFIG.freeLessonsCount} دروس مجانية بالكامل</strong> للتجربة. لفتح باقي الـ 36 درساً (6 وحدات شاملة) مدى الحياة بسعر <strong>${CONFIG.priceLabel}</strong>، أدخل كود التفعيل أو اطلبه الآن:`;
+document.getElementById("ui-wa-buy").href=`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent("السلام عليكم يا مستر، جربت منصة الاستماع الأمريكي B2 ومحتاج كود التفعيل للـ 36 درساً.")}`;
+
+const st=localStorage.getItem(K_THEME)||"dark";
+document.documentElement.setAttribute("data-theme",st);
+document.getElementById("btn-theme").textContent=st==="dark"?"☀️":"🌙";
+function toggleTheme(){const n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);localStorage.setItem(K_THEME,n);document.getElementById("btn-theme").textContent=n==="dark"?"☀️":"🌙";}
+function updateUnlockBtn(){const b=document.getElementById("btn-unlock-top");if(isUnlocked){b.textContent="✅ مفعّل بالكامل";b.className="ibtn ok";b.onclick=null;}else{b.textContent="🔓 تفعيل الكورس";b.className="ibtn gold";b.onclick=openUnlockModal;}}
+function updateProg(){const t=LESSONS_DATA.length,d=completedIds.size,p=Math.round((d/t)*100);document.getElementById("ui-progress-text").textContent=`${d} / ${t} دروس مكتملة (${p}%)`;document.getElementById("ui-progress-bar").style.width=`${p}%`;}
+function renderUnits(){const u=[];LESSONS_DATA.forEach(l=>{if(!u.some(x=>x.u===l.unit))u.push({u:l.unit,a:l.unit_ar});});const w=document.getElementById("unit-pills");w.innerHTML="";const mk=(txt,val)=>{const b=document.createElement("button");b.className="pill"+(activeUnit===val?" active":"");b.textContent=txt;b.onclick=()=>{activeUnit=val;renderUnits();renderLessons();};w.appendChild(b);};mk(`الكل (${LESSONS_DATA.length})`,"ALL");u.forEach((x,i)=>mk(x.a.includes(":")?`وحدة ${i+1}: ${x.a.split(":")[1].trim()}`:x.a,x.u));}
+function isLocked(i){return !isUnlocked&&i>=CONFIG.freeLessonsCount;}
+function renderLessons(){const q=document.getElementById("search-input").value.trim().toLowerCase(),g=document.getElementById("lessons-grid");g.innerHTML="";LESSONS_DATA.forEach((l,i)=>{if(activeUnit!=="ALL"&&l.unit!==activeUnit)return;if(q&&!`${l.id} ${l.title} ${l.title_ar} ${l.unit_ar} ${l.format||""}`.toLowerCase().includes(q))return;const lk=isLocked(i),dn=completedIds.has(l.id);const bdg=dn?'<span class="bdg bdg-g">✅ مكتمل</span>':lk?'<span class="bdg bdg-l">🔒 مغلق</span>':!isUnlocked?'<span class="bdg bdg-g">🎁 مجاني</span>':'<span class="bdg bdg-g">🎧 مفتوح</span>';const c=document.createElement("div");c.className="lcard"+(lk?" locked":"");c.onclick=()=>openLesson(i);c.innerHTML=`<div><div class="ltop"><span class="lid">${l.id}</span>${bdg}</div><div class="len">${l.title}</div><div class="lar">${l.title_ar}</div></div><div class="lmeta"><span>⏱️ ~${l.estimated_duration_min} د • ${l.format||""}</span><span>⚡ ${l.pronunciation_traps.length} فخاخ • ✅ ${l.quiz.length} أسئلة</span></div>`;g.appendChild(c);});if(!g.children.length)g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--mut)">لا توجد دروس مطابقة لبحثك.</div>';}
+
+function openLesson(i){if(isLocked(i)){openUnlockModal();return;}currentIdx=i;const l=LESSONS_DATA[i];document.getElementById("view-home").classList.add("hidden");document.getElementById("view-lesson").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});document.getElementById("lh-unit").textContent=`${l.id} • ${l.unit_ar}`;document.getElementById("lh-en").textContent=l.title;document.getElementById("lh-ar").textContent=l.title_ar;audioEl.pause();document.getElementById("btn-play").textContent="▶";document.getElementById("t-cur").textContent="0:00";document.getElementById("t-dur").textContent="0:00";seekBar.value=0;document.getElementById("audio-warn").style.display="none";audioFallback=false;audioEl.src=CONFIG.audioFolder+l.audio_file;audioEl.load();updateDoneBtn();renderContent(l);switchTab("transcript");document.getElementById("dialogue-wrap").classList.add("blurred");document.getElementById("btn-blur").textContent="👁️ إظهار النص المكتوب";document.getElementById("btn-prev-lesson").disabled=i===0;document.getElementById("btn-prev-lesson").style.opacity=i===0?".45":"1";document.getElementById("btn-next-lesson").disabled=i===LESSONS_DATA.length-1;document.getElementById("btn-next-lesson").style.opacity=i===LESSONS_DATA.length-1?".45":"1";}
+function showHome(){audioEl.pause();document.getElementById("btn-play").textContent="▶";document.getElementById("view-lesson").classList.add("hidden");document.getElementById("view-home").classList.remove("hidden");renderLessons();updateProg();window.scrollTo({top:0,behavior:"smooth"});}
+function stepLesson(d){const t=currentIdx+d;if(t>=0&&t<LESSONS_DATA.length)openLesson(t);}
+function updateDoneBtn(){const lid=LESSONS_DATA[currentIdx].id,b=document.getElementById("btn-mark-done");if(completedIds.has(lid)){b.textContent="✅ تم إكمال الدرس";b.style.borderColor="var(--grn)";b.style.color="var(--grn)";}else{b.textContent="⬜ تحديد كمكتمل";b.style.borderColor="var(--bdr)";b.style.color="var(--txt)";}}
+function toggleCurrentDone(){const lid=LESSONS_DATA[currentIdx].id;if(completedIds.has(lid))completedIds.delete(lid);else completedIds.add(lid);localStorage.setItem(K_DONE,JSON.stringify([...completedIds]));updateDoneBtn();updateProg();}
+function markDoneAuto(){const lid=LESSONS_DATA[currentIdx].id;if(!completedIds.has(lid)){completedIds.add(lid);localStorage.setItem(K_DONE,JSON.stringify([...completedIds]));updateDoneBtn();updateProg();}}
+
+audioEl.addEventListener("error",()=>{const l=LESSONS_DATA[currentIdx];if(!audioFallback&&CONFIG.audioFolder){audioFallback=true;audioEl.src=l.audio_file;audioEl.load();}else{const w=document.getElementById("audio-warn");w.textContent=`⚠️ تعذّر تحميل الصوت (${l.audio_file}). تأكد من رفعه داخل مجلد "${CONFIG.audioFolder}" أو بجانب b2.html على GitHub.`;w.style.display="block";}});
+audioEl.addEventListener("loadedmetadata",()=>{document.getElementById("audio-warn").style.display="none";document.getElementById("t-dur").textContent=fmt(audioEl.duration);});
+audioEl.addEventListener("timeupdate",()=>{if(!audioEl.duration)return;document.getElementById("t-cur").textContent=fmt(audioEl.currentTime);seekBar.value=(audioEl.currentTime/audioEl.duration)*100;});
+audioEl.addEventListener("ended",()=>{if(!audioEl.loop)document.getElementById("btn-play").textContent="▶";});
+seekBar.addEventListener("input",()=>{if(audioEl.duration)audioEl.currentTime=(seekBar.value/100)*audioEl.duration;});
+function fmt(s){if(!s||isNaN(s))return"0:00";return`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;}
+function togglePlay(){if(audioEl.paused){audioEl.play().then(()=>{document.getElementById("btn-play").textContent="❚❚";}).catch(()=>{});}else{audioEl.pause();document.getElementById("btn-play").textContent="▶";}}
+function skipAudio(s){if(audioEl.duration)audioEl.currentTime=Math.max(0,Math.min(audioEl.duration,audioEl.currentTime+s));}
+function setSpeed(r){audioEl.playbackRate=r;document.querySelectorAll("#speed-pills .sbtn").forEach(b=>b.classList.toggle("active",parseFloat(b.dataset.spd)===r));}
+function toggleLoop(){audioEl.loop=!audioEl.loop;const b=document.getElementById("btn-loop");b.textContent=audioEl.loop?"🔁 تكرار: شغّال":"🔁 تكرار: مغلق";b.classList.toggle("active",audioEl.loop);}
+
+function switchTab(t){document.querySelectorAll(".tbtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));["transcript","traps","vocab","shadow","quiz"].forEach(x=>document.getElementById("tab-"+x).classList.toggle("hidden",x!==t));}
+function toggleBlur(){const bl=document.getElementById("dialogue-wrap").classList.toggle("blurred");document.getElementById("btn-blur").textContent=bl?"👁️ إظهار النص المكتوب":"🙈 إخفاء النص (اختبر أذنك)";}
+function toggleAllVocab(){vocabAll=!vocabAll;document.querySelectorAll(".vmean").forEach(e=>e.classList.toggle("masked",!vocabAll));document.getElementById("btn-vocab-all").textContent=vocabAll?"🙈 إخفاء كل المعاني":"👁️ إظهار كل المعاني";}
+
+function renderContent(l){
+  const dw=document.getElementById("dialogue-wrap");dw.innerHTML="";
+  const f=l.dialogue[0]?.speaker;
+  l.dialogue.forEach(t=>{const d=document.createElement("div");d.className="turn "+(t.speaker===f?"a":"b");d.innerHTML=`<div class="tspk">${t.speaker}</div><div class="ttxt">${t.text}</div>`;dw.appendChild(d);});
+  const tw=document.getElementById("tab-traps");tw.innerHTML="";
+  l.pronunciation_traps.forEach(t=>{const d=document.createElement("div");d.className="trap";d.innerHTML=`<div class="teq"><span class="twr">${t.phrase}</span><span style="color:var(--gold);font-weight:900">➔</span><span class="tsp">"${t.spoken}"</span></div><div class="texp">${t.explanation_ar}</div><div class="tex">🎧 "${t.example}"</div>`;tw.appendChild(d);});
+  vocabAll=false;document.getElementById("btn-vocab-all").textContent="👁️ إظهار كل المعاني";
+  const vw=document.getElementById("vocab-list");vw.innerHTML="";
+  l.vocabulary.forEach(v=>{const d=document.createElement("div");d.className="vcard";d.innerHTML=`<div class="vtop"><span class="vterm">${v.term}</span><span class="vmean masked">${v.meaning_ar}</span></div><div class="vex">“${v.example}”</div>`;d.onclick=()=>d.querySelector(".vmean").classList.toggle("masked");vw.appendChild(d);});
+  const sw=document.getElementById("shadow-list");sw.innerHTML="";
+  l.shadowing.forEach((s,i)=>{const lb=document.createElement("label");lb.className="sitem";lb.innerHTML=`<input type="checkbox" /><span class="stxt">${i+1}. ${s}</span>`;const cb=lb.querySelector("input");cb.onchange=()=>lb.classList.toggle("checked",cb.checked);sw.appendChild(lb);});
+  quizAns={};const qw=document.getElementById("quiz-list"),qs=document.getElementById("quiz-summary");qw.innerHTML="";qs.style.display="none";
+  const L=["A","B","C","D"];
+  l.quiz.forEach((q,qi)=>{
+    const bx=document.createElement("div");bx.className="qq";bx.innerHTML=`<div class="qtit">${qi+1}. ${q.question}</div>`;
+    const ex=document.createElement("div");ex.className="qexp";ex.textContent="📌 "+q.explanation_ar;
+    q.options.forEach((op,oi)=>{
+      const bt=document.createElement("button");bt.className="qopt";bt.textContent=`${L[oi]}) ${op}`;
+      bt.onclick=()=>{
+        if(quizAns[qi]!==undefined)return;quizAns[qi]=oi;
+        bx.querySelectorAll(".qopt").forEach((b,k)=>{b.disabled=true;if(k===q.correct_index)b.classList.add("correct");else if(k===oi&&oi!==q.correct_index)b.classList.add("wrong");});
+        ex.style.display="block";
+        if(Object.keys(quizAns).length===l.quiz.length){
+          let sc=0;l.quiz.forEach((it,k)=>{if(quizAns[k]===it.correct_index)sc++;});
+          const p=Math.round((sc/l.quiz.length)*100);
+          qs.innerHTML=`<div style="font-size:1.35rem;font-weight:900;margin-bottom:4px">نتيجتك: ${sc} / ${l.quiz.length} (${p}%)</div><div style="font-size:.88rem;color:var(--txt2)">${p>=80?"🎉 ممتاز جداً! أذنك بدأت تلتقط مستوى B2 بطلاقة.":"👍 بداية رائعة! اسمع الدرس مرة تانية مع فخاخ النطق وهتقفّل الدرجة."}</div>`;
+          qs.style.display="block";markDoneAuto();
+        }
+      };
+      bx.appendChild(bt);
+    });
+    bx.appendChild(ex);qw.appendChild(bx);
+  });
+}
+
+function openUnlockModal(){document.getElementById("modal-err").style.display="none";document.getElementById("code-input").value="";document.getElementById("unlock-modal").classList.remove("hidden");setTimeout(()=>document.getElementById("code-input").focus(),100);}
+function closeUnlockModal(){document.getElementById("unlock-modal").classList.add("hidden");}
+function verifyCode(){const v=document.getElementById("code-input").value.trim().toUpperCase();if(CONFIG.validCodes.map(c=>c.toUpperCase()).includes(v)){isUnlocked=true;localStorage.setItem(K_UNLOCK,"true");closeUnlockModal();updateUnlockBtn();renderLessons();alert("🎉 مبروك! تم تفعيل جميع دروس مستوى B2 (36 درساً) بنجاح.");}else{document.getElementById("modal-err").style.display="block";}}
+document.getElementById("code-input").addEventListener("keydown",e=>{if(e.key==="Enter")verifyCode();});
+
+updateUnlockBtn();updateProg();renderUnits();renderLessons();
+</script>
+</body>
+</html>
 
