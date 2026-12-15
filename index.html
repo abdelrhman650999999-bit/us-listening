@@ -1,264 +1,412 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
-<meta name="theme-color" content="#0b1220"/>
-<meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-title" content="US Listening"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1220'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-size='56'>🎧</text></svg>"/>
-<title>US Listening | كورس الاستماع الأمريكي</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0b1120" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="US Listening" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1120'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-size='56'>🎧</text></svg>"/>
+<title>منصة الاستماع الأمريكي — المستويات A1 و A2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1220;--bg2:#111c33;--card:#16223a;--soft:#1d2d4d;--bd:#2a3c61;--tx:#f8fafc;--mu:#94a3b8;--pr:#38bdf8;--pr2:#0284c7;--am:#f59e0b;--pu:#a855f7;--gr:#10b981;--rd:#ef4444;--r:16px}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#13213e 0%,var(--bg) 55%);color:var(--tx);line-height:1.65;min-height:100vh;padding-bottom:48px}
-.container{max-width:760px;margin:0 auto;padding:16px 14px}
-.app-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(168,85,247,.12));border:1px solid var(--bd);border-radius:var(--r);margin-bottom:12px}
-.brand h1{margin:0;font-size:1.25rem;display:flex;align-items:center;gap:8px}
-.brand p{margin:2px 0 0;font-size:.82rem;color:var(--mu)}
-.progress-pill{background:var(--bg2);border:1px solid var(--bd);padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--pr);white-space:nowrap}
-.level-bar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
-.level-bar::-webkit-scrollbar,.lesson-nav::-webkit-scrollbar{display:none}
-.lvl-btn{flex:0 0 auto;background:var(--bg2);color:var(--mu);border:1px solid var(--bd);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px}
-.lvl-btn.active{background:rgba(56,189,248,.2);color:#fff;border-color:var(--pr)}
-.lvl-btn.ext-open{border-color:rgba(245,158,11,.55);color:#fde68a}
-.lvl-tag{font-size:.66rem;padding:1px 6px;border-radius:999px;background:rgba(148,163,184,.16);color:var(--mu)}
-.lvl-tag.ok{background:rgba(16,185,129,.22);color:#6ee7b7}
-.lvl-btn.active .lvl-tag{background:var(--gr);color:#052e16}
-.lesson-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:8px;scrollbar-width:none}
-.lesson-btn{flex:0 0 auto;background:var(--card);color:var(--mu);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:.88rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit}
-.lesson-btn.active{background:linear-gradient(135deg,var(--pr2),#2563eb);color:#fff;border-color:var(--pr);box-shadow:0 4px 14px rgba(56,189,248,.28)}
-.done-dot{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:rgba(16,185,129,.2);color:var(--gr);font-size:.72rem}
-.lesson-btn.active .done-dot{background:rgba(255,255,255,.22);color:#fff}
-.hero-card,.panel,.soon-card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:14px}
-.soon-card{display:none;text-align:center;padding:32px 18px}
-.soon-card h2{margin:8px 0;font-size:1.2rem}
-.soon-card p{color:var(--mu);font-size:.9rem;margin:0 0 16px}
-.back-a1-btn{background:linear-gradient(135deg,var(--pr2),#2563eb);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit}
-.meta-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.badge{display:inline-flex;align-items:center;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.15);color:var(--pr);border:1px solid rgba(56,189,248,.3)}
-.badge.dur{background:rgba(168,85,247,.15);color:#d8b4fe;border-color:rgba(168,85,247,.3)}
-.hero-card h2{margin:4px 0 2px;font-size:1.25rem;color:#fff}
-.hero-en{margin:0 0 10px;font-size:.9rem;color:var(--pr);direction:ltr;text-align:right;font-weight:600}
-.hero-goal{margin:0;font-size:.88rem;color:var(--mu)}
-.player-card{background:linear-gradient(180deg,#172542 0%,#121d33 100%);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.audio-status{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;font-size:.82rem;font-weight:700;margin-bottom:14px}
-.audio-status.loading{background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid rgba(245,158,11,.3)}
-.audio-status.ready{background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
-.audio-status.missing{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
-.seek-bar{width:100%;height:8px;accent-color:var(--pr);cursor:pointer;direction:ltr}
-.time-row{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mu);font-variant-numeric:tabular-nums;direction:ltr;margin:4px 0 14px}
-.controls-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}
-.ctrl-btn{background:var(--soft);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:.86rem;font-weight:700;cursor:pointer;font-family:inherit}
-.play-btn{background:linear-gradient(135deg,var(--pr),#2563eb);color:#fff;border:none;width:60px;height:60px;border-radius:50%;font-size:1.45rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(56,189,248,.35)}
-.speed-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid rgba(148,163,184,.14)}
-.speed-group{display:flex;align-items:center;gap:6px}
-.speed-label{font-size:.78rem;color:var(--mu)}
-.speed-btn,.loop-btn{background:var(--bg2);color:var(--mu);border:1px solid var(--bd);border-radius:8px;padding:5px 10px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit}
-.speed-btn{direction:ltr}
-.speed-btn.active{background:rgba(56,189,248,.2);color:var(--pr);border-color:var(--pr)}
-.loop-btn.active{background:rgba(16,185,129,.2);color:#6ee7b7;border-color:var(--gr)}
-.missing-box{display:none;margin-top:12px;padding:12px;background:rgba(15,23,42,.7);border:1px dashed rgba(248,113,113,.5);border-radius:12px;font-size:.84rem;color:#e2e8f0}
-.missing-box code{background:rgba(56,189,248,.16);color:#7dd3fc;padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block}
-.tts-btn{margin-top:10px;width:100%;background:rgba(245,158,11,.18);color:#fde68a;border:1px solid rgba(245,158,11,.45);border-radius:10px;padding:9px 12px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
-.tab-btn{background:var(--card);color:var(--mu);border:1px solid var(--bd);border-radius:12px;padding:10px 6px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
-.tab-btn.active[data-tab="guide"]{background:rgba(56,189,248,.18);color:#7dd3fc;border-color:var(--pr)}
-.tab-btn.active[data-tab="script"]{background:rgba(16,185,129,.18);color:#6ee7b7;border-color:var(--gr)}
-.tab-btn.active[data-tab="traps"]{background:rgba(168,85,247,.18);color:#d8b4fe;border-color:var(--pu)}
-.tab-btn.active[data-tab="quiz"]{background:rgba(245,158,11,.18);color:#fcd34d;border-color:var(--am)}
-.panel{display:none;margin-bottom:0}.panel.active{display:block}
-.sec-title{margin:0 0 12px;font-size:1rem;color:#fff}
-.steps-list{margin:0 0 18px;padding-right:20px;color:#cbd5e1;font-size:.9rem}
-.steps-list li{margin-bottom:8px}
-.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.vocab-item,.line-card,.quiz-item{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
-.vocab-item{margin-bottom:0}
-.vocab-en{font-weight:700;color:var(--pr);font-size:.92rem;direction:ltr;text-align:left;margin-bottom:4px}
-.vocab-ar{font-size:.84rem;color:#e2e8f0}
-.toggle-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.toggle-chip{background:var(--bg2);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:7px 12px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit}
-.toggle-chip.on{background:rgba(16,185,129,.16);color:#6ee7b7;border-color:var(--gr)}
-.line-en{direction:ltr;text-align:left;font-size:.96rem;color:#f8fafc;line-height:1.7;margin-bottom:6px}
-.line-ar{font-size:.86rem;color:#94a3b8;border-top:1px solid rgba(148,163,184,.14);padding-top:6px}
+:root{--bg:#0b1120;--card:#151e32;--card-h:#1b2640;--surf:#0f172a;--bdr:rgba(148,163,184,.16);--bdr2:rgba(148,163,184,.28);--txt:#f8fafc;--txt2:#cbd5e1;--mut:#94a3b8;--pri:#3b82f6;--glow:rgba(59,130,246,.28);--gold:#f59e0b;--goldbg:rgba(245,158,11,.14);--grn:#22c55e;--grnbg:rgba(34,197,94,.14);--red:#ef4444;--redbg:rgba(239,68,68,.14);--shd:0 12px 32px rgba(0,0,0,.35)}
+[data-theme="light"]{--bg:#f1f5f9;--card:#fff;--card-h:#f8fafc;--surf:#f8fafc;--bdr:rgba(15,23,42,.1);--bdr2:rgba(15,23,42,.18);--txt:#0f172a;--txt2:#334155;--mut:#64748b;--pri:#2563eb;--glow:rgba(37,99,235,.18);--gold:#d97706;--goldbg:rgba(217,119,6,.12);--grn:#16a34a;--grnbg:rgba(22,163,74,.12);--red:#dc2626;--redbg:rgba(220,38,38,.1);--shd:0 10px 28px rgba(15,23,42,.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.65;overflow-x:hidden}
 .hidden{display:none!important}
-.shadow-box{margin-top:18px;padding-top:14px;border-top:1px solid var(--bd)}
-.shadow-item{display:flex;flex-direction:column;gap:3px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);border-radius:10px;padding:10px 12px;margin-bottom:8px}
-.trap-card{background:var(--bg2);border:1px solid rgba(168,85,247,.35);border-radius:14px;padding:14px;margin-bottom:12px}
-.trap-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;direction:ltr}
-.trap-w{font-size:.95rem;font-weight:700;color:#f8fafc}
-.trap-s{font-size:.88rem;font-weight:700;color:#e9d5ff;background:rgba(168,85,247,.22);padding:4px 10px;border-radius:8px}
-.trap-ar{font-size:.88rem;font-weight:700;color:#fcd34d;margin-bottom:6px}
-.trap-n{font-size:.86rem;color:#cbd5e1;margin:0}
-.quiz-q{font-weight:700;font-size:.95rem;margin:0 0 10px;color:#fff}
-.quiz-opts{display:flex;flex-direction:column;gap:8px}
-.opt-btn{text-align:right;background:var(--card);color:#e2e8f0;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:.88rem;cursor:pointer;font-family:inherit}
-.opt-btn.correct{background:rgba(16,185,129,.22);border-color:var(--gr);color:#a7f3d0;font-weight:700}
-.opt-btn.wrong{background:rgba(239,68,68,.2);border-color:var(--rd);color:#fecaca}
-.quiz-footer{margin-top:14px;display:flex;flex-direction:column;gap:10px}
-.score-banner{text-align:center;padding:10px;border-radius:10px;background:rgba(56,189,248,.14);color:#7dd3fc;font-weight:700;font-size:.92rem}
-.footer-actions{display:flex;gap:8px}
-.complete-btn{flex:1;background:linear-gradient(135deg,var(--gr),#059669);color:#fff;border:none;border-radius:12px;padding:12px;font-size:.92rem;font-weight:700;cursor:pointer;font-family:inherit}
-.complete-btn.done{background:var(--soft);color:#6ee7b7;border:1px solid var(--gr)}
-.next-btn{background:var(--soft);color:#7dd3fc;border:1px solid var(--pr);border-radius:12px;padding:12px 14px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
-@media(max-width:480px){.tabs{grid-template-columns:repeat(2,1fr)}.app-header{flex-direction:column;align-items:flex-start}.footer-actions{flex-direction:column}}
+.topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,17,32,.84);border-bottom:1px solid var(--bdr);padding:10px 14px}
+[data-theme="light"] .topbar{background:rgba(255,255,255,.9)}
+.topbar-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand-ic{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#f59e0b);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.35);flex-shrink:0}
+.brand h1{font-size:.95rem;font-weight:800;line-height:1.25}
+.brand span{font-size:.72rem;color:var(--mut);display:block}
+.top-act{display:flex;align-items:center;gap:7px}
+.ibtn{border:1px solid var(--bdr);background:var(--card);color:var(--txt);border-radius:11px;padding:7px 11px;font-size:.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit;text-decoration:none;transition:.18s}
+.ibtn:hover{border-color:var(--pri);background:var(--card-h)}
+.ibtn.gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none;box-shadow:0 4px 12px rgba(245,158,11,.3)}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 14px 64px}
+.lvl-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none}
+.lvl-bar::-webkit-scrollbar{display:none}
+.lvl-btn{white-space:nowrap;border:1px solid var(--bdr);background:var(--card);color:var(--txt2);padding:8px 14px;border-radius:999px;font-size:.84rem;font-weight:800;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:7px;transition:.18s}
+.lvl-btn:hover{border-color:var(--pri)}
+.lvl-btn.active{background:var(--pri);color:#fff;border-color:var(--pri);box-shadow:0 4px 14px var(--glow)}
+.lvl-btn.b1-link{border-color:rgba(245,158,11,.55);background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(37,99,235,.14));color:var(--gold)}
+[data-theme="light"] .lvl-btn.b1-link{color:#b45309}
+.lvl-tag{font-size:.68rem;padding:2px 7px;border-radius:999px;background:rgba(148,163,184,.16);color:var(--mut);font-weight:800}
+.lvl-tag.ok{background:var(--grnbg);color:var(--grn)}
+.lvl-btn.active .lvl-tag{background:rgba(255,255,255,.22);color:#fff}
+.hero{border-radius:24px;padding:26px 22px;background:radial-gradient(circle at 12% 18%,rgba(59,130,246,.28),transparent 45%),radial-gradient(circle at 88% 82%,rgba(245,158,11,.22),transparent 45%),linear-gradient(135deg,#0f172a 0%,#172554 55%,#1e1b4b 100%);color:#fff;border:1px solid rgba(255,255,255,.12);box-shadow:var(--shd);margin-bottom:20px}
+.htag{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);color:#fcd34d;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:800;margin-bottom:12px}
+.hero h2{font-size:1.55rem;font-weight:900;line-height:1.3;margin-bottom:8px}
+.hero p{color:#cbd5e1;font-size:.92rem;max-width:680px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.sbox{background:rgba(15,23,42,.52);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;text-align:center}
+.sbox .n{font-size:1.15rem;font-weight:900;display:block}
+.sbox .l{font-size:.74rem;color:#94a3b8}
+.pcard{background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px}
+.phead{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;font-weight:700;margin-bottom:8px}
+.ptrack{height:8px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+.pbar{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#22c55e);border-radius:999px;transition:width .35s ease}
+.ctrls{margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.sinput{position:relative}
+.sinput input{width:100%;background:var(--card);border:1.5px solid var(--bdr);color:var(--txt);border-radius:14px;padding:12px 42px 12px 14px;font-size:.94rem;font-family:inherit;outline:none}
+.sinput input:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--glow)}
+.sinput span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.lcard{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:16px;cursor:pointer;transition:.18s;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.lcard:hover{transform:translateY(-2px);border-color:var(--pri);background:var(--card-h)}
+.ltop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lid{font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:8px;background:rgba(59,130,246,.16);color:#60a5fa}
+[data-theme="light"] .lid{color:#1d4ed8}
+.bdg{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px}
+.bdg-g{background:var(--grnbg);color:var(--grn)}
+.len{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;text-align:left;font-size:1rem;font-weight:800;color:var(--txt);line-height:1.35;margin:10px 0 4px}
+.lar{font-size:.88rem;color:var(--txt2);font-weight:700}
+.lgoal{font-size:.78rem;color:var(--mut);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lmeta{display:flex;justify-content:space-between;font-size:.76rem;color:var(--mut);padding-top:10px;border-top:1px solid var(--bdr)}
+.soon-card{background:var(--card);border:1px solid var(--bdr);border-radius:22px;padding:38px 20px;text-align:center;box-shadow:var(--shd)}
+.soon-card h2{font-size:1.3rem;font-weight:900;margin:10px 0 6px}
+.soon-card p{color:var(--mut);font-size:.92rem;max-width:480px;margin:0 auto 18px}
+.soon-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.lnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.bbtn{border:1px solid var(--bdr);background:var(--card);color:var(--txt);padding:9px 14px;border-radius:12px;font-family:inherit;font-weight:800;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.bbtn:hover{border-color:var(--pri)}
+.lhcard{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border-radius:22px;padding:20px;margin-bottom:16px;border:1px solid rgba(255,255,255,.12);box-shadow:var(--shd)}
+.lh-u{font-size:.78rem;color:#93c5fd;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.lh-e{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;text-align:left;font-size:1.35rem;font-weight:800;line-height:1.3;margin-bottom:4px}
+.lh-a{font-size:.98rem;color:#e2e8f0;font-weight:700;margin-bottom:4px}
+.lh-g{font-size:.84rem;color:#93c5fd;margin-bottom:16px}
+.pbox{background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 16px}
+.astat{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 11px;border-radius:10px;font-size:.78rem;font-weight:700;margin-bottom:12px}
+.astat.loading{background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
+.astat.ready{background:rgba(34,197,94,.14);color:#86efac;border:1px solid rgba(34,197,94,.32)}
+.astat.missing{background:rgba(239,68,68,.16);color:#fecaca;border:1px solid rgba(239,68,68,.4)}
+.pctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
+.pskip{background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:12px;padding:8px 12px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.pskip:hover{background:rgba(255,255,255,.2)}
+.pplay{width:54px;height:54px;border-radius:50%;border:none;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;font-size:1.35rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(37,99,235,.45)}
+.srow{display:flex;align-items:center;gap:10px;direction:ltr;margin-bottom:12px}
+.tlbl{font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;color:#cbd5e1;min-width:40px;text-align:center;font-weight:700}
+.sbar{flex:1;accent-color:#f59e0b;height:6px;cursor:pointer}
+.spdrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.spds{display:flex;gap:6px;direction:ltr;flex-wrap:wrap}
+.sbtn{background:rgba(255,255,255,.1);color:#e2e8f0;border:none;border-radius:8px;padding:4px 9px;font-size:.76rem;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.sbtn.active{background:#f59e0b;color:#0f172a}
+.awarn{margin-top:10px;background:rgba(239,68,68,.16);border:1px dashed rgba(239,68,68,.5);color:#fecaca;padding:10px 12px;border-radius:12px;font-size:.82rem;display:none}
+.tts-btn{margin-top:8px;width:100%;background:rgba(245,158,11,.2);color:#fde68a;border:1px solid rgba(245,158,11,.45);border-radius:10px;padding:8px 12px;font-family:inherit;font-size:.84rem;font-weight:800;cursor:pointer}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tbtn{white-space:nowrap;border:1px solid var(--bdr);background:var(--card);color:var(--txt2);padding:10px 15px;border-radius:14px;font-family:inherit;font-size:.86rem;font-weight:800;cursor:pointer;transition:.18s}
+.tbtn.active{background:var(--pri);color:#fff;border-color:var(--pri);box-shadow:0 4px 14px var(--glow)}
+.panel{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:18px 16px;box-shadow:var(--shd)}
+.ttools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tgroup{display:flex;gap:7px;flex-wrap:wrap}
+.tgbtn{background:var(--pri);color:#fff;border:none;border-radius:11px;padding:8px 13px;font-family:inherit;font-weight:800;font-size:.82rem;cursor:pointer}
+.tgbtn.soft{background:var(--surf);color:var(--txt2);border:1px solid var(--bdr)}
+.tgbtn.soft.on{background:var(--grnbg);color:var(--grn);border-color:rgba(34,197,94,.4)}
+.dwrap{display:flex;flex-direction:column;gap:10px;transition:filter .25s}
+.dwrap.blurred{filter:blur(7px);user-select:none;pointer-events:none}
+.turn{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:12px 14px;border-left:4px solid #3b82f6}
+.turn:nth-child(even){border-left-color:#f59e0b}
+.ttxt{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;text-align:left;font-size:.96rem;color:var(--txt);line-height:1.65}
+.tar{font-size:.86rem;color:var(--mut);margin-top:6px;padding-top:6px;border-top:1px solid var(--bdr)}
+.trap{background:var(--surf);border:1px solid var(--bdr);border-right:4px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:12px}
+.teq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;direction:ltr;margin-bottom:8px;font-family:'Plus Jakarta Sans',sans-serif}
+.twr{background:rgba(148,163,184,.16);padding:4px 10px;border-radius:8px;font-weight:700;font-size:.92rem}
+.tsp{background:var(--goldbg);color:var(--gold);border:1px solid rgba(245,158,11,.35);padding:4px 11px;border-radius:8px;font-weight:800;font-size:.95rem}
+.tapprox{font-size:.86rem;font-weight:800;color:var(--gold);margin-bottom:5px}
+.texp{font-size:.88rem;color:var(--txt2)}
+.vcard{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.vcard:hover{border-color:var(--pri)}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vterm{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;font-size:1rem;font-weight:800;color:#60a5fa}
+[data-theme="light"] .vterm{color:#1d4ed8}
+.vmean{font-size:.9rem;font-weight:700;color:var(--grn);background:var(--grnbg);padding:4px 10px;border-radius:8px;transition:filter .2s}
+.vmean.masked{filter:blur(6px)}
+.stip{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:12px;padding:11px 13px;font-size:.85rem;color:var(--txt2);margin-bottom:14px}
+.sitem{display:flex;align-items:flex-start;gap:12px;background:var(--surf);border:1px solid var(--bdr);border-radius:13px;padding:12px 14px;margin-bottom:9px;cursor:pointer}
+.sitem input{width:20px;height:20px;margin-top:3px;accent-color:var(--grn);flex-shrink:0}
+.sitem.checked{border-color:rgba(34,197,94,.45);background:var(--grnbg)}
+.sbody{flex:1}
+.stxt{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;text-align:left;font-size:.95rem;font-weight:700;color:var(--txt);display:block}
+.sar{font-size:.84rem;color:var(--mut);display:block;margin-top:3px}
+.qq{background:var(--surf);border:1px solid var(--bdr);border-radius:16px;padding:15px;margin-bottom:14px}
+.qtit{font-size:.96rem;font-weight:800;margin-bottom:12px;color:var(--txt)}
+.qopt{width:100%;text-align:right;font-family:inherit;background:var(--card);border:1.5px solid var(--bdr);color:var(--txt);border-radius:11px;padding:11px 13px;margin-bottom:8px;font-size:.9rem;font-weight:700;cursor:pointer;display:block;transition:.15s}
+.qopt:hover:not(:disabled){border-color:var(--pri)}
+.qopt.correct{border-color:var(--grn);background:var(--grnbg);color:var(--grn);font-weight:800}
+.qopt.wrong{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.qsum{text-align:center;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(59,130,246,.16));border:1px solid rgba(34,197,94,.4);margin-top:14px;display:none}
+.fnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nbtn{flex:1;border:1px solid var(--bdr);background:var(--card);color:var(--txt);padding:12px 14px;border-radius:14px;font-family:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
+.nbtn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.load-box{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--mut);font-weight:700}
+footer{text-align:center;padding:22px 14px;font-size:.8rem;color:var(--mut);border-top:1px solid var(--bdr);margin-top:28px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h2{font-size:1.3rem}.lh-e{font-size:1.15rem}}
 </style>
 </head>
 <body>
-<div class="container">
-  <header class="app-header">
-    <div class="brand">
-      <h1>🎧 US Listening</h1>
-      <p id="subTitle">كورس الاستماع الأمريكي المتدرج — A1 إلى C1</p>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand" onclick="showHome()">
+      <div class="brand-ic" id="brand-badge">A1</div>
+      <div>
+        <h1>منصة الاستماع الأمريكي</h1>
+        <span id="ui-credit">إعداد: م/ عبدالرحمن أحمد</span>
+      </div>
     </div>
-    <div class="progress-pill" id="overallProgress">0 / 0 مكتمل</div>
-  </header>
-
-  <div class="level-bar" id="levelBar"></div>
-
-  <div class="soon-card" id="soonCard">
-    <div style="font-size:2.4rem">🚀</div>
-    <h2 id="soonTitle">المستوى قيد التجهيز</h2>
-    <p id="soonDesc">يتم الآن تسجيل حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستويات A1 أو A2 أو B1 المتاحة حالياً!</p>
-    <button class="back-a1-btn" id="backA1Btn" type="button">العودة إلى المستوى A1</button>
+    <div class="top-act">
+      <a href="b1.html" class="ibtn gold">🚀 مستوى B1</a>
+      <button class="ibtn" id="btn-theme" onclick="toggleTheme()" title="تبديل المظهر">☀️</button>
+    </div>
   </div>
+</header>
 
-  <main id="courseMain">
-    <nav class="lesson-nav" id="lessonNav"></nav>
+<main class="wrap">
+  <div class="lvl-bar" id="level-bar"></div>
 
-    <section class="hero-card">
-      <div class="meta-row">
-        <span class="badge" id="lessonBadge">المستوى A1 • الدرس 1</span>
-        <span class="badge dur" id="lessonDuration">~4:30 دقيقة</span>
+  <section id="view-soon" class="hidden">
+    <div class="soon-card">
+      <div style="font-size:2.8rem">🚀</div>
+      <h2 id="soon-title">المستوى قيد التجهيز</h2>
+      <p id="soon-desc">يتم الآن تجهيز حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستويات A1 و A2 و B1 المتاحة الآن!</p>
+      <div class="soon-actions">
+        <button class="tgbtn" onclick="switchLevel('a1')">العودة إلى A1</button>
+        <button class="tgbtn" onclick="switchLevel('a2')">الانتقال إلى A2</button>
+        <a href="b1.html" class="ibtn gold">🎧 افتح مستوى B1 (30 درساً)</a>
       </div>
-      <h2 id="lessonTitle"></h2>
-      <p class="hero-en" id="lessonEnTitle"></p>
-      <p class="hero-goal" id="lessonGoal"></p>
-    </section>
+    </div>
+  </section>
 
-    <section class="player-card">
-      <div class="audio-status loading" id="audioStatus">
-        <span id="audioStatusText">⏳ جاري تجهيز ملف الصوت...</span>
-        <span id="audioFileTag" style="font-size:.74rem;opacity:.85;direction:ltr"></span>
+  <!-- ================= HOME VIEW ================= -->
+  <section id="view-home">
+    <div class="hero">
+      <div class="htag" id="hero-tag">🎧 المستوى التأسيسي A1 • استماع أمريكي متدرّج</div>
+      <h2 id="hero-title">كورس الاستماع الأمريكي — المستوى A1</h2>
+      <p id="hero-desc">قصص ومواقف أمريكية يومية بصوت بشري طبيعي، مع كشف فخاخ النطق الأمريكي السريع، أهم الكلمات، تدريبات الترديد (Shadowing)، واختبارات فهم فورية.</p>
+      <div class="stats">
+        <div class="sbox"><span class="n" id="st-lessons">—</span><span class="l">درس كامل</span></div>
+        <div class="sbox"><span class="n" id="st-traps">—</span><span class="l">فخ نطق أمريكي</span></div>
+        <div class="sbox"><span class="n" id="st-vocab">—</span><span class="l">كلمة وتعبير</span></div>
+        <div class="sbox"><span class="n" id="st-quiz">—</span><span class="l">سؤال اختبار فهم</span></div>
       </div>
-      <audio id="audioPlayer" preload="metadata"></audio>
-      <input type="range" id="seekBar" class="seek-bar" min="0" max="100" value="0" step="0.1"/>
-      <div class="time-row"><span id="currentTime">00:00</span><span id="totalTime">00:00</span></div>
-      <div class="controls-row">
-        <button class="ctrl-btn" id="skipBackBtn" type="button">⏪ 10ث</button>
-        <button class="play-btn" id="playPauseBtn" type="button" aria-label="تشغيل أو إيقاف">▶</button>
-        <button class="ctrl-btn" id="skipFwdBtn" type="button">10ث ⏩</button>
-      </div>
-      <div class="speed-row">
-        <div class="speed-group">
-          <span class="speed-label">السرعة:</span>
-          <button class="speed-btn" data-speed="0.75" type="button">0.75x</button>
-          <button class="speed-btn" data-speed="0.85" type="button">0.85x</button>
-          <button class="speed-btn active" data-speed="1" type="button">1x</button>
-          <button class="speed-btn" data-speed="1.15" type="button">1.15x</button>
+      <div class="pcard">
+        <div class="phead">
+          <span id="prog-label">تقدّمك في مستوى A1</span>
+          <span id="ui-progress-text">0 / 0 دروس مكتملة (0%)</span>
         </div>
-        <button class="loop-btn" id="loopBtn" type="button">🔁 تكرار: متوقف</button>
+        <div class="ptrack"><div class="pbar" id="ui-progress-bar"></div></div>
       </div>
-      <div class="missing-box" id="missingBox">
-        <div>لم يتم العثور على ملف الصوت <code id="expectedFileCode"></code> في مجلد الصوت.</div>
-        <button class="tts-btn" id="ttsFallbackBtn" type="button">🔊 تشغيل القصة مؤقتاً بصوت المتصفح (بديل)</button>
+    </div>
+
+    <div class="ctrls">
+      <div class="sinput">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="ابحث عن درس بالعربي أو الإنجليزي..." oninput="renderLessons()" />
       </div>
-    </section>
+    </div>
+
+    <div class="grid" id="lessons-grid">
+      <div class="load-box">⏳ جاري تحميل دروس المستوى...</div>
+    </div>
+  </section>
+
+  <!-- ================= LESSON VIEW ================= -->
+  <section id="view-lesson" class="hidden">
+    <div class="lnav">
+      <button class="bbtn" onclick="showHome()">← العودة لقائمة الدروس</button>
+      <button class="bbtn" id="btn-mark-done" onclick="toggleCurrentDone()">⬜ تحديد كمكتمل</button>
+    </div>
+
+    <div class="lhcard">
+      <div class="lh-u">
+        <span id="lh-badge"></span>
+        <span id="lh-dur"></span>
+      </div>
+      <div class="lh-e" id="lh-en"></div>
+      <div class="lh-a" id="lh-ar"></div>
+      <div class="lh-g" id="lh-goal"></div>
+
+      <div class="pbox">
+        <div class="astat loading" id="audio-status">
+          <span id="audio-status-txt">⏳ جاري تجهيز ملف الصوت...</span>
+          <span id="audio-file-tag" style="opacity:.85;direction:ltr;font-family:'Plus Jakarta Sans',sans-serif"></span>
+        </div>
+        <audio id="audio-el" preload="metadata"></audio>
+        <div class="pctrl">
+          <button class="pskip" onclick="skipAudio(-10)">-10s ↺</button>
+          <button class="pplay" id="btn-play" onclick="togglePlay()">▶</button>
+          <button class="pskip" onclick="skipAudio(10)">↻ +10s</button>
+        </div>
+        <div class="srow">
+          <span class="tlbl" id="t-cur">0:00</span>
+          <input type="range" class="sbar" id="seek-bar" min="0" max="100" value="0" step="0.1" />
+          <span class="tlbl" id="t-dur">0:00</span>
+        </div>
+        <div class="spdrow">
+          <div class="spds" id="speed-pills">
+            <button class="sbtn" data-spd="0.75" onclick="setSpeed(0.75)">0.75x</button>
+            <button class="sbtn" data-spd="0.85" onclick="setSpeed(0.85)">0.85x</button>
+            <button class="sbtn active" data-spd="1" onclick="setSpeed(1)">1.0x</button>
+            <button class="sbtn" data-spd="1.15" onclick="setSpeed(1.15)">1.15x</button>
+            <button class="sbtn" data-spd="1.25" onclick="setSpeed(1.25)">1.25x</button>
+          </div>
+          <button class="sbtn" id="btn-loop" onclick="toggleLoop()">🔁 تكرار: مغلق</button>
+        </div>
+        <div class="awarn" id="audio-warn">
+          <div id="audio-warn-msg"></div>
+          <button class="tts-btn" id="btn-tts" onclick="toggleTTS()">🔊 تشغيل القصة مؤقتاً بصوت المتصفح (بديل)</button>
+        </div>
+      </div>
+    </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="guide" type="button">🎧 دليل الحلقة</button>
-      <button class="tab-btn" data-tab="script" type="button">📖 النص والترجمة</button>
-      <button class="tab-btn" data-tab="traps" type="button">🎯 فخاخ النطق</button>
-      <button class="tab-btn" data-tab="quiz" type="button">✅ اختبار الفهم</button>
+      <button class="tbtn active" data-tab="script" onclick="switchTab('script')">📜 القصة والنص</button>
+      <button class="tbtn" data-tab="traps" onclick="switchTab('traps')" id="tab-lbl-traps">⚡ فخاخ النطق</button>
+      <button class="tbtn" data-tab="vocab" onclick="switchTab('vocab')" id="tab-lbl-vocab">💎 الكلمات</button>
+      <button class="tbtn" data-tab="shadow" onclick="switchTab('shadow')" id="tab-lbl-shadow">🗣️ الترديد</button>
+      <button class="tbtn" data-tab="quiz" onclick="switchTab('quiz')" id="tab-lbl-quiz">✅ اختبار الفهم</button>
     </div>
 
-    <div class="panel active" id="panel-guide">
-      <h3 class="sec-title">خطة المذاكرة السريعة (5 دقائق)</h3>
-      <ol class="steps-list">
-        <li><strong>استماع أعمى أولاً:</strong> شغّل الصوت واسمع الحلقة مرة كاملة من غير ما تبص على النص — ركّز بس تفهم الفكرة العامة.</li>
-        <li><strong>فخاخ النطق:</strong> افتح تبويب «🎯 فخاخ النطق» عشان تشوف إزاي الأمريكيين بيختصروا الكلمات.</li>
-        <li><strong>النص والترديد (Shadowing):</strong> افتح النص الإنجليزي، وارجع 10 ثواني وردد الجمل بصوت عالي مع المذيع.</li>
-        <li><strong>اختبار الفهم:</strong> حل الأسئلة عشان تثبّت الدرس وتعلمه كمكتمل.</li>
-      </ol>
-      <h3 class="sec-title">أهم كلمات الحلقة</h3>
-      <div class="vocab-grid" id="vocabGrid"></div>
-    </div>
-
-    <div class="panel" id="panel-script">
-      <div class="toggle-bar">
-        <button class="toggle-chip on" id="toggleEnBtn" type="button">🇬🇧 إخفاء/إظهار الإنجليزي</button>
-        <button class="toggle-chip on" id="toggleArBtn" type="button">🇪🇬 إخفاء/إظهار الترجمة</button>
-      </div>
-      <h3 class="sec-title">قصة الحلقة كاملة</h3>
-      <div id="storyContainer"></div>
-      <div class="shadow-box">
-        <h3 class="sec-title">🗣️ جمل الترديد الأساسية (Listen &amp; Repeat)</h3>
-        <div id="shadowContainer"></div>
-      </div>
-    </div>
-
-    <div class="panel" id="panel-traps">
-      <h3 class="sec-title">أهم 4 فخاخ نطق أمريكي في الحلقة</h3>
-      <div id="trapsContainer"></div>
-    </div>
-
-    <div class="panel" id="panel-quiz">
-      <h3 class="sec-title">اختبر فهمك للحلقة</h3>
-      <div id="quizContainer"></div>
-      <div class="quiz-footer">
-        <div class="score-banner" id="scoreBanner">أجب على الأسئلة لمعرفة نتيجتك</div>
-        <div class="footer-actions">
-          <button class="complete-btn" id="completeBtn" type="button">✔ تحديد الدرس كمكتمل</button>
-          <button class="next-btn" id="nextLessonBtn" type="button">الدرس التالي ⬅️</button>
+    <div class="panel">
+      <div id="tab-script">
+        <div class="stip"><strong>خطة الـ 5 دقائق:</strong> اسمع الحلقة أولاً بدون نص (استماع أعمى) ➔ افتح فخاخ النطق ➔ راجع القصة وردّد الجمل بصوت عالٍ ➔ حل الاختبار.</div>
+        <div class="ttools">
+          <button class="tgbtn" id="btn-blur" onclick="toggleBlur()">👁️ إظهار النص المكتوب</button>
+          <div class="tgroup">
+            <button class="tgbtn soft on" id="btn-tog-en" onclick="toggleLang('en')">🇬🇧 الإنجليزي</button>
+            <button class="tgbtn soft on" id="btn-tog-ar" onclick="toggleLang('ar')">🇪🇬 الترجمة</button>
+          </div>
         </div>
+        <div class="dwrap blurred" id="story-wrap"></div>
+      </div>
+
+      <div id="tab-traps" class="hidden"></div>
+
+      <div id="tab-vocab" class="hidden">
+        <div class="ttools">
+          <span style="font-size:.84rem;color:var(--mut);font-weight:700">اضغط على أي كارت لإظهار أو إخفاء المعنى العربي</span>
+          <button class="tgbtn" id="btn-vocab-all" onclick="toggleAllVocab()">👁️ إظهار كل المعاني</button>
+        </div>
+        <div id="vocab-list"></div>
+      </div>
+
+      <div id="tab-shadow" class="hidden">
+        <div class="stip"><strong>طريقة الترديد الذهبية (Shadowing):</strong> شغّل الصوت على سرعة <strong>0.85x</strong> ثم <strong>1.0x</strong> وكرّر كل جملة بصوت عالٍ بنفس النغمة الأمريكية، وعلّم على الجملة اللي أتقنتها.</div>
+        <div id="shadow-list"></div>
+      </div>
+
+      <div id="tab-quiz" class="hidden">
+        <div id="quiz-list"></div>
+        <div class="qsum" id="quiz-summary"></div>
       </div>
     </div>
-  </main>
-</div>
+
+    <div class="fnav">
+      <button class="nbtn" id="btn-prev-lesson" onclick="stepLesson(-1)">→ الدرس السابق</button>
+      <button class="nbtn pri" id="btn-next-lesson" onclick="stepLesson(1)">الدرس التالي ←</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  منصة الاستماع الأمريكي (A1 • A2 • B1) • إعداد: م/ عبدالرحمن أحمد
+</footer>
 
 <script>
 const BUST = Date.now();
+const K_THEME = "king_b1_theme_v1";
+
 const LEVELS = [
-  {id:"a1", label:"A1 تأسيسي", tag:"متاح"},
-  {id:"a2", label:"A2 قبل المتوسط", tag:"متاح"},
-  {id:"b1", label:"B1 متوسط", tag:"متاح", url:"b1.html"},
-  {id:"b2", label:"B2 فوق المتوسط", tag:"قريباً"},
-  {id:"c1", label:"C1 متقدم", tag:"قريباً"}
+  {
+    id: "a1", code: "A1", label: "A1 تأسيسي", tag: "متاح",
+    heroTag: "🎧 المستوى التأسيسي A1 • خطوتك الأولى في الاستماع الأمريكي",
+    heroTitle: "كورس الاستماع الأمريكي — المستوى التأسيسي A1",
+    heroDesc: "حلقات قصيرة وواضحة من الحياة اليومية بصوت أمريكي طبيعي مع كشف اختصارات الشارع الأمريكي، أهم الكلمات، تدريبات الترديد، واختبار فهم فوري."
+  },
+  {
+    id: "a2", code: "A2", label: "A2 قبل المتوسط", tag: "متاح",
+    heroTag: "🎧 مستوى ما قبل المتوسط A2 • سرعة أعلى ومواقف واقعية",
+    heroTitle: "كورس الاستماع الأمريكي — المستوى A2",
+    heroDesc: "قصص وحوارات أطول بتعبيرات أمريكية يومية وربط صوتي أسرع لتأهيل أذنك للانتقال بسلاسة إلى المستوى المتوسط B1."
+  },
+  { id: "b1", code: "B1", label: "B1 متوسط", tag: "متاح", url: "b1.html" },
+  { id: "b2", code: "B2", label: "B2 فوق المتوسط", tag: "قريباً" },
+  { id: "c1", code: "C1", label: "C1 متقدم", tag: "قريباً" }
 ];
+
 const EXTRA_BATCHES = {
   a1: ["a1_batch3.js", "a1_batch4.js", "a1_batch5.js"],
   a2: ["a2_batch2.js", "a2_batch3.js", "a2_batch4.js", "a2_batch5.js"]
 };
-const loadedLevels = new Set();
 
 window.COURSE_DATA = window.COURSE_DATA || {};
-let activeLevel = "a1", lessons = [], curIdx = 0, showEn = true, showAr = true, qAns = {}, cands = [], cIdx = 0, ready = false, token = 0, speed = 1, loop = false, ttsOn = false;
-const $=id=>document.getElementById(id);
-const audio=$("audioPlayer"), nav=$("lessonNav"), prog=$("overallProgress"), statusEl=$("audioStatus"), statusTx=$("audioStatusText"), fileTag=$("audioFileTag"), missBox=$("missingBox"), seek=$("seekBar"), curT=$("currentTime"), totT=$("totalTime"), playBtn=$("playPauseBtn"), loopBtn=$("loopBtn"), ttsBtn=$("ttsFallbackBtn"), compBtn=$("completeBtn"), nextBtn=$("nextLessonBtn");
+const loadedLevels = new Set();
 
-const getDoneSet = lvl => new Set(JSON.parse(localStorage.getItem("us_listening_done_" + lvl) || "[]"));
-const saveDoneSet = (lvl, s) => localStorage.setItem("us_listening_done_" + lvl, JSON.stringify([...s]));
-const fmt = s => !isFinite(s)||s<0 ? "00:00" : String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0");
-const setStatus = (t,m,f="") => {statusEl.className="audio-status "+t; statusTx.textContent=m; fileTag.textContent=f;};
-const stopTTS = () => {if("speechSynthesis"in window)window.speechSynthesis.cancel(); ttsOn=false; ttsBtn.textContent="🔊 تشغيل القصة مؤقتاً بصوت المتصفح (بديل)";};
+let activeLevel = "a1";
+let lessons = [];
+let currentIdx = 0;
+let showEn = true, showAr = true, vocabAll = false;
+let quizAns = {};
+let cands = [], cIdx = 0, audioReady = false, loadToken = 0, curSpeed = 1, isLoop = false, ttsOn = false;
 
-function renderLevelBar(){
-  const lb = $("levelBar"); lb.innerHTML = "";
+const audioEl = document.getElementById("audio-el");
+const seekBar = document.getElementById("seek-bar");
+
+// Theme sync with b1.html
+const savedTheme = localStorage.getItem(K_THEME) || "dark";
+document.documentElement.setAttribute("data-theme", savedTheme);
+document.getElementById("btn-theme").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+function toggleTheme() {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem(K_THEME, next);
+  document.getElementById("btn-theme").textContent = next === "dark" ? "☀️" : "🌙";
+}
+
+function getDoneSet(lvl) {
+  return new Set(JSON.parse(localStorage.getItem("us_listening_done_" + lvl) || "[]"));
+}
+
+function saveDoneSet(lvl, setObj) {
+  localStorage.setItem("us_listening_done_" + lvl, JSON.stringify([...setObj]));
+}
+
+function fmt(sec) {
+  if (!isFinite(sec) || sec < 0) return "0:00";
+  return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+}
+
+function stopTTS() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  ttsOn = false;
+  document.getElementById("btn-tts").textContent = "🔊 تشغيل القصة مؤقتاً بصوت المتصفح (بديل)";
+}
+
+function renderLevelBar() {
+  const bar = document.getElementById("level-bar");
+  bar.innerHTML = "";
   LEVELS.forEach(lv => {
-    const b = document.createElement("button");
     const isAvail = Boolean(window.COURSE_DATA[lv.id] || lv.url || lv.tag === "متاح");
-    b.type = "button";
-    b.className = "lvl-btn" + (lv.id===activeLevel ? " active" : "") + (lv.url ? " ext-open" : "");
-    b.innerHTML = `${lv.label} <span class="lvl-tag${isAvail ? " ok" : ""}">${isAvail ? "متاح" : lv.tag}</span>`;
-    b.onclick = () => {
-      if(lv.url){ window.location.href = lv.url; return; }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lvl-btn" + (lv.id === activeLevel ? " active" : "") + (lv.url ? " b1-link" : "");
+    btn.innerHTML = `${lv.label} <span class="lvl-tag${isAvail ? " ok" : ""}">${isAvail ? "متاح" : lv.tag}</span>`;
+    btn.onclick = () => {
+      if (lv.url) { window.location.href = lv.url; return; }
       switchLevel(lv.id);
     };
-    lb.appendChild(b);
+    bar.appendChild(btn);
   });
 }
 
-function loadOneScript(src){
+function loadOneScript(src) {
   return new Promise(resolve => {
     const sc = document.createElement("script");
     sc.src = `${src}?v=${BUST}`;
@@ -268,161 +416,476 @@ function loadOneScript(src){
   });
 }
 
-async function loadLevelScript(lvl){
-  if(loadedLevels.has(lvl)) return Boolean(window.COURSE_DATA[lvl] && window.COURSE_DATA[lvl].length);
+async function loadLevelScript(lvl) {
+  if (loadedLevels.has(lvl)) return Boolean(window.COURSE_DATA[lvl] && window.COURSE_DATA[lvl].length);
   const mainOk = await loadOneScript(`${lvl}.js`);
-  if(!mainOk) return false;
+  if (!mainOk) return false;
   const extras = EXTRA_BATCHES[lvl] || [];
-  for(const file of extras){
-    await loadOneScript(file);
+  for (const f of extras) {
+    await loadOneScript(f);
   }
   loadedLevels.add(lvl);
   return Boolean(window.COURSE_DATA[lvl] && window.COURSE_DATA[lvl].length);
 }
 
-async function switchLevel(lvl){
+async function switchLevel(lvl) {
   activeLevel = lvl;
-  audio.pause(); stopTTS();
+  audioEl.pause();
+  stopTTS();
+  document.getElementById("btn-play").textContent = "▶";
+  document.getElementById("view-lesson").classList.add("hidden");
+  document.getElementById("search-input").value = "";
+
+  const info = LEVELS.find(x => x.id === lvl) || LEVELS[0];
+  document.getElementById("brand-badge").textContent = info.code || "US";
   renderLevelBar();
+
+  document.getElementById("view-soon").classList.add("hidden");
+  document.getElementById("view-home").classList.remove("hidden");
+  document.getElementById("lessons-grid").innerHTML = '<div class="load-box">⏳ جاري تحميل دروس المستوى...</div>';
+
   const ok = await loadLevelScript(lvl);
   renderLevelBar();
-  if(!ok){
-    $("courseMain").style.display = "none";
-    $("soonCard").style.display = "block";
-    const info = LEVELS.find(x => x.id === lvl);
-    $("soonTitle").textContent = `المستوى ${info.label} — قريباً`;
-    $("soonDesc").textContent = "يتم الآن تجهيز حلقات هذا المستوى بصوت أمريكي طبيعي. ابدأ بالمستويات A1 أو A2 أو B1 المتاحة حالياً!";
-    prog.textContent = "قريباً";
+
+  if (!ok) {
+    document.getElementById("view-home").classList.add("hidden");
+    document.getElementById("view-soon").classList.remove("hidden");
+    document.getElementById("soon-title").textContent = `المستوى ${info.label} — قريباً`;
     return;
   }
-  $("soonCard").style.display = "none";
-  $("courseMain").style.display = "block";
-  lessons = window.COURSE_DATA[lvl];
-  loadLesson(0);
+
+  lessons = window.COURSE_DATA[lvl] || [];
+  document.getElementById("hero-tag").textContent = info.heroTag || `🎧 المستوى ${info.code}`;
+  document.getElementById("hero-title").textContent = info.heroTitle || `كورس الاستماع الأمريكي — ${info.code}`;
+  document.getElementById("hero-desc").textContent = info.heroDesc || "";
+  document.getElementById("prog-label").textContent = `تقدّمك في مستوى ${info.code}`;
+
+  const totalTraps = lessons.reduce((sum, l) => sum + (l.traps ? l.traps.length : 0), 0);
+  const totalVocab = lessons.reduce((sum, l) => sum + (l.vocab ? l.vocab.length : 0), 0);
+  const totalQuiz = lessons.reduce((sum, l) => sum + (l.quiz ? l.quiz.length : 0), 0);
+
+  document.getElementById("st-lessons").textContent = lessons.length;
+  document.getElementById("st-traps").textContent = totalTraps;
+  document.getElementById("st-vocab").textContent = totalVocab;
+  document.getElementById("st-quiz").textContent = totalQuiz;
+
+  updateProg();
+  renderLessons();
 }
 
-function updateProgressUI(){
+function updateProg() {
   const done = getDoneSet(activeLevel);
-  prog.textContent = `${done.size} / ${lessons.length} دروس مكتملة`;
-  nav.innerHTML = "";
+  const total = lessons.length || 1;
+  const pct = lessons.length ? Math.round((done.size / total) * 100) : 0;
+  document.getElementById("ui-progress-text").textContent = `${done.size} / ${lessons.length} دروس مكتملة (${pct}%)`;
+  document.getElementById("ui-progress-bar").style.width = `${pct}%`;
+}
+
+function renderLessons() {
+  const q = document.getElementById("search-input").value.trim().toLowerCase();
+  const grid = document.getElementById("lessons-grid");
+  const done = getDoneSet(activeLevel);
+  grid.innerHTML = "";
+
   lessons.forEach((l, i) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "lesson-btn" + (i===curIdx ? " active" : "");
-    b.innerHTML = `${l.shortTitle} ${done.has(l.id) ? '<span class="done-dot">✓</span>' : ""}`;
-    b.onclick = () => loadLesson(i);
-    nav.appendChild(b);
-  });
-  const isDone = done.has(lessons[curIdx].id);
-  compBtn.classList.toggle("done", isDone);
-  compBtn.textContent = isDone ? "✅ تم إتمام هذا الدرس (اضغط للإلغاء)" : "✔ تحديد الدرس كمكتمل";
-  nextBtn.style.display = curIdx < lessons.length - 1 ? "inline-block" : "none";
-}
+    if (q) {
+      const hay = `${l.id} ${l.shortTitle || ""} ${l.title || ""} ${l.enTitle || ""} ${l.goal || ""}`.toLowerCase();
+      if (!hay.includes(q)) return;
+    }
+    const isDone = done.has(l.id);
+    const bdg = isDone
+      ? '<span class="bdg bdg-g">✅ مكتمل</span>'
+      : '<span class="bdg bdg-g">🎧 متاح</span>';
+    const trapsN = l.traps ? l.traps.length : 0;
+    const quizN = l.quiz ? l.quiz.length : 0;
+    const codeTag = `${l.level || activeLevel.toUpperCase()}-${String(i + 1).padStart(2, "0")}`;
 
-function tryNext(tk){
-  if(tk!==token) return;
-  if(cIdx>=cands.length){
-    ready=false; setStatus("missing","⚠️ ملف الصوت غير موجود لهذا الدرس","");
-    missBox.style.display="block"; $("expectedFileCode").textContent=lessons[curIdx].expectedFile;
-    playBtn.textContent="▶"; seek.value=0; curT.textContent="00:00"; totT.textContent="00:00"; return;
+    const card = document.createElement("div");
+    card.className = "lcard";
+    card.onclick = () => openLesson(i);
+    card.innerHTML = `
+      <div>
+        <div class="ltop">
+          <span class="lid">${codeTag}</span>
+          ${bdg}
+        </div>
+        <div class="len">${l.enTitle || l.shortTitle || ""}</div>
+        <div class="lar">${l.title || ""}</div>
+        ${l.goal ? `<div class="lgoal">${l.goal}</div>` : ""}
+      </div>
+      <div class="lmeta">
+        <span>⏱️ ${l.durationHint || "~4 دقائق"}</span>
+        <span>⚡ ${trapsN} فخاخ • ✅ ${quizN} أسئلة</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  if (!grid.children.length) {
+    grid.innerHTML = '<div class="load-box">لا توجد دروس مطابقة لبحثك.</div>';
   }
-  setStatus("loading","⏳ جاري تحميل الصوت البشري...","");
-  audio.dataset.tk = String(tk);
-  audio.src = `${cands[cIdx]}?v=${BUST}`;
-  audio.load();
 }
 
-audio.addEventListener("loadedmetadata",()=>{
-  if(Number(audio.dataset.tk)!==token) return;
-  ready=true; missBox.style.display="none"; audio.playbackRate=speed; audio.loop=loop;
-  totT.textContent=fmt(audio.duration);
-  setStatus("ready","✅ الصوت البشري جاهز للاستماع",decodeURIComponent(cands[cIdx].split("/").pop()));
-});
-audio.addEventListener("error",()=>{if(Number(audio.dataset.tk)!==token||ready)return; cIdx++; tryNext(token);});
-audio.addEventListener("timeupdate",()=>{if(!isFinite(audio.duration)||!audio.duration)return; seek.value=(audio.currentTime/audio.duration)*100; curT.textContent=fmt(audio.currentTime);});
-audio.addEventListener("play",()=>{stopTTS(); playBtn.textContent="⏸";});
-audio.addEventListener("pause",()=>{playBtn.textContent="▶";});
-audio.addEventListener("ended",()=>{if(!loop)playBtn.textContent="▶";});
+function showHome() {
+  audioEl.pause();
+  stopTTS();
+  document.getElementById("btn-play").textContent = "▶";
+  document.getElementById("view-lesson").classList.add("hidden");
+  document.getElementById("view-soon").classList.add("hidden");
+  document.getElementById("view-home").classList.remove("hidden");
+  updateProg();
+  renderLessons();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-playBtn.onclick=()=>{if(!ready){ttsBtn.click();return;} audio.paused?audio.play().catch(()=>{}):audio.pause();};
-$("skipBackBtn").onclick=()=>{if(ready)audio.currentTime=Math.max(0,audio.currentTime-10);};
-$("skipFwdBtn").onclick=()=>{if(ready)audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10);};
-seek.oninput=()=>{if(ready&&isFinite(audio.duration))audio.currentTime=(seek.value/100)*audio.duration;};
-document.querySelectorAll(".speed-btn").forEach(b=>b.onclick=()=>{
-  speed=parseFloat(b.dataset.speed); audio.playbackRate=speed;
-  document.querySelectorAll(".speed-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active");
-});
-loopBtn.onclick=()=>{loop=!loop; audio.loop=loop; loopBtn.classList.toggle("active",loop); loopBtn.textContent=loop?"🔁 تكرار: شغّال":"🔁 تكرار: متوقف";};
-ttsBtn.onclick=()=>{
-  if(!("speechSynthesis"in window))return alert("متصفحك لا يدعم القراءة الصوتية البديلة.");
-  if(ttsOn){stopTTS();return;}
-  const u=new SpeechSynthesisUtterance(lessons[curIdx].story.map(s=>s.en).join(" "));
-  u.lang="en-US"; u.rate=Math.min(.95,speed*.85); u.onend=u.onerror=stopTTS;
-  ttsOn=true; ttsBtn.textContent="⏹ إيقاف صوت المتصفح البديل";
-  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
-};
-document.querySelectorAll(".tab-btn").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".tab-btn,.panel").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active"); $("panel-"+b.dataset.tab).classList.add("active");
-});
-const applyVis=()=>{
-  document.querySelectorAll(".line-en").forEach(e=>e.classList.toggle("hidden",!showEn));
-  document.querySelectorAll(".line-ar").forEach(e=>e.classList.toggle("hidden",!showAr));
-  $("toggleEnBtn").classList.toggle("on",showEn); $("toggleArBtn").classList.toggle("on",showAr);
-};
-$("toggleEnBtn").onclick=()=>{showEn=!showEn; applyVis();};
-$("toggleArBtn").onclick=()=>{showAr=!showAr; applyVis();};
-$("backA1Btn").onclick=()=>switchLevel("a1");
+function openLesson(i) {
+  currentIdx = i;
+  const l = lessons[i];
+  document.getElementById("view-home").classList.add("hidden");
+  document.getElementById("view-lesson").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 
-compBtn.onclick=()=>{
-  const done=getDoneSet(activeLevel), id=lessons[curIdx].id;
-  done.has(id)?done.delete(id):done.add(id);
-  saveDoneSet(activeLevel,done); updateProgressUI();
-};
-nextBtn.onclick=()=>{if(curIdx<lessons.length-1){loadLesson(curIdx+1); window.scrollTo({top:0,behavior:"smooth"});}};
+  document.getElementById("lh-badge").textContent = `المستوى ${l.level || activeLevel.toUpperCase()} • ${l.shortTitle || ("الدرس " + l.id)}`;
+  document.getElementById("lh-dur").textContent = `⏱️ ${l.durationHint || ""}`;
+  document.getElementById("lh-en").textContent = l.enTitle || "";
+  document.getElementById("lh-ar").textContent = l.title || "";
+  document.getElementById("lh-goal").textContent = l.goal || "";
 
-function renderQuiz(l){
-  qAns={}; const qc=$("quizContainer"), sb=$("scoreBanner"); qc.innerHTML="";
-  sb.textContent="أجب على الأسئلة لمعرفة نتيجتك";
-  l.quiz.forEach((it,qi)=>{
-    const c=document.createElement("div"); c.className="quiz-item";
-    c.innerHTML=`<p class="quiz-q">${qi+1}. ${it.q}</p><div class="quiz-opts"></div>`;
-    const ow=c.querySelector(".quiz-opts");
-    it.options.forEach((ot,oi)=>{
-      const b=document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=ot;
-      b.onclick=()=>{
-        qAns[qi]=oi;
-        ow.querySelectorAll(".opt-btn").forEach((x,i)=>{
-          x.classList.remove("correct","wrong");
-          if(i===it.answer)x.classList.add("correct"); else if(i===oi&&oi!==it.answer)x.classList.add("wrong");
-        });
-        const ac=Object.keys(qAns).length, cc=l.quiz.filter((q,i)=>qAns[i]===q.answer).length;
-        if(ac===l.quiz.length){
-          sb.textContent=`نتيجتك: ${cc} من ${l.quiz.length} ${cc===l.quiz.length?"🎉 ممتاز!":"👏 جرّب تسمع الحلقة مرة تانية"}`;
-          if(cc===l.quiz.length){const d=getDoneSet(activeLevel); if(!d.has(l.id)){d.add(l.id); saveDoneSet(activeLevel,d); updateProgressUI();}}
-        }else sb.textContent=`أجبت على ${ac} من ${l.quiz.length} أسئلة`;
-      };
-      ow.appendChild(b);
-    });
-    qc.appendChild(c);
+  document.getElementById("tab-lbl-traps").textContent = `⚡ فخاخ النطق (${(l.traps || []).length})`;
+  document.getElementById("tab-lbl-vocab").textContent = `💎 الكلمات (${(l.vocab || []).length})`;
+  document.getElementById("tab-lbl-shadow").textContent = `🗣️ الترديد (${(l.shadowing || []).length})`;
+  document.getElementById("tab-lbl-quiz").textContent = `✅ اختبار الفهم (${(l.quiz || []).length})`;
+
+  // Reset audio
+  audioEl.pause();
+  stopTTS();
+  audioReady = false;
+  document.getElementById("btn-play").textContent = "▶";
+  document.getElementById("t-cur").textContent = "0:00";
+  document.getElementById("t-dur").textContent = "0:00";
+  seekBar.value = 0;
+  document.getElementById("audio-warn").style.display = "none";
+
+  const baseCands = l.audioCandidates || [];
+  cands = Array.from(new Set([
+    ...baseCands,
+    ...baseCands.map(x => x.replace("audio/a2/", "audio/a1/a2/"))
+  ]));
+  cIdx = 0;
+  loadToken++;
+  tryNextAudio(loadToken);
+
+  updateDoneBtn();
+  renderLessonContent(l);
+  switchTab("script");
+
+  // Start blurred for blind listening first
+  document.getElementById("story-wrap").classList.add("blurred");
+  document.getElementById("btn-blur").textContent = "👁️ إظهار النص المكتوب";
+
+  document.getElementById("btn-prev-lesson").disabled = i === 0;
+  document.getElementById("btn-prev-lesson").style.opacity = i === 0 ? ".45" : "1";
+  document.getElementById("btn-next-lesson").disabled = i === lessons.length - 1;
+  document.getElementById("btn-next-lesson").style.opacity = i === lessons.length - 1 ? ".45" : "1";
+}
+
+function stepLesson(delta) {
+  const target = currentIdx + delta;
+  if (target >= 0 && target < lessons.length) openLesson(target);
+}
+
+function setAudioStatus(cls, txt, tag = "") {
+  const el = document.getElementById("audio-status");
+  el.className = "astat " + cls;
+  document.getElementById("audio-status-txt").textContent = txt;
+  document.getElementById("audio-file-tag").textContent = tag;
+}
+
+function tryNextAudio(tk) {
+  if (tk !== loadToken) return;
+  if (cIdx >= cands.length) {
+    audioReady = false;
+    setAudioStatus("missing", "⚠️ ملف الصوت غير موجود لهذا الدرس");
+    const l = lessons[currentIdx];
+    document.getElementById("audio-warn-msg").textContent = `لم يتم العثور على الملف الصوتي (${l.expectedFile || ""}). يمكنك الاستماع مؤقتاً بصوت المتصفح البديل:`;
+    document.getElementById("audio-warn").style.display = "block";
+    document.getElementById("btn-play").textContent = "▶";
+    return;
+  }
+  setAudioStatus("loading", "⏳ جاري تحميل الصوت البشري...");
+  audioEl.dataset.tk = String(tk);
+  const src = cands[cIdx];
+  audioEl.src = src + (src.includes("?") ? "&" : "?") + "v=" + BUST;
+  audioEl.load();
+}
+
+audioEl.addEventListener("loadedmetadata", () => {
+  if (Number(audioEl.dataset.tk) !== loadToken) return;
+  audioReady = true;
+  document.getElementById("audio-warn").style.display = "none";
+  audioEl.playbackRate = curSpeed;
+  audioEl.loop = isLoop;
+  document.getElementById("t-dur").textContent = fmt(audioEl.duration);
+  setAudioStatus("ready", "✅ الصوت البشري جاهز للاستماع", decodeURIComponent(cands[cIdx].split("/").pop()));
+});
+
+audioEl.addEventListener("error", () => {
+  if (Number(audioEl.dataset.tk) !== loadToken || audioReady) return;
+  cIdx++;
+  tryNextAudio(loadToken);
+});
+
+audioEl.addEventListener("timeupdate", () => {
+  if (!isFinite(audioEl.duration) || !audioEl.duration) return;
+  document.getElementById("t-cur").textContent = fmt(audioEl.currentTime);
+  seekBar.value = (audioEl.currentTime / audioEl.duration) * 100;
+});
+
+audioEl.addEventListener("play", () => {
+  stopTTS();
+  document.getElementById("btn-play").textContent = "❚❚";
+});
+
+audioEl.addEventListener("pause", () => {
+  document.getElementById("btn-play").textContent = "▶";
+});
+
+audioEl.addEventListener("ended", () => {
+  if (!isLoop) document.getElementById("btn-play").textContent = "▶";
+});
+
+seekBar.addEventListener("input", () => {
+  if (audioReady && isFinite(audioEl.duration)) {
+    audioEl.currentTime = (seekBar.value / 100) * audioEl.duration;
+  }
+});
+
+function togglePlay() {
+  if (!audioReady) { toggleTTS(); return; }
+  if (audioEl.paused) {
+    audioEl.play().catch(() => {});
+  } else {
+    audioEl.pause();
+  }
+}
+
+function skipAudio(sec) {
+  if (!audioReady || !isFinite(audioEl.duration)) return;
+  audioEl.currentTime = Math.max(0, Math.min(audioEl.duration, audioEl.currentTime + sec));
+}
+
+function setSpeed(rate) {
+  curSpeed = rate;
+  audioEl.playbackRate = rate;
+  document.querySelectorAll("#speed-pills .sbtn").forEach(b => {
+    b.classList.toggle("active", parseFloat(b.dataset.spd) === rate);
   });
 }
 
-function loadLesson(i){
-  curIdx=i; const l=lessons[i];
-  audio.pause(); stopTTS(); ready=false; seek.value=0; curT.textContent="00:00"; totT.textContent="00:00"; playBtn.textContent="▶"; missBox.style.display="none";
-  $("lessonBadge").textContent=`المستوى ${l.level} • الدرس ${l.id}`;
-  $("lessonDuration").textContent=l.durationHint;
-  $("lessonTitle").textContent=l.title; $("lessonEnTitle").textContent=l.enTitle; $("lessonGoal").textContent=l.goal;
-  $("vocabGrid").innerHTML=l.vocab.map(v=>`<div class="vocab-item"><div class="vocab-en">${v.en}</div><div class="vocab-ar">${v.ar}</div></div>`).join("");
-  $("storyContainer").innerHTML=l.story.map(s=>`<div class="line-card"><div class="line-en">${s.en}</div><div class="line-ar">${s.ar}</div></div>`).join("");
-  $("shadowContainer").innerHTML=l.shadowing.map(s=>`<div class="shadow-item"><div class="line-en" style="margin:0;font-weight:700">${s.en}</div><div class="line-ar" style="border:none;padding:0">${s.ar}</div></div>`).join("");
-  applyVis();
-  $("trapsContainer").innerHTML=l.traps.map(t=>`<div class="trap-card"><div class="trap-top"><span class="trap-w">${t.written}</span><span class="trap-s">🎙️ ${t.spoken}</span></div><div class="trap-ar">النطق التقريبي: ${t.arabicApprox}</div><p class="trap-n">${t.note}</p></div>`).join("");
-  renderQuiz(l); updateProgressUI();
-  token++; cands=[...l.audioCandidates, ...l.audioCandidates.map(x=>x.replace("audio/a2/","audio/a1/a2/"))]; cIdx=0; tryNext(token);
+function toggleLoop() {
+  isLoop = !isLoop;
+  audioEl.loop = isLoop;
+  const b = document.getElementById("btn-loop");
+  b.textContent = isLoop ? "🔁 تكرار: شغّال" : "🔁 تكرار: مغلق";
+  b.classList.toggle("active", isLoop);
 }
 
-switchLevel("a1");
+function toggleTTS() {
+  if (!("speechSynthesis" in window)) return alert("متصفحك لا يدعم القراءة الصوتية البديلة.");
+  if (ttsOn) { stopTTS(); return; }
+  const l = lessons[currentIdx];
+  const text = (l.story || []).map(s => s.en).join(" ");
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = Math.min(1, curSpeed * 0.9);
+  u.onend = u.onerror = stopTTS;
+  ttsOn = true;
+  document.getElementById("btn-tts").textContent = "⏹ إيقاف صوت المتصفح البديل";
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+function updateDoneBtn() {
+  const done = getDoneSet(activeLevel);
+  const lid = lessons[currentIdx].id;
+  const b = document.getElementById("btn-mark-done");
+  if (done.has(lid)) {
+    b.textContent = "✅ تم إكمال الدرس";
+    b.style.borderColor = "var(--grn)";
+    b.style.color = "var(--grn)";
+  } else {
+    b.textContent = "⬜ تحديد كمكتمل";
+    b.style.borderColor = "var(--bdr)";
+    b.style.color = "var(--txt)";
+  }
+}
+
+function toggleCurrentDone() {
+  const done = getDoneSet(activeLevel);
+  const lid = lessons[currentIdx].id;
+  done.has(lid) ? done.delete(lid) : done.add(lid);
+  saveDoneSet(activeLevel, done);
+  updateDoneBtn();
+  updateProg();
+}
+
+function markDoneAuto() {
+  const done = getDoneSet(activeLevel);
+  const lid = lessons[currentIdx].id;
+  if (!done.has(lid)) {
+    done.add(lid);
+    saveDoneSet(activeLevel, done);
+    updateDoneBtn();
+    updateProg();
+  }
+}
+
+function switchTab(t) {
+  document.querySelectorAll(".tbtn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  ["script", "traps", "vocab", "shadow", "quiz"].forEach(x => {
+    document.getElementById("tab-" + x).classList.toggle("hidden", x !== t);
+  });
+}
+
+function toggleBlur() {
+  const bl = document.getElementById("story-wrap").classList.toggle("blurred");
+  document.getElementById("btn-blur").textContent = bl ? "👁️ إظهار النص المكتوب" : "🙈 إخفاء النص (استماع أعمى)";
+}
+
+function applyLangVis() {
+  document.querySelectorAll("#story-wrap .ttxt").forEach(e => e.classList.toggle("hidden", !showEn));
+  document.querySelectorAll("#story-wrap .tar").forEach(e => e.classList.toggle("hidden", !showAr));
+  document.getElementById("btn-tog-en").classList.toggle("on", showEn);
+  document.getElementById("btn-tog-ar").classList.toggle("on", showAr);
+}
+
+function toggleLang(which) {
+  if (which === "en") showEn = !showEn;
+  else showAr = !showAr;
+  applyLangVis();
+}
+
+function toggleAllVocab() {
+  vocabAll = !vocabAll;
+  document.querySelectorAll(".vmean").forEach(e => e.classList.toggle("masked", !vocabAll));
+  document.getElementById("btn-vocab-all").textContent = vocabAll ? "🙈 إخفاء كل المعاني" : "👁️ إظهار كل المعاني";
+}
+
+function renderLessonContent(l) {
+  // 1. Story / Script
+  const sw = document.getElementById("story-wrap");
+  sw.innerHTML = "";
+  (l.story || []).forEach(line => {
+    const d = document.createElement("div");
+    d.className = "turn";
+    d.innerHTML = `<div class="ttxt">${line.en || ""}</div><div class="tar">${line.ar || ""}</div>`;
+    sw.appendChild(d);
+  });
+  applyLangVis();
+
+  // 2. Pronunciation Traps
+  const tw = document.getElementById("tab-traps");
+  tw.innerHTML = "";
+  (l.traps || []).forEach(t => {
+    const d = document.createElement("div");
+    d.className = "trap";
+    d.innerHTML = `
+      <div class="teq">
+        <span class="twr">${t.written || ""}</span>
+        <span style="color:var(--gold);font-weight:900">➔</span>
+        <span class="tsp">🎙️ "${t.spoken || ""}"</span>
+      </div>
+      ${t.arabicApprox ? `<div class="tapprox">النطق التقريبي: ${t.arabicApprox}</div>` : ""}
+      <div class="texp">${t.note || ""}</div>
+    `;
+    tw.appendChild(d);
+  });
+
+  // 3. Vocabulary Flashcards
+  vocabAll = false;
+  document.getElementById("btn-vocab-all").textContent = "👁️ إظهار كل المعاني";
+  const vw = document.getElementById("vocab-list");
+  vw.innerHTML = "";
+  (l.vocab || []).forEach(v => {
+    const d = document.createElement("div");
+    d.className = "vcard";
+    d.innerHTML = `
+      <div class="vtop">
+        <span class="vterm">${v.en || ""}</span>
+        <span class="vmean masked">${v.ar || ""}</span>
+      </div>
+    `;
+    d.onclick = () => d.querySelector(".vmean").classList.toggle("masked");
+    vw.appendChild(d);
+  });
+
+  // 4. Shadowing Checklist
+  const shw = document.getElementById("shadow-list");
+  shw.innerHTML = "";
+  (l.shadowing || []).forEach((item, idx) => {
+    const enTxt = typeof item === "string" ? item : (item.en || "");
+    const arTxt = typeof item === "string" ? "" : (item.ar || "");
+    const lb = document.createElement("label");
+    lb.className = "sitem";
+    lb.innerHTML = `
+      <input type="checkbox" />
+      <div class="sbody">
+        <span class="stxt">${idx + 1}. ${enTxt}</span>
+        ${arTxt ? `<span class="sar">${arTxt}</span>` : ""}
+      </div>
+    `;
+    const cb = lb.querySelector("input");
+    cb.onchange = () => lb.classList.toggle("checked", cb.checked);
+    shw.appendChild(lb);
+  });
+
+  // 5. Quiz
+  quizAns = {};
+  const qw = document.getElementById("quiz-list");
+  const qs = document.getElementById("quiz-summary");
+  qw.innerHTML = "";
+  qs.style.display = "none";
+  const letters = ["أ", "ب", "ج", "د"];
+
+  (l.quiz || []).forEach((q, qi) => {
+    const bx = document.createElement("div");
+    bx.className = "qq";
+    bx.innerHTML = `<div class="qtit">${qi + 1}. ${q.q}</div>`;
+    (q.options || []).forEach((op, oi) => {
+      const bt = document.createElement("button");
+      bt.type = "button";
+      bt.className = "qopt";
+      bt.textContent = `${letters[oi] || (oi + 1)}) ${op}`;
+      bt.onclick = () => {
+        if (quizAns[qi] !== undefined) return;
+        quizAns[qi] = oi;
+        bx.querySelectorAll(".qopt").forEach((b, k) => {
+          b.disabled = true;
+          if (k === q.answer) b.classList.add("correct");
+          else if (k === oi && oi !== q.answer) b.classList.add("wrong");
+        });
+        const totalQ = l.quiz.length;
+        if (Object.keys(quizAns).length === totalQ) {
+          let sc = 0;
+          l.quiz.forEach((it, k) => { if (quizAns[k] === it.answer) sc++; });
+          const pct = Math.round((sc / totalQ) * 100);
+          qs.innerHTML = `
+            <div style="font-size:1.35rem;font-weight:900;margin-bottom:4px">نتيجتك: ${sc} / ${totalQ} (${pct}%)</div>
+            <div style="font-size:.88rem;color:var(--txt2)">${pct >= 80 ? "🎉 ممتاز جداً! فهمك للحلقة رائع." : "👍 بداية جميلة! اسمع الحلقة مرة تانية مع فخاخ النطق وهتقفّل الدرجة."}</div>
+          `;
+          qs.style.display = "block";
+          markDoneAuto();
+        }
+      };
+      bx.appendChild(bt);
+    });
+    qw.appendChild(bx);
+  });
+}
+
+// Start on requested ?level=a2 or default a1
+const urlLvl = new URLSearchParams(window.location.search).get("level");
+switchLevel(urlLvl === "a2" ? "a2" : "a1");
 </script>
 </body>
 </html>
